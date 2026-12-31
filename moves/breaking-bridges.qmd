@@ -1,0 +1,175 @@
+---
+title: "Breaking bridges"
+format:
+  html: default
+  typst:
+    papersize: us-letter
+---
+
+[Building a bridge](building-bridges.qmd) shows why a claim is able to fulfill the role that it attempts to play. Breaking a bridge shows why it's **unable** to.
+
+## The rule
+
+::: {.web-only}
+```{=html}
+<div class="pair"><div><svg class="ico" aria-hidden="true"><use href="#rz-gap"/></svg><p><b>Break a support bridge</b><br>A <b>different color</b> note to the <b>right</b> of a support shows why it is <b>unable</b> to support the claim above it.</p></div>
+<div><svg class="ico" aria-hidden="true"><use href="#rz-gap"/></svg><p><b>Break an objection bridge</b><br>A <b>different color</b> note to the <b>right</b> of an objection shows why it is <b>unable</b> to object to the claim above it.</p></div></div>
+```
+:::
+
+::: {.content-visible when-format="typst"}
+**Break a support bridge.** A different color note to the right of a support shows why it is **unable** to support the claim above it.
+
+**Break an objection bridge.** A different color note to the right of an objection shows why it is **unable** to object to the claim above it.
+:::
+
+## Breaking a support bridge
+
+In this piece of reasoning, "Parakeets are fun to watch" is given as support for "Parakeets make good pets."
+
+::: {.board}
+- Q: Which animals make good pets?
+- PRO: Parakeets make good pets.
+- PRO: Parakeets are fun to watch.
+:::
+
+How can we show that "Parakeets are fun to watch" is unable to play that role? There's a procedure we can follow.
+
+:::::: {.walk}
+:::: {.step}
+### Put a different-colored note to the right
+
+::: {.board}
+- Q: Which animals make good pets?
+- PRO: Parakeets make good pets.
+- PRO: Parakeets are fun to watch. | CON: ___
+:::
+
+This note will state why "Parakeets are fun to watch" is unable to support "Parakeets make good pets."
+::::
+
+:::: {.step}
+### Start with "It's possible that… and not…"
+
+::: {.board say="“It’s possible that [claim to the left] and **not** [claim above].”"}
+- Q: Which animals make good pets?
+- PRO: Parakeets make good pets.
+- PRO: Parakeets are fun to watch. | CON: It's possible that parakeets are fun to watch and it's not the case that parakeets make good pets.
+:::
+
+Put the claim to the left behind the "It's possible that" and the claim above behind the "and not."
+
+We can stop there, if we want to, but our move is stronger if we replace that sentence with our justification for accepting it. After all, something can be *possible* without being at all likely.
+::::
+
+:::: {.step}
+### Look for a general principle
+
+::: {.board say="The general principle."}
+- Q: Which animals make good pets?
+- PRO: Parakeets make good pets.
+- PRO: Parakeets are fun to watch. | CON: It's possible that **an animal** is fun to watch and it's not the case that **the animal** makes a good pet.
+:::
+
+Sometimes the justification is a general principle. If the two halves of the sentence have something in common, like "parakeets," replace that common term with a broader category.
+
+Again, we can stop there. But our move is stronger still if we replace the general principle with a reason to think that the principle is true.
+::::
+
+:::: {.step}
+### Ask, "What's a reason to think this?"
+
+::: {.board}
+- Q: Which animals make good pets?
+- PRO: Parakeets make good pets.
+- PRO: Parakeets are fun to watch. | CON: Outdoor birds are fun to watch but they don't make good pets.
+:::
+
+"Outdoor birds are fun to watch but they don't make good pets" helps us to see why "Parakeets are fun to watch" is unable to support "Parakeets make good pets." It breaks that support bridge.
+::::
+::::::
+
+**Fun fact:** When we *build* a bridge, we start with an "if… then…" sentence, but when we *break* a bridge, we start with an "and" sentence.
+
+Notice what the broken bridge does *not* say. It doesn't deny that parakeets are fun to watch. To do that, we'd put a different-colored note *below* "Parakeets are fun to watch," not beside it.
+
+## Breaking an objection bridge
+
+We can also break objection bridges. For example, suppose someone objects to "Rats make good pets" by saying "Rats don't live very long."
+
+::: {.board}
+- Q: Which animals make good pets?
+- PRO: Rats make good pets.
+- CON: Rats don't live very long.
+:::
+
+If we put a different-colored note to the right, we'll be stating why "Rats don't live very long" is unable to show that "Rats make good pets" is false. Which sentence should we start with?
+
+:::: {.ask}
+::: {.choices}
+- [x] It's possible that rats don't live very long and rats make good pets.
+- [ ] It's possible that rats don't live very long and it's not the case that rats make good pets.
+:::
+
+The objection was trying to show that the claim above is *false*. So to break its bridge, we write "It's possible that… and…," with the claim to the left behind the "It's possible that" and the claim above behind the "and." This time, there's no "not."
+
+::: {.board say="“It’s possible that [claim to the left] and [claim above].”"}
+- Q: Which animals make good pets?
+- PRO: Rats make good pets.
+- CON: Rats don't live very long. | PRO: It's possible that rats don't live very long and rats make good pets.
+:::
+
+We can stop there, if we want to, but our move is stronger if we replace that sentence with our justification for accepting it. Replacing "rats" with a broader category gives us a general principle: "It's possible that **animals that** don't live very long make good pets."
+
+And our move is stronger still if we replace *that* with a reason to think it's true, such as "The quality of time with a pet matters as much as the quantity."
+
+::: {.board}
+- Q: Which animals make good pets?
+- PRO: Rats make good pets.
+- CON: Rats don't live very long. | PRO: The quality of time with a pet matters as much as the quantity.
+:::
+
+"The quality of time with a pet matters as much as the quantity" helps us to see why "Rats don't live very long" is unable to object to "Rats make good pets." It breaks that objection bridge.
+::::
+
+## Two puzzles
+
+Fill in the blanks. In each puzzle, five notes won't be needed.
+
+::: {.web-only}
+Drag a note, or choose it and then choose its spot.
+:::
+
+### The beach
+
+One CON note says that the support is false, and the other says why it's unable to support the claim above it.
+
+::: {.puzzle}
+- given PRO: We should vacation in a city with a beach.
+- PRO: Our friends would be impressed by our photos on the beach. | CON: We shouldn't go somewhere just to impress our friends.
+- CON: Our friends aren't impressed by vacation photos.
+- extra PRO: We enjoy the mountains.
+- extra PRO: We have no dietary restrictions.
+- extra CON: We might get a sunburn on the beach.
+- extra CON: We aren't strong swimmers.
+- extra CON: We regularly vacation with friends.
+:::
+
+### Camping
+
+This time, one PRO note says that the objection is false, and the other says why it's unable to object to the claim above it.
+
+::: {.puzzle}
+- given PRO: We should go camping on vacation.
+- CON: It will probably rain while we're camping. | PRO: Rainy days in a tent can be fun.
+- PRO: The forecast calls for sunshine all week.
+- extra PRO: Camping is less expensive than staying in a hotel.
+- extra PRO: There are many campgrounds nearby.
+- extra CON: We went camping two years ago.
+- extra CON: Our neighbors don't like camping.
+- extra CON: Some campgrounds have playgrounds.
+:::
+
+::: {.web-only}
+[Print this lesson](breaking-bridges.pdf)
+:::

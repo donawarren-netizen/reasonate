@@ -1,0 +1,129 @@
+---
+title: "Setting a win condition"
+format:
+  html: default
+  typst:
+    papersize: us-letter
+---
+
+Reasonate is a collaborative game, so winning happens as a group. Before the players begin, they decide together what winning will look like.
+
+## Four ways to win
+
+::::: {.wins}
+:::: {}
+### Transformation
+
+**"We improved the inquiry."**
+
+The players win if:
+
+- a claim or question is substantially revised in light of the dialogue.
+::::
+
+:::: {}
+### Understanding
+
+**"We learned something about the reasoning."**
+
+The players win if:
+
+- all players can articulate something they learned about the reasoning that supports or opposes the position under discussion, *or*
+- the central points of agreement and disagreement have been surfaced.
+::::
+
+:::: {}
+### Convergence
+
+**"We found meaningful agreement."**
+
+The players win if:
+
+- the points of agreement and uncertainty outnumber the points of disagreement, *or*
+- they agree about a claim that both PRO and CON identify as significant.
+::::
+
+:::: {}
+### Action
+
+**"We decided what to do."**
+
+The players win if:
+
+- they agree upon a course of action to take as a result of the dialogue.
+::::
+:::::
+
+**The win condition can change as the dialogue progresses.**
+
+```{=typst}
+#pagebreak(weak: true)
+```
+
+## Your turn: which kind of win is it?
+
+Four groups have finished playing. Each one met a different kind of win condition.
+
+### The first group
+
+They began with the question "Which animal makes the best pet?" As they talked, they revised it to "Which animals make good pets?"
+
+:::: {.ask}
+::: {.choices}
+- [x] Transformation
+- [ ] Understanding
+- [ ] Convergence
+- [ ] Action
+:::
+
+This is a **transformation**. The players substantially revised their question in light of the dialogue.
+::::
+
+### The second group
+
+PRO and CON discussed whether to get a dog. They still disagree, but now they can see where. They agree that a dog would be good company, and they disagree about whether they'd have time to walk it.
+
+:::: {.ask}
+::: {.choices}
+- [ ] Transformation
+- [x] Understanding
+- [ ] Convergence
+- [ ] Action
+:::
+
+This is **understanding**. The central points of agreement and disagreement have been surfaced. The players won, even though they still disagree about whether to get a dog.
+::::
+
+### The third group
+
+They also discussed whether to get a dog. They decided to spend the next two Saturdays volunteering at the shelter.
+
+:::: {.ask}
+::: {.choices}
+- [ ] Transformation
+- [ ] Understanding
+- [ ] Convergence
+- [x] Action
+:::
+
+This is **action**. The players agreed upon a course of action to take as a result of the dialogue.
+::::
+
+### The fourth group
+
+PRO and CON discussed whether cats make good pets. Both of them came to accept the claim "A pet's personality matters more than its species," and both identify that claim as significant.
+
+:::: {.ask}
+::: {.choices}
+- [ ] Transformation
+- [ ] Understanding
+- [x] Convergence
+- [ ] Action
+:::
+
+This is **convergence**. The players agree about a claim that both PRO and CON identify as significant.
+::::
+
+::: {.web-only}
+[Print this lesson](win-condition.pdf)
+:::

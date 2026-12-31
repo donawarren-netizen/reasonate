@@ -1,0 +1,165 @@
+---
+title: "Reasonate at a glance"
+format:
+  html: default
+  typst:
+    papersize: us-letter
+---
+
+**Ordinary conversations** about controversial issues often involve each party defending their own positions and undermining the positions advanced by others.
+
+- **Advantage:** These conversations encourage people to share their reasoning.
+- **Disadvantage:** These conversations can be adversarial, focused on "winning" instead of shared understanding, the pursuit of truth, decision-making, or problem-solving.
+
+**Intentional approaches to dialogue** emphasize telling personal stories, and encourage active listening instead of critical response.
+
+- **Advantage:** These conversations build connection through mutual understanding.
+- **Disadvantage:** Because reasoning isn't addressed, these conversations risk discouraging real engagement with the issues.
+
+**Reasonate** steers a middle path. Like ordinary conversations, Reasonate encourages people to share their reasoning. Like intentional approaches to dialogue, Reasonate provides a structure that encourages collaboration and mutual understanding. It works like a collaborative tabletop game.
+
+## Materials
+
+- **Three different colors of sticky notes:** one color for question notes, one for PRO notes, and one for CON notes
+- **Writing instruments:** one pencil or pen per player
+
+## Directions
+
+1. **Set the win condition.** Because this is a collaborative game, winning happens as a group, and the group decides what winning looks like.
+2. **Identify a question.** Participants choose or formulate a question and write it on a question-colored sticky note.
+3. **Select an answer.** Players select a specific answer to that question for evaluation. They write the answer on a PRO-colored sticky note and place it below the question.
+4. **Assign teams.** Players divide into PRO and CON teams. PRO will defend the answer; CON will challenge it.
+5. **Exchange reasoning moves.** Reasoning moves lay out the claims made and show how they connect to one another.
+    - PRO makes one or more reasoning moves to support the answer, using PRO-colored sticky notes.
+    - CON makes one or more reasoning moves in response to PRO, using CON-colored sticky notes.
+    - Turns alternate between PRO and CON, and PRO and CON may collaborate during any turn.
+6. **Allow requests and reflections throughout.** Requests deepen understanding of the reasoning. Reflections highlight points of agreement, disagreement, and uncertainty. At any point, a player may make a request or reflection.
+7. **Continue until the win condition is met.**
+
+```{=typst}
+#pagebreak(weak: true)
+```
+
+## Win conditions
+
+- **Transformation: "We improved the inquiry."** The players win if a claim or question is substantially revised in light of the dialogue.
+- **Understanding: "We learned something about the reasoning."** The players win if all players can articulate something they learned about the reasoning that supports or opposes the position under discussion, or if the central points of agreement and disagreement have been surfaced.
+- **Convergence: "We found meaningful agreement."** The players win if the points of agreement and uncertainty outnumber the points of disagreement, or if they agree about a claim that both PRO and CON identify as significant.
+- **Action: "We decided what to do."** The players win if they agree upon a course of action to take as a result of the dialogue.
+
+The win condition can change as the dialogue progresses.
+
+::: {.web-only}
+[More about win conditions](moves/win-condition.qmd)
+:::
+
+## Teams
+
+Players divide into PRO and CON teams once they've selected an answer, if not before. PRO will defend the answer, and CON will challenge it. A team can be just one person.
+
+It might be the case that the PRO and CON players represent views they actually hold (that PRO is in fact in favor of the answer and CON is in fact opposed to it), but it doesn't need to be the case. Often, players feel able to join either team, and sometimes it's useful for people to join the team that's contrary to their real-life position.
+
+## Questions and claims
+
+- **Good questions are open** rather than closed: they have more than one defensible answer.
+- **Good questions are unloaded** rather than loaded: they don't make false assumptions.
+- **A claim is a complete sentence** that is either true or false (although we might not know which it is).
+- **Each note should contain only one claim,** so compound sentences may need to be divided into multiple notes.
+
+::: {.web-only}
+[More about questions and claims](moves/questions-claims.qmd)
+:::
+
+## Reasoning moves
+
+### Below a note: is it true?
+
+::::: {.wins}
+:::: {}
+#### Support
+
+A **same color** note placed **below** a note gives us reason to think that the claim above it is **true**.
+::::
+
+:::: {}
+#### Objection
+
+A **different color** note placed **below** a note gives us reason to think that the claim above it is **false**.
+::::
+:::::
+
+::: {.web-only}
+[More about supporting and objecting](moves/supporting-objecting.qmd)
+:::
+
+### To the right of a note: is it able to play its role?
+
+A **same color** note placed to the **right** of a note builds a bridge. It shows why the support or objection **succeeds**. A **different color** note placed to the **right** of a note breaks a bridge. It shows why the support or objection **fails**.
+
+::::: {.wins}
+:::: {}
+#### Build a support bridge
+
+A **same color** note to the right of a supporting claim gives us reason to think, **"If [claim to the left], then probably [claim above]."**
+::::
+
+:::: {}
+#### Break a support bridge
+
+A **different color** note to the right of a supporting claim gives us reason to think, **"It's possible that [claim to the left] and not [claim above]."**
+::::
+
+:::: {}
+#### Build an objection bridge
+
+A **same color** note to the right of an objecting claim gives us reason to think, **"If [claim to the left], then probably not [claim above]."**
+::::
+
+:::: {}
+#### Break an objection bridge
+
+A **different color** note to the right of an objecting claim gives us reason to think, **"It's possible that [claim to the left] and [claim above]."**
+::::
+:::::
+
+If necessary, the note can just be the sentence in quotation marks or the corresponding general principle.
+
+::: {.web-only}
+[More about building bridges](moves/building-bridges.qmd) and [breaking bridges](moves/breaking-bridges.qmd)
+:::
+
+### Reasoning moves help us to
+
+1. **Generate claims** if we're not sure what to say. The moves encourage us to ask, "How can I support this?" "How can I object to this?" "How can I build a bridge?" and "How can I break a bridge?"
+2. **Organize claims** that we naturally make. The moves allow us to see how these claims are related to each other, and they can help us to fill in claims that we didn't think to state.
+
+::: {.web-only}
+[More about combining moves](moves/combining-moves.qmd)
+:::
+
+## Requests
+
+- **Refocus.** If the dialogue is straying from the topic or focusing on personalities or groups, a participant can request that the dialogue refocus on the claims. Motto: Positions, not people.
+- **Break down.** If a note contains more than one claim, a participant can request that the content of that note be divided over multiple notes.
+- **Revise.** If a claim or question is unclear, a participant can request that the claim or question be revised.
+- **Review.** If a participant questions the truth of a claim, they can request that participants work collaboratively to identify the facts or note that the facts will need to be checked later.
+- **Bridge.** If a participant is curious about how another participant would connect two claims, they can request that the connection be provided.
+- **Support.** If a participant wonders how another participant would support one of their claims, they can request that the support be provided.
+
+::: {.web-only}
+[More about requesting](moves/requesting.qmd)
+:::
+
+## Reflections
+
+- **Agreement.** If all participants agree that a claim is true, they can mark that claim with a **check**.
+- **Disagreement.** If participants disagree about the truth of a claim, they can mark that claim with an **X**.
+- **Uncertainty.** If participants aren't sure about the truth of a claim, they can mark that claim with a **question mark**.
+
+::: {.web-only}
+[More about reflecting](moves/reflecting.qmd)
+:::
+
+::: {.web-only}
+[Print this page](summary.pdf)
+:::

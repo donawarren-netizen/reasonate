@@ -1,0 +1,130 @@
+---
+pagetitle: "Reasonate"
+page-layout: custom
+sidebar: false
+page-navigation: false
+---
+
+::::::: {.band .green .hero}
+:::::: {.hero-in}
+::::: {.hero-copy}
+# Reasonate
+
+Take a hard question. Write one claim per sticky note. See how the reasoning fits together, and work it out side by side.
+
+[How to play](#play){.btn-go} [Learn the moves](moves/questions-claims.qmd){.btn-go .alt}
+:::::
+
+::::: {.stage .wood}
+:::: {.board .build}
+- Q: Which animals make good pets?
+- PRO: Dogs make good pets.
+- PRO: Dogs are naturally affectionate.
+- CON: Dogs are naturally hostile.
+- CON: Dogs regularly attack people.
+- PRO: Dog attacks are rare.
+::::
+:::::
+::::::
+:::::::
+
+:::::: {.band}
+## A collaborative, game-like approach to productive dialogue
+
+::::: {.three}
+:::: {}
+### More careful thinking
+Writing each claim down slows the conversation, so everyone has time to think.
+::::
+:::: {}
+### Less mental fatigue
+The table keeps track of the issues, so nobody has to hold them all in their head.
+::::
+:::: {}
+### Fewer negative emotions
+Attention stays on the reasoning rather than on the people advancing it.
+::::
+:::::
+::::::
+
+:::::: {.band .green}
+## Color and position do the work
+
+{{< include /assets/_four-moves.qmd >}}
+::::::
+
+:::::: {.band #play}
+## How to play
+
+You need sticky notes in three colors (one for questions, one for PRO, one for CON) and a pencil or pen for each player.
+
+::::: {.steps}
+1. **Set the [win condition](moves/win-condition.qmd).** This is a collaborative game, so winning happens as a group, and the group decides what winning looks like.
+2. **Identify a [question](moves/questions-claims.qmd).** Choose or formulate one and write it on a question-colored note.
+3. **Select an [answer](moves/questions-claims.qmd#claims-that-say-too-little).** Write it on a PRO-colored note and place it below the question.
+4. **Assign [teams](summary.qmd#teams).** PRO will defend the answer; CON will challenge it. A team can be just one person, and you don't have to hold the view you're defending.
+5. **Exchange [reasoning moves](summary.qmd#reasoning-moves).** PRO supports the answer, CON responds, and turns alternate. PRO and CON may collaborate on any turn.
+6. **Allow [requests](moves/requesting.qmd) and [reflections](moves/reflecting.qmd) throughout.** Requests deepen understanding of the reasoning. Reflections highlight agreement, disagreement, and uncertainty.
+7. **Continue until the [win condition](moves/win-condition.qmd) is met.**
+:::::
+
+::::::
+
+:::::: {.band .mist #moves}
+## Learn the moves
+
+```{=html}
+<ul class="lessons">
+<li><a class="new" href="moves/win-condition.html">Setting a win condition</a><span>Lesson, practice</span></li>
+<li><a class="new" href="moves/questions-claims.html">Asking questions and making claims</a><span>Lesson, puzzle</span></li>
+<li><a class="new" href="moves/supporting-objecting.html">Supporting and objecting to claims</a><span>Lesson, puzzle</span></li>
+<li><a class="new" href="moves/building-bridges.html">Building bridges</a><span>Lesson, 4 puzzles</span></li>
+<li><a class="new" href="moves/breaking-bridges.html">Breaking bridges</a><span>Lesson, 2 puzzles</span></li>
+<li><a class="new" href="moves/combining-moves.html">Combining moves</a><span>Lesson, 2 puzzles</span></li>
+<li><a class="new" href="moves/requesting.html">Requesting</a><span>Lesson, practice</span></li>
+<li><a class="new" href="moves/reflecting.html">Reflecting</a><span>Lesson, practice</span></li>
+</ul>
+```
+
+::::: {.listen}
+```{=html}
+<details><summary>Would you rather listen?</summary>
+```
+
+Your browser can probably read the lessons to you. Most of these tools let you change the speed, too.
+
+- **Edge on a computer:** Select the Reading mode icon in the address bar, then select Read aloud. ([Edge help](https://support.microsoft.com/en-us/edge/use-immersive-reader-in-microsoft-edge))
+- **Chrome on a computer:** Right-click the page, choose "Open in reading mode," and select Play. ([Chrome help](https://support.google.com/chrome/answer/14218344?hl=en&co=GENIE.Platform%3DDesktop))
+- **Safari on a Mac:** From the Edit menu, choose Speech, then Start Speaking. ([Mac help](https://support.apple.com/guide/mac-help/have-your-mac-speak-text-thats-on-the-screen-mh27448/mac))
+- **Safari on an iPhone:** Tap the Page Menu button beside the web address, then tap Listen to Page. ([iPhone help](https://support.apple.com/guide/iphone/listen-to-a-webpage-iph449fc616c/ios))
+- **Chrome on an Android phone:** Tap the three dots at the top right, then tap "Listen to this page," and choose Standard playback. ([Android help](https://support.google.com/chrome/answer/14768725?hl=en))
+
+These menus change from time to time, so if yours looks different, follow the help link. And because maps can be hard to follow by ear, it's a good idea to have the page in front of you when you come to one.
+
+If you use a screen reader, each map is a list. After each note, you'll hear how it bears on the other claims.
+
+```{=html}
+</details>
+```
+:::::
+::::::
+
+:::::: {.band .green #online}
+## Play online
+
+No sticky notes handy? Build the map on a shared screen instead. The editor adds the right color in the right place, and your map stays on your own device.
+
+[Open the Reasonate editor](editor/index.html){.btn-go}
+::::::
+
+:::::: {.band #groups}
+## Lead a group
+
+Using Reasonate with a class or an organization? Start with these.
+
+- [Reasonate at a glance](summary.qmd): the whole game on one page, with a version to print
+- [The complete Reasonate book](complete-book.pdf) (PDF): every lesson in one download
+- [Reminder cards](https://productivedialogue.org/wp-content/uploads/2026/07/Reasonate-Reminder-Cards-v-26-06.pdf) (PDF): wallet-sized and ready to print
+
+Workshops can be tailored to your organization's needs. Write to Dōna Warren at [dwarren@uwsp.edu](mailto:dwarren@uwsp.edu) to schedule a consultation.
+::::::

@@ -1,0 +1,49 @@
+project:
+  type: website
+  output-dir: _site
+  render: ["*.qmd", "moves/*.qmd"]
+  resources: [editor/index.html]
+  pre-render: tools/make-book.ts
+
+website:
+  title: "Reasonate"
+  site-url: https://donawarren-netizen.github.io/reasonate/
+  search: false
+  bread-crumbs: false
+  navbar:
+    background: "#0e3512"
+    foreground: "#ffffff"
+    right:
+      - {text: "How to play", href: "index.qmd#play"}
+      - {text: "Learn the moves", href: "index.qmd#moves"}
+      - {text: "Play online", href: "index.qmd#online"}
+      - {text: "Lead a group", href: "index.qmd#groups"}
+  page-navigation: true
+  sidebar:
+    style: docked
+    background: "#edf3e4"
+    contents:
+      - {text: "Reasonate at a glance", href: summary.qmd}
+      - section: "Lessons"
+        contents:
+          - {text: "Setting a win condition", href: moves/win-condition.qmd}
+          - {text: "Asking questions and making claims", href: moves/questions-claims.qmd}
+          - {text: "Supporting and objecting to claims", href: moves/supporting-objecting.qmd}
+          - {text: "Building bridges", href: moves/building-bridges.qmd}
+          - {text: "Breaking bridges", href: moves/breaking-bridges.qmd}
+          - {text: "Combining moves", href: moves/combining-moves.qmd}
+          - {text: "Requesting", href: moves/requesting.qmd}
+          - {text: "Reflecting", href: moves/reflecting.qmd}
+  page-footer:
+    left: "© Dōna Warren. Reasonate is shared under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)."
+    right: "[dwarren@uwsp.edu](mailto:dwarren@uwsp.edu)"
+
+filters: [assets/reasonate.lua]
+
+format:
+  html:
+    theme: [cosmo, assets/reasonate.scss]
+    include-after-body: assets/scripts.html
+    toc: false
+    format-links: false
+    anchor-sections: false

@@ -1,0 +1,205 @@
+---
+title: "Requesting"
+format:
+  html: default
+  typst:
+    papersize: us-letter
+---
+
+At any point in a dialogue, a player may make a **request** to deepen understanding of the reasoning. There are six such requests.
+
+## The six requests
+
+::: {.web-only}
+```{=html}
+<div class="pair"><div><svg class="ico" aria-hidden="true"><use href="#rz-refocus"/></svg><p><b>Refocus</b><br>If the dialogue is straying from the topic or focusing on personalities or groups, request that it <b>refocus</b> on the claims.</p></div>
+<div><svg class="ico" aria-hidden="true"><use href="#rz-breakdown"/></svg><p><b>Break down</b><br>If a note contains more than one claim, request that its content be divided over multiple notes, <b>breaking it down</b>.</p></div>
+<div><svg class="ico" aria-hidden="true"><use href="#rz-revise"/></svg><p><b>Revise</b><br>If a claim or question is unclear, request that it be <b>revised</b>.</p></div>
+<div><svg class="ico" aria-hidden="true"><use href="#rz-review"/></svg><p><b>Review</b><br>If you question the truth of a claim, request that it be <b>reviewed</b>, so that everyone can work together to identify the facts or note that they’ll need to be checked later.</p></div>
+<div><svg class="ico" aria-hidden="true"><use href="#rz-bridge"/></svg><p><b>Bridge</b><br>If you’re curious about how another player would connect two claims, request that the <b>bridge</b> be identified.</p></div>
+<div><svg class="ico" aria-hidden="true"><use href="#rz-pillar"/></svg><p><b>Support</b><br>If you wonder how another player would support one of their claims, request that the <b>support</b> be provided.</p></div></div>
+```
+:::
+
+::: {.content-visible when-format="typst"}
+**Refocus.** If the dialogue is straying from the topic or focusing on personalities or groups, request that it **refocus** on the claims.
+
+**Break down.** If a note contains more than one claim, request that its content be divided over multiple notes, **breaking it down**.
+
+**Revise.** If a claim or question is unclear, request that it be **revised**.
+
+**Review.** If you question the truth of a claim, request that it be **reviewed**, so that everyone can work together to identify the facts or note that they’ll need to be checked later.
+
+**Bridge.** If you’re curious about how another player would connect two claims, request that the **bridge** be identified.
+
+**Support.** If you wonder how another player would support one of their claims, request that the **support** be provided.
+
+```{=typst}
+#pagebreak(weak: true)
+```
+:::
+
+## Your turn: which request would help?
+
+Let's follow one dialogue from start to finish. At each turn, choose the request that fits.
+
+### PRO is asked to defend the answer
+
+The question on the table is "Is it morally permissible to have pets?" and the answer under examination is "Pet ownership is morally wrong." When asked to defend this claim, PRO says something that isn't about the claim at all.
+
+::: {.content-visible when-format="typst"}
+"I'm so sick of those people who treat their pets like children!"
+:::
+
+::: {.board say="“I’m so sick of those people who treat their pets like children!”"}
+- Q: Is it morally permissible to have pets?
+- PRO: Pet ownership is morally wrong.
+:::
+
+:::: {.ask}
+::: {.choices}
+- [x] Refocus
+- [ ] Break down
+- [ ] Revise
+- [ ] Review
+- [ ] Bridge
+- [ ] Support
+:::
+
+This would be a fine time for another player to make a **refocus** request, encouraging PRO to focus on the claims, rather than on personalities or groups.
+
+A good motto here is "Positions, not people."
+::::
+
+### PRO writes a note
+
+In response, PRO supports the claim with a note.
+
+::: {.board say="none"}
+- Q: Is it morally permissible to have pets?
+- PRO: Pet ownership is morally wrong.
+- PRO: Owning pets damages the pet owner's character and besides that, it's oppressive.
+:::
+
+This is better, but there's a problem with that note.
+
+:::: {.ask}
+::: {.choices}
+- [ ] Refocus
+- [x] Break down
+- [ ] Revise
+- [ ] Review
+- [ ] Bridge
+- [ ] Support
+:::
+
+The note asserts more than one claim, so another player can help to clarify the reasoning by making a **break down** request.
+
+Once PRO does that, there will be two notes. Because each claim provides its own support for "Pet ownership is morally wrong," PRO puts them both underneath that claim and [leaves some space between them](combining-moves.qmd).
+
+::: {.board say="none"}
+- Q: Is it morally permissible to have pets?
+- PRO: Pet ownership is morally wrong.
+- PRO: Owning pets damages the pet owner's character. & PRO: Pet ownership is oppressive.
+:::
+::::
+
+### A player wonders what "oppressive" means
+
+:::: {.ask}
+::: {.choices}
+- [ ] Refocus
+- [ ] Break down
+- [x] Revise
+- [ ] Review
+- [ ] Bridge
+- [ ] Support
+:::
+
+"Pet ownership is oppressive" is unclear, so the player can make a **revise** request to get some clarification.
+
+This might lead PRO to replace that claim with "Pet ownership violates the rights of a sentient being," supported by "Pet ownership involves controlling the life of a sentient being."
+
+::: {.board say="none"}
+- Q: Is it morally permissible to have pets?
+- PRO: Pet ownership is morally wrong.
+- PRO: Owning pets damages the pet owner's character. & PRO: Pet ownership violates the rights of a sentient being.
+- below right PRO: Pet ownership involves controlling the life of a sentient being.
+:::
+::::
+
+### CON doubts a claim
+
+Looking at this reasoning as a whole, CON doubts that "Owning pets damages the pet owner's character" is true. CON could [object to that claim](supporting-objecting.qmd), of course. But CON would rather hear PRO's reasons for it.
+
+:::: {.ask}
+::: {.choices}
+- [ ] Refocus
+- [ ] Break down
+- [ ] Revise
+- [ ] Review
+- [ ] Bridge
+- [x] Support
+:::
+
+CON can make a **support** request. PRO might respond by offering "Owning pets leads people to devalue human beings."
+
+::: {.board say="none"}
+- Q: Is it morally permissible to have pets?
+- PRO: Pet ownership is morally wrong.
+- PRO: Owning pets damages the pet owner's character. & PRO: Pet ownership violates the rights of a sentient being.
+- PRO: Owning pets leads people to devalue human beings. // PRO: Pet ownership involves controlling the life of a sentient being.
+:::
+::::
+
+### CON questions the facts
+
+CON probably isn't persuaded. CON could simply object to "Owning pets leads people to devalue human beings." Instead, CON would like the players to work together to find out whether it's true.
+
+:::: {.ask}
+::: {.choices}
+- [ ] Refocus
+- [ ] Break down
+- [ ] Revise
+- [x] Review
+- [ ] Bridge
+- [ ] Support
+:::
+
+CON can make a **review** request, inviting the players to work collaboratively to identify the relevant facts.
+
+Suppose that all PRO can say is, "I'm pretty sure I read a study about this, or saw a blog post, or something." Then the players might agree to table this issue and check the facts later.
+::::
+
+### CON looks at PRO's other line of reasoning
+
+CON is curious. How does PRO get from "controlling the life of a sentient being" to "violates the rights of a sentient being," and from there to "morally wrong"?
+
+:::: {.ask}
+::: {.choices}
+- [ ] Refocus
+- [ ] Break down
+- [ ] Revise
+- [ ] Review
+- [x] Bridge
+- [ ] Support
+:::
+
+CON can make a **bridge** request, asking PRO to [build the bridges](building-bridges.qmd) connecting those claims. PRO would probably add two notes: "It's morally wrong to violate the rights of a sentient being" and "Sentient beings have a right to control their own lives."
+
+::: {.board say="none"}
+- Q: Is it morally permissible to have pets?
+- PRO: Pet ownership is morally wrong.
+- PRO: Owning pets damages the pet owner's character. & PRO: Pet ownership violates the rights of a sentient being. | PRO: It's morally wrong to violate the rights of a sentient being.
+- PRO: Owning pets leads people to devalue human beings. // PRO: Pet ownership involves controlling the life of a sentient being. | PRO: Sentient beings have a right to control their own lives.
+- below right CON: Controlling the life of a small child doesn't violate the child's rights.
+:::
+
+Now that the bridges are on the table, CON can respond to them. Here, CON objects to the claim that sentient beings have a right to control their own lives by asserting that controlling the life of a small child doesn't violate the child's rights.
+::::
+
+And that's more or less how the six requests work.
+
+::: {.web-only}
+[Print this lesson](requesting.pdf)
+:::

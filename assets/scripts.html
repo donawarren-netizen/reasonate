@@ -1,0 +1,84 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="rz-q" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" style="fill:#1c241c"/><path style="fill:none;stroke:#fff;stroke-width:3.6" d="M14 15.500c0-8 12-8 12 0 0 4.500-6 4.500-6 9.500M20 30.500v.1"/></symbol>
+<symbol id="rz-c" viewBox="0 0 40 40"><path style="fill:none;stroke-width:4.500" d="M31 12C24 3 9 7 9 20s15 17 22 8"/></symbol>
+<symbol id="rz-refocus" viewBox="0 0 40 40"><path style="fill:none" d="M17.500 21c1.500-2 3.500-2 5 0M4 19 7 10M36 19l-3-9"/><circle cx="11" cy="22" r="7"/><circle cx="29" cy="22" r="7"/></symbol>
+<symbol id="rz-breakdown" viewBox="0 0 40 40"><path d="M3 13h14v14H3zM24 4h13v13H24zM24 23h13v13H24z"/><path style="fill:none" d="M17 17l6-4M17 23l6 4"/></symbol>
+<symbol id="rz-revise" viewBox="0 0 40 40"><path d="M5 5h30v22H19l-9 8v-8H5z"/><path style="fill:none;stroke-width:2.6" d="M16 12.500c0-5 8-5 8 0 0 3-4 3-4 6M20 22.500v.1"/></symbol>
+<symbol id="rz-review" viewBox="0 0 40 40"><path style="fill:none;stroke-width:5" d="m25 25 10 10"/><circle cx="17" cy="17" r="12"/><path style="fill:none" d="M10 17a7 7 0 0 1 7-7"/></symbol>
+<symbol id="rz-agreed" viewBox="0 0 40 40"><path style="fill:none;stroke-width:5" d="m6 22 10 11L35 7"/></symbol>
+<symbol id="rz-disputed" viewBox="0 0 40 40"><path style="fill:none;stroke-width:5" d="m8 8 24 24M32 8 8 32"/></symbol>
+<symbol id="rz-uncertain" viewBox="0 0 40 40"><path style="fill:none;stroke-width:5" d="M11 14c0-13 19-12 18 0-.5 6-9 6-9 13M20 35v.1"/></symbol>
+<symbol id="rz-pillar" viewBox="0 0 40 40"><path d="M9 5h22v5H9zM12 10h16v3H12zM13 13h14v16H13zM17 13v16M20 13v16M23 13v16M11 29h18v3H11zM7 32h26v4H7z"/></symbol>
+<symbol id="rz-broken" viewBox="0 0 40 40"><path d="M8 11 25 3l2 5-17 8zM17 16l3 2 3-2 3 2 4-1-4 12H13zM19 19l-3 9M23 19l-3 9M11 29h17v3H11zM7 32h25v4H7z"/></symbol>
+<symbol id="rz-bridge" viewBox="0 0 40 40"><path d="M2 28C8 16 32 16 38 28h-7c-3-6-19-6-22 0zM2 19C10 8 30 8 38 19" /><path fill="none" d="M4 25v-8M14 19v-8M26 19v-8M36 25v-8"/></symbol>
+<symbol id="rz-gap" viewBox="0 0 40 40"><path d="M2 28C5 22 10 19 15 18.500l1 5C13 24 10 25 9 28zM38 28c-3-6-8-9-13-9.500l-1 5c3 .5 6 1.500 7 4.500zM19 27l4 1-3 8-4-1z"/><path fill="none" d="M2 19c3-4 7-7 12-8M38 19c-3-4-7-7-12-8M4 25v-8M13 19v-8M27 19v-8M36 25v-8"/></symbol>
+</svg>
+<script>
+{
+  // a board that is dealt one note at a time
+  document.querySelectorAll('.rz-board.build').forEach(b => {
+    const rows = [...b.children], ctl = document.createElement('div');
+    let i = 0, timer = 0;
+    ctl.className = 'build-ctl';
+    ctl.innerHTML = '<button type="button">Pause</button><button type="button">Next note</button>';
+    const [play, next] = ctl.children;
+    b.after(ctl); b.classList.add('js');
+    const show = n => { i = n; rows.forEach((r, k) => { r.classList.toggle('on', k <= n); r.classList.toggle('now', k === n); }); next.disabled = n === rows.length - 1; if (next.disabled) stop(); };
+    const stop = () => { clearInterval(timer); timer = 0; play.textContent = i === rows.length - 1 ? 'Play again' : 'Play'; };
+    const start = () => { if (i === rows.length - 1) show(0); play.textContent = 'Pause'; clearInterval(timer); timer = setInterval(() => show(i + 1), 2600); };
+    play.onclick = () => timer ? stop() : start();
+    next.onclick = () => { if (timer) stop(); show(Math.min(i + 1, rows.length - 1)); };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) show(rows.length - 1); else { show(1); start(); }
+  });
+  // guess first, then read
+  document.querySelectorAll('.rz-ask').forEach(a => {
+    a.classList.add('js');
+    const all = [...a.querySelectorAll('.choices button')];
+    all.forEach(c => c.onclick = () => {
+      if (!c.dataset.right) c.classList.add('wrong');
+      all.forEach(x => { if (x.dataset.right) x.classList.add('right'); x.disabled = true; });
+      a.classList.add('done');
+    });
+  });
+  // a walk-through: one step at a time
+  document.querySelectorAll('.walk').forEach(k => {
+    const steps = [...k.querySelectorAll(':scope > .step')], ctl = document.createElement('div');
+    let i = 0;
+    ctl.className = 'walk-ctl';
+    ctl.innerHTML = '<button type="button">Back</button><span role="status"></span><button type="button">Next step</button>';
+    const [back, where, next] = ctl.children;
+    const show = n => { i = n; steps.forEach((s, x) => s.classList.toggle('on', x === n)); where.textContent = `Step ${n + 1} of ${steps.length}`; back.disabled = !n; next.disabled = n === steps.length - 1; };
+    back.onclick = () => show(i - 1); next.onclick = () => show(i + 1);
+    k.classList.add('js'); k.append(ctl); show(0);
+  });
+  // puzzles: drag, or choose a note and then a spot
+  document.querySelectorAll('.rz-puzzle').forEach(p => {
+    const pool = p.querySelector('.pool'), slots = [...p.querySelectorAll('.slot')], msg = p.querySelector('.msg');
+    const all = [...pool.children].sort(() => Math.random() - .5), held = new Map(), hints = new Map(slots.map(s => [s, s.innerHTML]));
+    pool.append(...all);
+    let pick = null;
+    const say = t => msg.textContent = t;
+    const choose = n => { pick = n; all.forEach(x => x.setAttribute('aria-pressed', x === n)); };
+    const draw = () => slots.forEach(s => {
+      const n = held.get(s);
+      s.classList.toggle('full', !!n); s.classList.remove('ok', 'no');
+      s.innerHTML = n ? `<span class="${n.className}">${n.innerHTML}</span>` : hints.get(s);
+      s.setAttribute('aria-label', n ? `${s.dataset.name}: ${n.querySelector('.t').textContent}. Press to take it back.` : `${s.dataset.name}, empty`);
+    });
+    const place = (n, s) => { const old = held.get(s); if (old) old.hidden = false; held.set(s, n); n.hidden = true; choose(null); say(''); draw(); };
+    all.forEach(n => { n.onclick = () => choose(pick === n ? null : n); n.ondragstart = e => { choose(n); e.dataTransfer.setData('text/plain', ''); }; });
+    slots.forEach(s => {
+      s.onclick = () => { if (pick) place(pick, s); else if (held.get(s)) { held.get(s).hidden = false; held.delete(s); say(''); draw(); } else say('Choose a note first, then a spot for it.'); };
+      s.ondragover = e => e.preventDefault();
+      s.ondrop = e => { e.preventDefault(); if (pick) place(pick, s); };
+    });
+    p.querySelector('.check').onclick = () => {
+      let ok = 0;
+      slots.forEach(s => { const n = held.get(s); if (!n) return; const r = s.dataset.slot.split(',').includes(n.dataset.slot); ok += r; s.classList.add(r ? 'ok' : 'no'); s.setAttribute('aria-label', s.getAttribute('aria-label') + (r ? ' Correct.' : ' Not here.')); });
+      say(ok === slots.length ? 'That’s it! Every note is where it belongs.' : `${ok} of ${slots.length} in place. ${p.dataset.hint ? p.dataset.hint : p.classList.contains('wide') ? 'Below a note: is that claim true? To the right of a note: why is that claim able to play its role?' : 'Ask of each note: does it give a reason to think the claim above it is true, or false?'}`);
+    };
+    p.querySelector('.reset').onclick = () => { held.clear(); all.forEach(n => n.hidden = false); choose(null); say(''); draw(); };
+    draw();
+  });
+}
+</script>

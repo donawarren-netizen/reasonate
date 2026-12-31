@@ -1,0 +1,208 @@
+---
+title: "Building bridges"
+format:
+  html: default
+  typst:
+    papersize: us-letter
+---
+
+A note placed *below* another note concerns that note's **truth**. A note placed to the *right* of another note concerns its **ability**: is that claim able to fulfill the role that it attempts to play?
+
+## The rule
+
+::: {.web-only}
+```{=html}
+<div class="pair"><div><svg class="ico" aria-hidden="true"><use href="#rz-bridge"/></svg><p><b>Build a bridge</b><br>A <b>same color</b> note placed to the <b>right</b> of a note shows why a claim or set of claims is <b>able</b> to fulfill the role that it attempts to play.</p></div>
+<div><svg class="ico" aria-hidden="true"><use href="#rz-gap"/></svg><p><b>Break a bridge</b><br>A <b>different color</b> note placed to the <b>right</b> of a note shows why a claim or set of claims is <b>unable</b> to fulfill the role that it attempts to play.</p></div></div>
+```
+:::
+
+::: {.content-visible when-format="typst"}
+**Build a bridge.** A same color note placed to the right of a note shows why a claim or set of claims is **able** to fulfill the role that it attempts to play.
+
+**Break a bridge.** A different color note placed to the right of a note shows why a claim or set of claims is **unable** to fulfill the role that it attempts to play.
+:::
+
+This lesson is about building.
+
+## Building a support bridge
+
+In this piece of reasoning, "Cats are independent" is given as support for "Cats make good pets."
+
+::: {.board}
+- Q: Which animals make good pets?
+- PRO: Cats make good pets.
+- PRO: Cats are independent.
+:::
+
+A support bridge will show *why* the claim to the left supports the claim above it. How can we decide what to write on that note? There's a procedure we can follow.
+
+:::::: {.walk}
+:::: {.step}
+### Put a same-colored note to the right
+
+::: {.board}
+- Q: Which animals make good pets?
+- PRO: Cats make good pets.
+- PRO: Cats are independent. | PRO: ___
+:::
+
+This note will state why "Cats are independent" succeeds in supporting "Cats make good pets."
+::::
+
+:::: {.step}
+### Start with "if… then probably…"
+
+::: {.board say="“If [claim to the left], then probably [claim above].”"}
+- Q: Which animals make good pets?
+- PRO: Cats make good pets.
+- PRO: Cats are independent. | PRO: If cats are independent, then probably cats make good pets.
+:::
+
+Put the claim to the left behind the "if" and the claim above behind the "then probably." We can stop there, if we want to, but our move is stronger if we replace that sentence with our justification for accepting it.
+::::
+
+:::: {.step}
+### Look for a general principle
+
+::: {.board say="The general principle."}
+- Q: Which animals make good pets?
+- PRO: Cats make good pets.
+- PRO: Cats are independent. | PRO: If **an animal** is independent, then probably **it** makes a good pet.
+:::
+
+Sometimes the justification is a general principle. If the two halves of the sentence have something in common, like "cats," replace that common term with a broader category.
+::::
+
+:::: {.step}
+### Say it simply
+
+::: {.board say="The same principle, rephrased."}
+- Q: Which animals make good pets?
+- PRO: Cats make good pets.
+- PRO: Cats are independent. | PRO: Independent animals make good pets.
+:::
+
+Again, we can stop there. But our move is stronger still if we replace the general principle with a reason to think that the principle is true.
+::::
+
+:::: {.step}
+### Ask, "What's a reason to think this?"
+
+::: {.board}
+- Q: Which animals make good pets?
+- PRO: Cats make good pets.
+- PRO: Cats are independent. | PRO: People like independent pets.
+:::
+
+"People like independent pets" helps us to see why "Cats are independent" supports "Cats make good pets." It builds that support bridge.
+::::
+::::::
+
+**Taken together, the supporting claim and the bridging claim do a better job establishing "Cats make good pets" than either claim would do alone.**
+
+## Building an objection bridge
+
+An objection bridge shows why the claim to the left *does* object to the claim above it.
+
+To continue our example, suppose someone objects to "People like independent pets" by saying "People like to feel needed."
+
+::: {.board}
+- Q: Which animals make good pets?
+- PRO: Cats make good pets.
+- PRO: Cats are independent. | PRO: People like independent pets.
+- below right CON: People like to feel needed.
+:::
+
+Once again, there's a procedure we can follow. Which sentence should we start with?
+
+:::: {.ask}
+::: {.choices}
+- [ ] If people like to feel needed, then probably people like independent pets.
+- [x] If people like to feel needed, then probably people *don't* like independent pets.
+:::
+
+Because this is an objection, we write "if… then probably **not**…," with the claim to the left behind the "if" and the claim above behind the "then probably not."
+
+::: {.board say="“If [claim to the left], then probably **not** [claim above].”"}
+- Q: Which animals make good pets?
+- PRO: Cats make good pets.
+- PRO: Cats are independent. | PRO: People like independent pets.
+- below right CON: People like to feel needed. | CON: If people like to feel needed, then probably people **don't** like independent pets.
+:::
+
+We can stop there, if we want to, but our move is stronger if we replace that sentence with our justification for accepting it. Here, that's probably something like "Independent pets don't make people feel needed."
+
+::: {.board}
+- Q: Which animals make good pets?
+- PRO: Cats make good pets.
+- PRO: Cats are independent. | PRO: People like independent pets.
+- below right CON: People like to feel needed. | CON: Independent pets don't make people feel needed.
+:::
+
+"Independent pets don't make people feel needed" helps us to see why "People like to feel needed" objects to "People like independent pets." It builds that objection bridge.
+
+**Taken together, the objecting claim and the bridging claim do a better job disproving "People like independent pets" than either claim would do alone.**
+::::
+
+## Four puzzles
+
+Some notes are already on the table. Fill in the blanks. You'll have notes left over.
+
+::: {.web-only}
+Drag a note, or choose it and then choose its spot.
+:::
+
+### California
+
+::: {.puzzle}
+- given PRO: We should go to California on vacation.
+- given PRO: If we go to California, we could visit Disneyland. | PRO: We'd enjoy visiting Disneyland.
+- below right CON: We'd spend most of our time at Disneyland waiting in line.
+- extra PRO: Disneyland is in California.
+- extra PRO: Disneyland opened in 1955.
+- extra CON: Disney has ruined the *Star Wars* franchise.
+- extra CON: Performers at Disneyland stay in character.
+:::
+
+### Museums
+
+::: {.puzzle}
+- given PRO: We should vacation in a city with museums.
+- given PRO: Visiting museums is educational. | PRO: Our vacation should be educational.
+- PRO: Museums have informative exhibits. // CON: Our vacation should be entertaining, not educational.
+- extra PRO: Museums are sometimes free to visit.
+- extra PRO: Museums have great gift shops.
+- extra CON: Museums are often very dull.
+- extra CON: Museum gift stores are over-priced.
+:::
+
+### Spain
+
+::: {.puzzle}
+- given PRO: We should vacation in Spain.
+- given PRO: We could learn Spanish while vacationing in Spain. | PRO: We always wanted to learn Spanish.
+- CON: We can't learn Spanish on vacation.
+- CON: It takes more than two weeks to learn Spanish. <> CON: Our vacation is only two weeks.
+- extra PRO: We took German in school.
+- extra PRO: We have no dietary restrictions.
+- extra CON: The Spanish subjunctive is tricky.
+- extra CON: Spanish has many irregular verbs.
+:::
+
+### Staying home
+
+::: {.puzzle}
+- given PRO: We should stay home during vacation.
+- given PRO: Traveling is expensive. | PRO: We need to save money.
+- below right CON: We don't have any major expenses coming up.
+- PRO: We'll probably need to buy a new car within the year. <> PRO: A new car is a major expense.
+- extra PRO: Hotels and airplane tickets cost money.
+- extra PRO: We seldom buy a new car.
+- extra CON: Staying at home is boring.
+- extra CON: We went to Chicago three years ago.
+:::
+
+::: {.web-only}
+[Print this lesson](building-bridges.pdf)
+:::

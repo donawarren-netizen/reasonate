@@ -1,0 +1,184 @@
+---
+title: "Asking questions and making claims"
+format:
+  html: default
+  typst:
+    papersize: us-letter
+---
+
+Reasonate always begins with a question and a claim. The players write a question on a question-colored note. Then they select a specific answer to evaluate, write it on a PRO-colored note, and place it below the question.
+
+## What to aim for
+
+::: {.web-only}
+```{=html}
+<div class="pair"><div><svg class="ico" aria-hidden="true"><use href="#rz-q"/></svg><p><b>A good question</b><br>It’s <b>open</b>: it has more than one defensible answer. And it’s <b>unloaded</b>: it doesn’t make a false assumption.</p></div>
+<div><svg class="ico" aria-hidden="true"><use href="#rz-c"/></svg><p><b>A good claim</b><br>It’s <b>a complete sentence</b> that is either true or false. And it’s <b>only one claim</b>.</p></div></div>
+```
+:::
+
+::: {.content-visible when-format="typst"}
+**A good question** is **open**: it has more than one defensible answer. And it's **unloaded**: it doesn't make a false assumption.
+
+**A good claim** is **a complete sentence** that is either true or false. And it's **only one claim**.
+:::
+
+## Closed questions
+
+Suppose the players decide to answer the question "Do pets cost money?"
+
+::: {.board}
+- Q: Do pets cost money?
+- PRO: Yes, pets cost money.
+:::
+
+The fact that the answer is *so obvious* should give us pause. This question has only one defensible answer. We might call it a **closed question**.
+
+We can support that one answer, of course. But because it's hard to deny that it's true, it's hard to generate any objections that would seriously challenge it. Closed questions don't generate dialogue, just a chorus of agreement.
+
+### To open a closed question, ask, "Why does this matter?"
+
+If we discover that we've accidentally asked a closed question, we can work our way to an open one by asking why we care about the answer in the first place.
+
+Maybe we want to show that pets cost money because we're *really* concerned with whether we can afford a pet right now. So that's the question to ask.
+
+::: {.board say="none"}
+- Q: Can we afford a pet right now?
+- PRO: Yes, we can afford a pet. & CON: No, we can't afford a pet.
+:::
+
+Both answers are defensible, so this is an **open question**, the sort of question that can surface genuine disagreements and so generate meaningful dialogue.
+
+## Loaded questions
+
+Let's consider another question.
+
+::: {.board}
+- Q: Which animal makes the best pet?
+:::
+
+Dogs? Cats? Birds? There are multiple defensible answers here, so this question is wide open. But it's unlikely that any of the answers will win out over the others. We might start to wonder if our question is unanswerable, and one reason a question might be unanswerable is that it makes a false assumption.
+
+All questions assume things, so the fact that a question assumes *something* is never the problem. Problems arise when a question assumes something *false*.
+
+### Which of this question's assumptions is false?
+
+:::: {.ask}
+::: {.choices}
+- [ ] Animals exist.
+- [ ] People keep animals as pets.
+- [x] One kind of animal makes the best pet.
+:::
+
+Animals exist, and people keep animals as pets. But it's not the case that one kind of animal makes the objectively best pet.
+
+Questions that make false assumptions are sometimes called **loaded questions**. They aren't answerable, because any answer presupposes that the false assumption is true.
+::::
+
+### To unload a loaded question, drop the false assumption
+
+When we drop the assumption that one kind of animal makes the best pet, we might get this question.
+
+::: {.board say="Open and unloaded."}
+- Q: Which animals make good pets?
+:::
+
+This question is fine, at least for now. It's **open**, because it has more than one defensible answer, and it appears to be **unloaded**, because it doesn't seem to make a false assumption.
+
+## Claims that say too little
+
+Once a question has been determined, players select a specific answer. That sounds simple enough, and it is, but there are two things to watch out for: saying too little and saying too much.
+
+Suppose the players decide that the answer is "Dogs."
+
+::: {.board say="**Too little:** this isn't a complete sentence."}
+- Q: Which animals make good pets?
+- PRO: Dogs
+:::
+
+"Dogs" isn't a claim. A claim, for our purposes, is a complete sentence that is either true or false (although we might not know which it is). This note says *too little*.
+
+The fix is easy. The players simply write the complete sentence that they had in mind when they said "Dogs."
+
+## Claims that say too much
+
+This time, the players write "Dogs make good pets because they are naturally affectionate."
+
+::: {.board say="**Too much:** this asserts more than one claim."}
+- Q: Which animals make good pets?
+- PRO: Dogs make good pets because they are naturally affectionate.
+:::
+
+That's a complete sentence, so the players aren't saying too little. They are, however, saying *too much*, because this sentence asserts more than one claim. We want each note to assert only one, so compound sentences will often need to be divided into multiple notes.
+
+::: {.board say="none"}
+- Q: Which animals make good pets?
+- PRO: Dogs make good pets.
+- PRO: Dogs are naturally affectionate.
+:::
+
+This allows us to represent the relationship between those claims by placing "Dogs are naturally affectionate" beneath "Dogs make good pets," as [support](supporting-objecting.qmd).
+
+```{=typst}
+#pagebreak(weak: true)
+```
+
+## Your turn: what kind of question is it?
+
+### "Does it ever snow in Wisconsin?"
+
+:::: {.ask}
+::: {.choices}
+- [x] Closed
+- [ ] Loaded
+- [ ] Open and unloaded
+:::
+
+This question is **closed**. It has only one defensible answer: yes. Why might it matter? Maybe we're really wondering, "Should we visit Wisconsin in January?" That question is open.
+::::
+
+### "What is the one right way to spend a weekend?"
+
+:::: {.ask}
+::: {.choices}
+- [ ] Closed
+- [x] Loaded
+- [ ] Open and unloaded
+:::
+
+This question is **loaded**. It assumes that there is only one right way to spend a weekend, and that's false. If we drop that assumption, we might get "How should we spend this weekend?"
+::::
+
+### "Should our town build a new library?"
+
+:::: {.ask}
+::: {.choices}
+- [ ] Closed
+- [ ] Loaded
+- [x] Open and unloaded
+:::
+
+This question is **open**, because "yes" and "no" are both defensible. And it appears to be **unloaded**, because it doesn't seem to make a false assumption.
+::::
+
+## Puzzle: start the game
+
+Put three of these notes where they belong: a good question, an answer, and a support. The other four each have a problem that you now know how to spot.
+
+::: {.web-only}
+Drag a note, or choose it and then choose its spot.
+:::
+
+::: {.puzzle hint="Is the question open and unloaded? Is each claim one complete sentence that makes only one claim?"}
+- Q: What should we cook for dinner tonight?
+- PRO: We should cook chili for dinner tonight.
+- PRO: Chili is easy to make.
+- extra Q: Do people eat dinner?
+- extra Q: What is the only good thing to cook for dinner?
+- extra PRO: Chili
+- extra PRO: We should cook chili because it's easy to make.
+:::
+
+::: {.web-only}
+[Print this lesson](questions-claims.pdf)
+:::

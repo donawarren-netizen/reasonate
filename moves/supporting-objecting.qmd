@@ -1,0 +1,106 @@
+---
+title: "Supporting and objecting to claims"
+format:
+  html: default
+  typst:
+    papersize: us-letter
+---
+
+Reasonate is built to help players develop and understand the reasoning that bears upon an issue.
+
+Reasoning is composed of **claims** and **connections**. In Reasonate, claims are written on notes, and connections are shown by the color and position of the notes.
+
+## The rule
+
+::: {.web-only}
+```{=html}
+<div class="pair"><div><svg class="ico" aria-hidden="true"><use href="#rz-pillar"/></svg><p><b>Support</b><br>A <b>same color</b> note placed <b>below</b> a note gives us reason to think that the claim above it is <b>true</b>.</p></div>
+<div><svg class="ico" aria-hidden="true"><use href="#rz-broken"/></svg><p><b>Objection</b><br>A <b>different color</b> note placed <b>below</b> a note gives us reason to think that the claim above it is <b>false</b>.</p></div></div>
+```
+:::
+
+::: {.content-visible when-format="typst"}
+**Support.** A same color note placed below a note gives us reason to think that the claim above it is **true**.
+
+**Objection.** A different color note placed below a note gives us reason to think that the claim above it is **false**.
+:::
+
+## Same color: support
+
+::: {.board}
+- Q: Which animals make good pets?
+- PRO: Dogs make good pets.
+- PRO: Dogs are naturally affectionate.
+:::
+
+"Dogs are naturally affectionate" is a yellow note, placed beneath a yellow note that says "Dogs make good pets."
+
+Because the two notes are the same color, the one on the bottom is being given as a reason to think that the claim above it is true.
+
+## Different color: objection
+
+::: {.board}
+- Q: Which animals make good pets?
+- PRO: Dogs make good pets.
+- PRO: Dogs are naturally affectionate.
+- CON: Dogs are naturally hostile.
+:::
+
+A blue note placed beneath a yellow note gives us reason to think that the claim above it is false, because the notes are different colors.
+
+"Dogs are naturally hostile" would certainly give us reason to think that "Dogs are naturally affectionate" is false.
+
+## Your turn: blue beneath blue
+
+What if we put a blue note beneath a blue note? What would that note be doing to the claim above it?
+
+:::: {.ask answer="support"}
+Because it's the same color as the note above it, it gives us reason to think that the claim above it is *true*. To support the claim that dogs are naturally hostile, we might assert that dogs regularly attack people.
+
+::: {.board}
+- Q: Which animals make good pets?
+- PRO: Dogs make good pets.
+- PRO: Dogs are naturally affectionate.
+- CON: Dogs are naturally hostile.
+- CON: Dogs regularly attack people.
+:::
+::::
+
+## Your turn: yellow beneath blue
+
+If a player now puts a yellow note beneath that last blue note, what would that player be doing?
+
+:::: {.ask answer="objection"}
+Because the note is a different color, that player would be giving a reason to think that the claim above it is *false*. Maybe the player will claim that dog attacks are rare, which would show that "Dogs regularly attack people" is incorrect.
+
+::: {.board}
+- Q: Which animals make good pets?
+- PRO: Dogs make good pets.
+- PRO: Dogs are naturally affectionate.
+- CON: Dogs are naturally hostile.
+- CON: Dogs regularly attack people.
+- PRO: Dog attacks are rare.
+:::
+::::
+
+## Puzzle: where should we go on vacation?
+
+Put four of these notes where they belong: a question, an answer, a support, and an objection. Three notes won't be needed.
+
+::: {.web-only}
+Drag a note, or choose it and then choose its spot.
+:::
+
+::: {.puzzle}
+- Q: Where should we go on vacation?
+- PRO: We should go to New York City on vacation.
+- PRO: We could see *Phantom of the Opera* on Broadway.
+- CON: *Phantom of the Opera* isn't playing on Broadway.
+- extra PRO: We get two weeks of vacation every year.
+- extra PRO: New York City was originally called New Amsterdam.
+- extra CON: Andrew Lloyd Webber wrote the music for *Phantom of the Opera*.
+:::
+
+::: {.web-only}
+[Print this lesson](supporting-objecting.pdf)
+:::

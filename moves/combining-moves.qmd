@@ -1,0 +1,231 @@
+---
+title: "Combining moves"
+format:
+  html: default
+  typst:
+    papersize: us-letter
+---
+
+In real life, we sometimes make multiple moves so quickly that we need to slow down a bit to represent our reasoning. It helps to write the claims on sticky notes first, and then ask what each one is doing.
+
+## The four moves together
+
+Before we combine the moves, let's see all four at once.
+
+::: {.web-only}
+:::: {.rule-box}
+{{< include /assets/_four-moves.qmd >}}
+::::
+:::
+
+::: {.content-visible when-format="typst"}
+- **Below, same color: support.** "That's true because…"
+- **Below, different color: objection.** "That's false because…"
+- **To the right, same color: build a bridge.** "It's able to play its role because…"
+- **To the right, different color: break a bridge.** "It's unable to play its role because…"
+:::
+
+**Position** tells us what a note is about. A note placed *below* another note concerns that note's *truth*. A note placed to the *right* of another note concerns that note's *ability* to play its role.
+
+**Color** tells us which team it's on. If it's the *same* color, it's on that note's team. If it's a *different* color, it undermines that note's truth, or its ability to play its role.
+
+## "Not so" and "so what"
+
+When we make objections, it's not unusual to combine two moves:
+
+- [Objecting to a claim](supporting-objecting.qmd) is leveling a **"not so"** objection. It gives us reason to think that the claim is false.
+- [Breaking a bridge](breaking-bridges.qmd) is leveling a **"so what"** objection. It shows why the claim is unable to play its role, even if it's true.
+
+Suppose PRO says that we should not get a dog from the shelter because dogs in the shelter have behavior problems. Two thoughts occur to CON, who writes them on sticky notes.
+
+::: {.board say="none"}
+- Q: Should we get a dog from the shelter?
+- PRO: We should not get a dog from the shelter.
+- PRO: Dogs in the shelter have behavior problems.
+- loose CON: Many dogs in the shelter are well-adjusted.
+- loose CON: Behavior problems can resolve in a stable home.
+:::
+
+Now CON can figure out how those claims respond to PRO.
+
+### What is "Many dogs in the shelter are well-adjusted" doing?
+
+:::: {.ask}
+::: {.choices}
+- [x] Showing that PRO's claim is untrue
+- [ ] Showing that PRO's claim is unable to support the claim above it
+:::
+
+It's showing that "Dogs in the shelter have behavior problems" is untrue, so it goes *beneath* that claim as a "not so" objection.
+
+::: {.board say="none"}
+- Q: Should we get a dog from the shelter?
+- PRO: We should not get a dog from the shelter.
+- PRO: Dogs in the shelter have behavior problems.
+- CON: Many dogs in the shelter are well-adjusted.
+- loose CON: Behavior problems can resolve in a stable home.
+:::
+::::
+
+### What is "Behavior problems can resolve in a stable home" doing?
+
+:::: {.ask}
+::: {.choices}
+- [ ] Showing that PRO's claim is untrue
+- [x] Showing that PRO's claim is unable to support the claim above it
+:::
+
+It's showing why "Dogs in the shelter have behavior problems" is unable to establish that we shouldn't get a dog from the shelter, even if it happens to be true. So it goes to the *right* of that claim as a "so what" objection.
+
+::: {.board say="none"}
+- Q: Should we get a dog from the shelter?
+- PRO: We should not get a dog from the shelter.
+- PRO: Dogs in the shelter have behavior problems. | CON: Behavior problems can resolve in a stable home.
+- CON: Many dogs in the shelter are well-adjusted.
+:::
+
+Now we can see why the "not so / so what" combination works so well. In practice, it's often expressed in "not true / even if" language, like this:
+
+> "It's **not true** that dogs in the shelter have behavior problems, because many dogs in the shelter are well-adjusted. And **even if** that were true, behavior problems can resolve in a stable home."
+::::
+
+## Supports that stand on their own
+
+Like CON, PRO can make combination moves. Suppose that three claims in support of "We should not get a puppy from a breeder" occur to PRO. Each note should assert only one claim, so PRO writes three notes.
+
+::: {.board say="none"}
+- Q: Should we get a puppy from a breeder?
+- PRO: We should not get a puppy from a breeder.
+- loose PRO: Breeders treat their dogs poorly.
+- loose PRO: Many dogs in the shelter need homes.
+- loose PRO: We shouldn't support breeders.
+:::
+
+Now PRO can identify the relationships that these claims bear to one another.
+
+:::::: {.walk}
+:::: {.step}
+### Look for a chain
+
+::: {.board say="none"}
+- Q: Should we get a puppy from a breeder?
+- PRO: We should not get a puppy from a breeder.
+- PRO: We shouldn't support breeders.
+- PRO: Breeders treat their dogs poorly.
+- loose PRO: Many dogs in the shelter need homes.
+:::
+
+"Breeders treat their dogs poorly" is a reason to accept "We shouldn't support breeders." And that, in turn, is a reason to accept "We should not get a puppy from a breeder."
+::::
+
+:::: {.step}
+### Place what's left
+
+::: {.board say="none"}
+- Q: Should we get a puppy from a breeder?
+- PRO: We should not get a puppy from a breeder.
+- PRO: We shouldn't support breeders. & PRO: Many dogs in the shelter need homes.
+- PRO: Breeders treat their dogs poorly.
+:::
+
+"Many dogs in the shelter need homes" is *another* reason to think that we should not get a puppy from a breeder.
+
+It does **not** build a bridge from "We shouldn't support breeders." It's a separate support, and we can indicate that by leaving more space between the notes.
+::::
+
+:::: {.step}
+### Short on space? Draw arrows
+
+::: {.board .arrows say="none"}
+- Q: Should we get a puppy from a breeder?
+- PRO: We should not get a puppy from a breeder.
+- PRO: We shouldn't support breeders. & PRO: Many dogs in the shelter need homes.
+- PRO: Breeders treat their dogs poorly.
+:::
+
+If there isn't enough room to spread out the notes, we can show that two notes support a claim independently by writing an arrow on each one, pointing to the note supported.
+::::
+::::::
+
+## Claims we haven't stated
+
+Sometimes, organizing our claims can show us that we're drawing a conclusion we haven't taken the time to recognize.
+
+Suppose PRO gives a different answer, "We should get a puppy from a breeder," and thinks of three claims in support of it.
+
+::: {.board say="none"}
+- Q: Should we get a puppy from a breeder?
+- PRO: We should get a puppy from a breeder.
+- PRO: Getting a puppy from a responsible breeder supports good breeding practices. | PRO: Good breeding practices promote the overall health of the breed. | PRO: We would like to promote the health of the breed.
+:::
+
+None of these claims is a reason to believe another one. Instead, all three work together to support the claim above, in exactly the way that support and bridge claims work together.
+
+If PRO wants to leave their reasoning like this, they can. But sometimes it's nice to think about how we can combine claims two at a time.
+
+### What follows from the first two claims?
+
+:::: {.ask}
+::: {.choices}
+- [ ] Responsible breeders are easy to find.
+- [x] Getting a puppy from a responsible breeder promotes the overall health of the breed.
+- [ ] We would like to get a healthy puppy.
+:::
+
+"Getting a puppy from a responsible breeder promotes the overall health of the breed" follows from them. PRO is, in fact, committed to that claim and has probably had it in the back of their mind. They just didn't *state* it. Once it's stated, PRO can see that it works directly with "We would like to promote the health of the breed."
+
+::: {.board say="none"}
+- Q: Should we get a puppy from a breeder?
+- PRO: We should get a puppy from a breeder.
+- PRO: **Getting a puppy from a responsible breeder promotes the overall health of the breed.** | PRO: We would like to promote the health of the breed.
+- PRO: Getting a puppy from a responsible breeder supports good breeding practices. | PRO: Good breeding practices promote the overall health of the breed.
+:::
+
+Is it *required* to fill in an unstated claim that follows from the claims we made? No.
+
+Is it *helpful*? Yes, sometimes. It can help us to slow down our thinking and see the intermediate steps we're making, and that can be illuminating.
+::::
+
+## Two jobs for reasoning moves
+
+**They help us to generate claims.** If we're not sure what to say, we can ask, "How can I support this?" "How can I object to this?" "How can I build a bridge?" and "How can I break a bridge?"
+
+**They help us to organize claims.** They allow us to see how the claims we naturally make are related to each other, and they can help us to fill in claims that we didn't think to state.
+
+## Two puzzles
+
+Fill in the blanks. In each puzzle, three notes won't be needed.
+
+::: {.web-only}
+Drag a note, or choose it and then choose its spot.
+:::
+
+### The bus
+
+CON has a "not so" objection and a "so what" objection. Which is which?
+
+::: {.puzzle}
+- given PRO: We should take the bus to work.
+- given PRO: The bus is the cheapest way to get to work. | CON: The cheapest way to travel isn't always the best way.
+- CON: Walking to work is free.
+- extra CON: Some buses run on electricity.
+- extra CON: The bus route has twelve stops.
+- extra CON: Our neighbors have a new car.
+:::
+
+### The garden
+
+PRO has two separate supports, and one of them has a support of its own.
+
+::: {.puzzle}
+- given PRO: We should plant a vegetable garden.
+- PRO: We would eat more vegetables. & PRO: Gardening is a relaxing hobby.
+- PRO: People tend to eat the food that they grow.
+- extra PRO: Tomatoes are technically fruits.
+- extra PRO: The hardware store is open on Sundays.
+- extra PRO: Carrots come in several colors.
+:::
+
+::: {.web-only}
+[Print this lesson](combining-moves.pdf)
+:::

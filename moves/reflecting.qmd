@@ -1,0 +1,120 @@
+---
+title: "Reflecting"
+format:
+  html: default
+  typst:
+    papersize: us-letter
+---
+
+At any point in a dialogue, players may offer a **reflection** to highlight points of agreement, disagreement, or uncertainty.
+
+## Three marks
+
+::: {.web-only}
+```{=html}
+<div class="pair trio"><div><svg class="ico" aria-hidden="true"><use href="#rz-agreed"/></svg><p><b>Agreement</b><br>If all players agree that a claim is true, they can mark that claim with a <b>check</b>.</p></div>
+<div><svg class="ico" aria-hidden="true"><use href="#rz-disputed"/></svg><p><b>Disagreement</b><br>If players disagree about the truth of a claim, they can mark that claim with an <b>X</b>.</p></div>
+<div><svg class="ico" aria-hidden="true"><use href="#rz-uncertain"/></svg><p><b>Uncertainty</b><br>If players aren’t sure about the truth of a claim, they can mark that claim with a <b>question mark</b>.</p></div></div>
+```
+:::
+
+::: {.content-visible when-format="typst"}
+**Agreement.** If all players agree that a claim is true, they can mark that claim with a **check**.
+
+**Disagreement.** If players disagree about the truth of a claim, they can mark that claim with an **X**.
+
+**Uncertainty.** If players aren’t sure about the truth of a claim, they can mark that claim with a **question mark**.
+:::
+
+## What bridges bring to light
+
+Let's consider the reasoning that emerged when we discussed [requests](requesting.qmd).
+
+::: {.board say="none"}
+- Q: Is it morally permissible to have pets?
+- PRO: Pet ownership is morally wrong.
+- PRO: Owning pets damages the pet owner's character. & PRO: Pet ownership violates the rights of a sentient being. | PRO: It's morally wrong to violate the rights of a sentient being.
+- PRO: Owning pets leads people to devalue human beings. // PRO: Pet ownership involves controlling the life of a sentient being. | PRO: Sentient beings have a right to control their own lives.
+- below right CON: Controlling the life of a small child doesn't violate the child's rights.
+:::
+
+Two of these claims are here because CON asked PRO to build bridges: "It's morally wrong to violate the rights of a sentient being" and "Sentient beings have a right to control their own lives."
+
+It's not unusual for people to leave such bridging claims unstated, but it can be *incredibly* useful to fill them in, because it can allow everyone to appreciate the points of agreement and disagreement.
+
+## Your turn: which mark fits?
+
+### "Controlling the life of a small child doesn't violate the child's rights."
+
+PRO and CON see this differently. They don't want to examine the reasoning for or against the claim right now, perhaps because they don't have time or don't think it would be productive.
+
+:::: {.ask}
+::: {.choices}
+- [ ] Check (agreement)
+- [x] X (disagreement)
+- [ ] Question mark (uncertainty)
+:::
+
+PRO and CON can note this point of **disagreement** by marking the claim with an X.
+::::
+
+### "It's morally wrong to violate the rights of a sentient being."
+
+This is one of PRO's bridging claims. CON thinks it over and finds nothing in it to dispute.
+
+:::: {.ask}
+::: {.choices}
+- [x] Check (agreement)
+- [ ] X (disagreement)
+- [ ] Question mark (uncertainty)
+:::
+
+Just as importantly, CON can acknowledge that they *agree* with PRO's claim. The players mark this point of **agreement** with a check.
+::::
+
+### "Owning pets leads people to devalue human beings."
+
+When CON requested a review of this claim, all PRO could say was that they had read a study or a blog post about it, or something. The players agreed to check the facts later. Eventually, they agree that they don't have the time, resources, or energy to investigate.
+
+:::: {.ask}
+::: {.choices}
+- [ ] Check (agreement)
+- [ ] X (disagreement)
+- [x] Question mark (uncertainty)
+:::
+
+The players can record their **uncertainty** about the claim by putting a question mark on the note.
+
+Here's the map with all three marks.
+
+::: {.board say="none"}
+- Q: Is it morally permissible to have pets?
+- PRO: Pet ownership is morally wrong.
+- PRO: Owning pets damages the pet owner's character. & PRO: Pet ownership violates the rights of a sentient being. | agreed PRO: It's morally wrong to violate the rights of a sentient being.
+- uncertain PRO: Owning pets leads people to devalue human beings. // PRO: Pet ownership involves controlling the life of a sentient being. | PRO: Sentient beings have a right to control their own lives.
+- below right disputed CON: Controlling the life of a small child doesn't violate the child's rights.
+:::
+::::
+
+## Did they win?
+
+Suppose these players had chosen this [win condition](win-condition.qmd): "The players win if the points of agreement and uncertainty outnumber the points of disagreement." Going by the marks on their notes, did they win?
+
+:::: {.ask}
+::: {.choices}
+- [x] Yes
+- [ ] No
+:::
+
+Yes. They marked one point of agreement and one point of uncertainty, but only one point of disagreement. That's two to one, so the players won together, even though they haven't settled the question that they started with.
+::::
+
+## Why reflect?
+
+By noting points of agreement, disagreement, and uncertainty, we can recognize commonalities, acknowledge real differences, and appreciate where the conversation might profitably go next.
+
+::: {.web-only}
+That's the last lesson, so you're ready to play. Review [how to play](../index.qmd#play), or [open the Reasonate editor](../editor/index.html) and start a map.
+
+[Print this lesson](reflecting.pdf)
+:::
