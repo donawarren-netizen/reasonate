@@ -26,14 +26,14 @@ website:
       - {text: "Reasonate at a glance", href: summary.qmd}
       - section: "Lessons"
         contents:
-          - {text: "1\\. Setting a win condition", href: moves/win-condition.qmd}
-          - {text: "2\\. Asking questions and making claims", href: moves/questions-claims.qmd}
-          - {text: "3\\. Supporting and objecting to claims", href: moves/supporting-objecting.qmd}
-          - {text: "4\\. Building bridges", href: moves/building-bridges.qmd}
-          - {text: "5\\. Breaking bridges", href: moves/breaking-bridges.qmd}
-          - {text: "6\\. Combining moves", href: moves/combining-moves.qmd}
-          - {text: "7\\. Requesting", href: moves/requesting.qmd}
-          - {text: "8\\. Reflecting", href: moves/reflecting.qmd}
+          - {text: "1. Setting a win condition", href: moves/win-condition.qmd}
+          - {text: "2. Asking questions and making claims", href: moves/questions-claims.qmd}
+          - {text: "3. Supporting and objecting to claims", href: moves/supporting-objecting.qmd}
+          - {text: "4. Building bridges", href: moves/building-bridges.qmd}
+          - {text: "5. Breaking bridges", href: moves/breaking-bridges.qmd}
+          - {text: "6. Combining moves", href: moves/combining-moves.qmd}
+          - {text: "7. Requesting", href: moves/requesting.qmd}
+          - {text: "8. Reflecting", href: moves/reflecting.qmd}
   page-footer:
     left: "© Dōna Warren. Reasonate is shared under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)."
     right: "[dwarren@uwsp.edu](mailto:dwarren@uwsp.edu)"
