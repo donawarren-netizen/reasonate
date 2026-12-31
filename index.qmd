@@ -12,7 +12,7 @@ page-navigation: false
 
 Take a hard question. Write one claim per sticky note. See how the reasoning fits together, and work it out side by side.
 
-[How to play](#play){.btn-go} [Learn the moves](moves/questions-claims.qmd){.btn-go .alt}
+[How to play](#play){.btn-go} [Learn the moves](moves/questions-claims.qmd){.btn-go .alt} [Open the map editor (new tab)](editor/index.html){.btn-go .alt target="_blank" rel="noopener"}
 :::::
 
 ::::: {.stage .wood}
@@ -74,16 +74,16 @@ You need sticky notes in three colors (one for questions, one for PRO, one for C
 ## Learn the moves
 
 ```{=html}
-<ul class="lessons">
-<li><a class="new" href="moves/win-condition.html">Setting a win condition</a><span>Lesson, practice</span></li>
-<li><a class="new" href="moves/questions-claims.html">Asking questions and making claims</a><span>Lesson, puzzle</span></li>
-<li><a class="new" href="moves/supporting-objecting.html">Supporting and objecting to claims</a><span>Lesson, puzzle</span></li>
-<li><a class="new" href="moves/building-bridges.html">Building bridges</a><span>Lesson, 4 puzzles</span></li>
-<li><a class="new" href="moves/breaking-bridges.html">Breaking bridges</a><span>Lesson, 2 puzzles</span></li>
-<li><a class="new" href="moves/combining-moves.html">Combining moves</a><span>Lesson, 2 puzzles</span></li>
-<li><a class="new" href="moves/requesting.html">Requesting</a><span>Lesson, practice</span></li>
-<li><a class="new" href="moves/reflecting.html">Reflecting</a><span>Lesson, practice</span></li>
-</ul>
+<ol class="lessons">
+<li><a class="new" href="moves/win-condition.html">1. Setting a win condition</a><span>Lesson, practice</span></li>
+<li><a class="new" href="moves/questions-claims.html">2. Asking questions and making claims</a><span>Lesson, puzzle</span></li>
+<li><a class="new" href="moves/supporting-objecting.html">3. Supporting and objecting to claims</a><span>Lesson, puzzle</span></li>
+<li><a class="new" href="moves/building-bridges.html">4. Building bridges</a><span>Lesson, 4 puzzles</span></li>
+<li><a class="new" href="moves/breaking-bridges.html">5. Breaking bridges</a><span>Lesson, 2 puzzles</span></li>
+<li><a class="new" href="moves/combining-moves.html">6. Combining moves</a><span>Lesson, 2 puzzles</span></li>
+<li><a class="new" href="moves/requesting.html">7. Requesting</a><span>Lesson, practice</span></li>
+<li><a class="new" href="moves/reflecting.html">8. Reflecting</a><span>Lesson, practice</span></li>
+</ol>
 ```
 
 ::::: {.listen}
@@ -110,11 +110,18 @@ If you use a screen reader, each map is a list. After each note, you'll hear how
 ::::::
 
 :::::: {.band .green #online}
-## Play online
+## Map a dialogue
 
+::::: {.rz-show}
+:::: {}
 No sticky notes handy? Build the map on a shared screen instead. The editor adds the right color in the right place, and your map stays on your own device.
 
-[Open the Reasonate editor (new tab)](editor/index.html){.btn-go target="_blank" rel="noopener"}
+If you're new to Reasonate, start with the example. It's a short dialogue about cats that you can explore and change.
+
+[Start with an example (new tab)](editor/index.html#example){.btn-go target="_blank" rel="noopener"} [Open the map editor (new tab)](editor/index.html){.btn-go .alt target="_blank" rel="noopener"}
+::::
+![](assets/editor-example.png){fig-alt="The map editor with the cats example open. The question is at the top, with PRO's answer below it. Yellow PRO boxes and blue CON boxes branch out underneath. You can explore the same map by choosing Start with an example."}
+:::::
 ::::::
 
 :::::: {.band #groups}

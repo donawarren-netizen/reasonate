@@ -46,6 +46,7 @@ main:not(.page-layout-custom) section.level2 { margin-top: 2.6rem; }
 .hero h1 { font: 600 clamp(2.3rem, 4.6vw, 3.5rem)/1.05 'Cinzel', serif; margin: 0 0 1rem; color: #fff; }
 .hero p { font-size: 1.2rem; line-height: 1.45; }
 .btn-go { display: inline-block; margin: .5rem .6rem 0 0; padding: .65rem 1.15rem; border-radius: 4px; background: var(--pro); color: var(--ink) !important; font-weight: 700; text-decoration: none; }
+.rz-show { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2.2rem; align-items: center; } .rz-show img { display: block; width: 100%; height: auto; border-radius: 6px; } .rz-show figure, .rz-show p { margin: 0 0 1rem; }
 .btn-go:hover { background: #ffec9c; } .btn-go.alt { background: transparent; color: #fff !important; box-shadow: inset 0 0 0 2px #fff; }
 .stage { display: flex; flex-direction: column; justify-content: center; min-height: 560px; padding: 24px 16px; }
 .stage .rz-board { background: none; padding: 0; margin: 0; }
@@ -124,7 +125,7 @@ html { scroll-padding-top: 84px; }
 .choices button { text-align: left; }
 .choices button:not(:has(.ico)) { padding: 8px 16px; }
 
-@media (max-width: 860px) { .hero-in, .rz-puzzle { grid-template-columns: minmax(0,1fr); } .hero-copy { padding: 2.4rem 20px; } .stage { min-height: 0; padding-block: 28px; } .three, .pair, .pair.trio, .wins { grid-template-columns: minmax(0,1fr); } .steps { columns: 1; } }
+@media (max-width: 860px) { .hero-in, .rz-puzzle { grid-template-columns: minmax(0,1fr); } .hero-copy { padding: 2.4rem 20px; } .stage { min-height: 0; padding-block: 28px; } .rz-show, .three, .pair, .pair.trio, .wins { grid-template-columns: minmax(0,1fr); } .steps { columns: 1; } }
 @media (max-width: 640px) {
   .rz-board li { grid-template-columns: 42px minmax(0,1fr); } .tile { width: 42px; } .bubble { grid-column: 2; } .bubble::before { left: 18px; top: -9px; margin: 0; border: 7px solid transparent; border-bottom: 9px solid #fff; border-top: 0; }
   .rz-board.wide, .rz-board.wide.big { padding: 14px 6px 18px; gap: 4px; } .rz-board.wide .apart-l { margin-right: 6px; } .rz-board.wide .apart-r { margin-left: 6px; } .rz-board.wide.big .note { font-size: .74rem; padding: 4px 3px 7px; } .rz-board.wide.big .tag { font-size: .66rem; min-height: 19px; } .rz-board.wide.big .tile .ico { width: 18px; height: 18px; } .rz-board.wide li { grid-template-columns: none; }

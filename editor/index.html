@@ -1309,6 +1309,9 @@ body.high-contrast .mapjs-node.attr_eval_accepted::after, body.high-contrast .ma
 	position: fixed; left: 50%; bottom: 74px; transform: translateX(-50%); z-index: 1500; max-width: min(520px, 90vw);
 	padding: 10px 16px; border-radius: 8px; background: #2b3036; color: #fff; font-size: 14px; line-height: 1.4;
 }
+/* out of the map's way: maps are narrow at the top */
+.rs-toast.corner { left: auto; right: 16px; bottom: auto; top: 96px; transform: none; max-width: 250px; }
+@media (max-width: 700px) { .rs-toast.corner { left: 16px; top: 56px; max-width: none; } }
 .rs-toast:empty { visibility: hidden; }
 .rs-key { border-collapse: collapse; margin: 0 0 14px; }
 .rs-key th, .rs-key td { padding: 6px 14px 6px 0; text-align: left; border-bottom: 1px solid var(--chrome-line); }
@@ -21455,13 +21458,13 @@ jquery-hammerjs/jquery.hammer-full.js:
   };
   var toast = null;
   var timer = 0;
-  function notify(text) {
+  function notify(text, ms, where) {
     if (toast) {
       toast.remove();
     }
     window.clearTimeout(timer);
     toast = document.createElement("div");
-    toast.className = "rs-toast";
+    toast.className = "rs-toast" + (where ? " " + where : "");
     toast.setAttribute("role", "status");
     document.body.appendChild(toast);
     window.requestAnimationFrame(() => {
@@ -21474,7 +21477,7 @@ jquery-hammerjs/jquery.hammer-full.js:
         toast.remove();
         toast = null;
       }
-    }, 5e3);
+    }, ms || 5e3);
   }
 
   // app/js/drop-policy.js
@@ -21609,6 +21612,25 @@ jquery-hammerjs/jquery.hammer-full.js:
       const kids2 = node.ideas || {};
       Object.keys(kids2).forEach((key) => normalizeTitles(kids2[key]));
     };
+    const showWholeMap = function() {
+      const extent = function() {
+        const rects = Array.from(container.querySelectorAll(".mapjs-node")).map((n) => n.getBoundingClientRect());
+        return {
+          left: Math.min(...rects.map((r) => r.left)),
+          right: Math.max(...rects.map((r) => r.right)),
+          top: Math.min(...rects.map((r) => r.top)),
+          bottom: Math.max(...rects.map((r) => r.bottom))
+        };
+      }, view = container.getBoundingClientRect(), map = extent(), scale = Math.min(1, (view.width - 32) / (map.right - map.left), (view.height - 56) / (map.bottom - map.top));
+      if (scale < 1) {
+        mapModel.scale("fit", scale);
+      }
+      const stage = jQuery(container).find("[data-mapjs-role=stage]"), size = stage.data();
+      stage.data({ width: size.width + view.width, height: size.height + view.height }).updateStage();
+      const now = extent();
+      container.scrollLeft += (now.left + now.right) / 2 - (view.left + view.width / 2);
+      container.scrollTop += (now.top + now.bottom) / 2 - (view.top + view.height / 2);
+    };
     mapModel.addEventListener("nodeClicked", (id) => mapModel.selectNode(id));
     installDropPolicy(mapModel);
     jQuery(container).domMapWidget(console, mapModel, false);
@@ -21657,6 +21679,9 @@ jquery-hammerjs/jquery.hammer-full.js:
               mapModel.centerOnNode(rootId);
             }
             mapModel.resetView();
+            if (options && options.fitAll) {
+              showWholeMap();
+            }
             if (selectRoot) {
               if (!document.querySelector(".panel-overlay")) {
                 container.focus();
@@ -22827,6 +22852,41 @@ jquery-hammerjs/jquery.hammer-full.js:
     return analyticsApi;
   }
 
+  // app/js/example.js
+  var EXAMPLE_NAME = "Pets example.mup";
+  var DIALOGUE = ["Q", "Which animals make good pets?", [
+    ["P", "Cats make good pets.", [
+      ["P", "Cats are independent."],
+      ["P", "People like independent pets.", [
+        ["C", "People like to feel needed."],
+        ["C", "Independent pets don’t make people feel needed."],
+        ["P", "People can feel needed by their friends and family."]
+      ]]
+    ]]
+  ]];
+  function exampleMap() {
+    let id = 0;
+    const keyed = (list) => Object.fromEntries(list.map((n, i) => [i + 1, n])), box2 = function(entry) {
+      const node = { id: ++id, title: entry[1], attr: boxAttr(entry[0]) }, below2 = entry.slice(2);
+      if (below2.length) {
+        node.ideas = keyed(below2.map((boxes) => ({
+          id: ++id,
+          title: "group",
+          attr: Object.assign({}, LINK_ATTR),
+          ideas: keyed(boxes.map(box2))
+        })));
+      }
+      return node;
+    };
+    return {
+      formatVersion: 3,
+      id: "root",
+      title: "Pets example",
+      attr: { theme: "argMappingSimple" },
+      ideas: { 1: box2(DIALOGUE) }
+    };
+  }
+
   // app/js/file-io.js
   var AUTOSAVE_KEY = "because.autosave";
   var NAME_KEY = "because.autosave.name";
@@ -23072,6 +23132,14 @@ jquery-hammerjs/jquery.hammer-full.js:
             ideas: { 1: { id: 1, title: CONCLUSION_PLACEHOLDER, attr: boxAttr("Q") } }
           }, { selectRoot: true });
           adoptDocument("untitled.mup", false, null);
+        });
+      },
+      openExample() {
+        io.guardUnsaved(function() {
+          noteMapSource("example");
+          engine.loadMap(exampleMap(), { selectRoot: true, fitAll: true });
+          adoptDocument(EXAMPLE_NAME, false, null);
+          notify("This is an example. Change anything you like, or choose File > New to start your own.", 12e3, "corner");
         });
       },
       open() {
@@ -23396,7 +23464,7 @@ jquery-hammerjs/jquery.hammer-full.js:
 
   // app/js/intro.js
   var KEY2 = "because.intro.dismissed";
-  function makeIntro() {
+  function makeIntro(quiet) {
     let overlay = null, modal = null;
     const close = function(rememberChoice) {
       if (!overlay) {
@@ -23432,7 +23500,7 @@ jquery-hammerjs/jquery.hammer-full.js:
         onRequestClose: () => close(true)
       });
     };
-    if (storage.read(KEY2) !== "1") {
+    if (!quiet && storage.read(KEY2) !== "1") {
       show("first_visit");
     }
     return { show: () => show("menu"), hide: () => close(false) };
@@ -23999,6 +24067,7 @@ jquery-hammerjs/jquery.hammer-full.js:
       ]],
       ["Help", () => [
         ["How this works", () => intro.show()],
+        ["Open the example", () => io.openExample()],
         ["Keyboard shortcuts (?)", commands.showShortcuts],
         ["About and licenses", showAbout]
       ]]
@@ -24941,7 +25010,7 @@ jquery-hammerjs/jquery.hammer-full.js:
         };
       });
       return wrapped;
-    }, io = makeFileIO(engine, status), drive = null, onedrive = null, numberEdit = null, nodeStyle = null, loading = makeLoading(), intro = makeIntro(), print = makePrint(document.getElementById("map-container"));
+    }, io = makeFileIO(engine, status), drive = null, onedrive = null, numberEdit = null, nodeStyle = null, loading = makeLoading(), wantsExample = window.location.hash === "#example", intro = makeIntro(wantsExample), print = makePrint(document.getElementById("map-container"));
     let layout = null;
     const menus = makeMenus(
       instrument("menu"),
@@ -25038,7 +25107,13 @@ jquery-hammerjs/jquery.hammer-full.js:
         }
       });
     };
-    if (src && io.hasUnsavedDraft() && io.restoreAutosave()) {
+    if (wantsExample) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      if (io.hasUnsavedDraft()) {
+        io.restoreAutosave();
+      }
+      io.openExample();
+    } else if (src && io.hasUnsavedDraft() && io.restoreAutosave()) {
       intro.hide();
       io.guardUnsaved(openLinkedMap);
     } else if (src) {

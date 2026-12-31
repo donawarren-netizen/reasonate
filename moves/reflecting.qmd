@@ -114,7 +114,7 @@ Yes. They marked one point of agreement and one point of uncertainty, but only o
 By noting points of agreement, disagreement, and uncertainty, we can recognize commonalities, acknowledge real differences, and appreciate where the conversation might profitably go next.
 
 ::: {.web-only}
-That's the last lesson, so you're ready to play. Review [how to play](../index.qmd#play), or [open the Reasonate editor (new tab)](../editor/index.html){target="_blank" rel="noopener"} and start a map.
+That's the last lesson, so you're ready to play. Review [how to play](../index.qmd#play), or [open the map editor (new tab)](../editor/index.html){target="_blank" rel="noopener"} and start a map.
 
 [Print this lesson](reflecting.pdf)
 :::
