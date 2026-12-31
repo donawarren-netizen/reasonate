@@ -1,0 +1,164 @@
+/*
+ * Because presentation layer, loaded after mapjs-default-styles.css.
+ * The map's own MindMup theme JSON drives colors/borders/spacing; the
+ * generated theme CSS hardcodes the family "NotoSans" (no space), so the
+ * font faces below intercept that name — exactly how classic MindMup shipped
+ * it (a single regular face, so the theme's weight 200 resolves to 400).
+ */
+@font-face {
+	font-family: 'NotoSans';
+	src: url('../fonts/NotoSans-400.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+}
+@font-face {
+	font-family: 'NotoSans';
+	src: url('../fonts/NotoSans-700.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+}
+/* Sticky-note handwriting (Architects Daughter — MindMup's sticky font) */
+@font-face {
+	font-family: 'Architects Daughter';
+	src: url('../fonts/ArchitectsDaughter.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+}
+
+.mapjs-connector-text {
+	font-family: 'NotoSans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+/*
+ * Number badge. The theme places decorations at the top edge, position end,
+ * overlapping the border; the engine reserves no space for top-edge
+ * decorations, so the badge straddles the top-right corner like MindMup.
+ * The label itself carries the blue fill + white ring, with the outer blue
+ * rim drawn by a box-shadow; the container stays transparent so nothing
+ * shows when numbering is off (the engine then hides the label span but
+ * leaves the decorations container in place).
+ */
+/*
+ * Claims paint above their bracket. A group is a 16px transparent strip
+ * sitting just above its claims, created after them, so at the shared
+ * z-index 2 it covered the part of the badge that overhangs the claim's
+ * top edge — and, because the decorations container swallows clicks, that
+ * made the badge of every grouped claim unclickable. The strip carries no
+ * visuals of its own (the bracket is SVG, below both), so nothing else
+ * moves.
+ */
+.mapjs-node:not(.attr_group) {
+	z-index: 3;
+}
+/*
+ * The strip of a bracket that overhangs a bracket nested under it is the
+ * label band for that nested reason or objection (label-edit.js): clicking
+ * it edits the label instead of selecting the bracket the pixels belong to,
+ * so the pointer says text there. The band has no element of its own — the
+ * class rides the container while the pointer is inside one.
+ */
+#map-container.label-band-hover,
+#map-container.label-band-hover .mapjs-node {
+	cursor: text;
+}
+.mapjs-node .mapjs-decorations {
+	background: transparent;
+	border-radius: 12px;
+	height: 24px;
+	min-width: 24px;
+	top: -14px !important;
+	right: 0 !important;
+	text-align: center;
+}
+.mapjs-label {
+	display: inline-block;
+	box-sizing: border-box;
+	margin: 2px;
+	padding: 0 4px;
+	min-width: 20px;
+	height: 20px;
+	border: 1px solid #ffffff;
+	border-radius: 10px;
+	background: rgba(34, 170, 224, 0.8);
+	box-shadow: 0 0 0 2px rgba(34, 170, 224, 0.8);
+	opacity: 1;
+	color: #ffffff;
+	font: 700 12px/18px 'NotoSans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+	text-align: center;
+	vertical-align: top;
+	/* the pill widens with its text (min-width holds 1.1 to 2.10 steady);
+	   clicking it opens the editor in number-edit.js */
+	white-space: nowrap;
+	cursor: pointer;
+}
+.mapjs-label:hover {
+	background: rgba(34, 170, 224, 1);
+	box-shadow: 0 0 0 2px rgba(34, 170, 224, 1);
+}
+
+/*
+ * MindMup's newer renderer keeps the base 7px node padding and adds the theme
+ * text margin (5) on top -> 12px inset; the 2018 engine replaces the padding
+ * with the margin. Groups must stay untouched (they are sized by children).
+ */
+.mapjs-node:not(.attr_group) {
+	padding: 12px !important;
+}
+
+/* Sticky notes: theme augmentation colors them; the handwriting face and the
+ * slight oblique are CSS (the generated font shorthand must be beaten). */
+.mapjs-node.sticky_note {
+	font-family: 'Architects Daughter', cursive !important;
+	font-style: oblique 7deg !important;
+	font-weight: 400 !important;
+}
+.mapjs-node.sticky_note .mapjs-decorations {
+	/* stickies keep plain link/attachment icons, not the number pill */
+	background: transparent;
+}
+
+/* Claim-evaluation marks (app extension; MindMup shows a blue circle with a
+ * red no-entry mark on claims marked false) */
+.mapjs-node.attr_eval_rejected::after,
+.mapjs-node.attr_eval_accepted::after {
+	content: '\1F6AB';
+	/* empty alternative text: a11y-canvas.js describes the mark in words */
+	content: '\1F6AB' / '';
+	position: absolute;
+	top: -12px;
+	right: -10px;
+	width: 24px;
+	height: 24px;
+	background: rgba(34, 170, 224, 0.85);
+	border-radius: 50%;
+	font-size: 14px;
+	line-height: 24px;
+	text-align: center;
+}
+.mapjs-node.attr_eval_accepted::after {
+	content: '\2714\FE0F';
+	content: '\2714\FE0F' / '';
+}
+
+/* View > High-contrast map colours (dark-mode.js): white badge text at
+ * 5.86:1, and evaluation discs at 3:1 or more against the canvas */
+body.high-contrast .mapjs-label,
+body.high-contrast .mapjs-label:hover {
+	background: #0b6aa0;
+	box-shadow: 0 0 0 2px #0b6aa0;
+}
+body.high-contrast .mapjs-node.attr_eval_rejected::after,
+body.high-contrast .mapjs-node.attr_eval_accepted::after {
+	background: #0b6aa0;
+}
+body.dark.high-contrast .mapjs-node.attr_eval_rejected::after,
+body.dark.high-contrast .mapjs-node.attr_eval_accepted::after {
+	background: #22aae0;
+}
+
+/* The theme says maxWidth 146 but MindMup's rendered wrap measures ~154px
+ * (their renderer adds padding on top of the span width); with real NotoSans
+ * metrics 146 wraps too early. */
+.mapjs-node span {
+	max-width: 154px !important;
+}

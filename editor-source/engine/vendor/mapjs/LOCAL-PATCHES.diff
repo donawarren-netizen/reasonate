@@ -1,0 +1,1027 @@
+diff --git a/src/browser/dom-map-controller.js b/src/browser/dom-map-controller.js
+index a5cd76c..395e549 100644
+--- a/src/browser/dom-map-controller.js
++++ b/src/browser/dom-map-controller.js
+@@ -271,7 +271,7 @@ module.exports = function DomMapController(mapModel, stageElement, touchEnabled,
+ 		textBox.appendTo('body').updateNodeContent(
+ 			idea,
+ 			themeSource(),
+-			{resourceTranslator: translateToPixel, level: level, decorations: ['left', 'right']}
++			{resourceTranslator: translateToPixel, level: level, decorations: ['left', 'right', 'top', 'bottom']}
+ 		);
+ 		result = {
+ 			width: Math.ceil(textBox.outerWidth(true)),
+@@ -320,6 +320,16 @@ module.exports = function DomMapController(mapModel, stageElement, touchEnabled,
+ 					mapModel.toggleCollapse('mouse');
+ 					return;
+ 				}
++				/* LOCAL PATCH: hammer v1 calls two quick taps a doubletap even
++				   when they hit different nodes (it never measures the distance
++				   BETWEEN the taps), and editNode targets the selected node —
++				   so clicking quickly between nodes opened an editor on the
++				   previous node and swallowed the selection. Editing is only
++				   a double tap on the node that is already selected. */
++				if (mapModel.getSelectedNodeId() !== node.id) {
++					mapModel.selectNode(node.id);
++					return;
++				}
+ 				mapModel.editNode('mouse');
+ 			})
+ 			.on('attachment-click', function () {
+diff --git a/src/browser/dom-map-widget.js b/src/browser/dom-map-widget.js
+index 7dd0cdd..65ca2ee 100644
+--- a/src/browser/dom-map-widget.js
++++ b/src/browser/dom-map-widget.js
+@@ -3,7 +3,7 @@ const $ = require('jquery'),
+ 	_ = require('underscore'),
+ 	createSVG = require('./create-svg');
+ 
+-require('imports-loader?jQuery=jquery!jquery.hotkeys');
++require('../../test/esbuild-shims/jquery-hotkeys-shim.js');
+ 
+ $.fn.scrollWhenDragging = function (scrollPredicate) {
+ 	'use strict';
+diff --git a/src/browser/hammer-draggable.js b/src/browser/hammer-draggable.js
+index 3243c23..6aad804 100644
+--- a/src/browser/hammer-draggable.js
++++ b/src/browser/hammer-draggable.js
+@@ -1,6 +1,6 @@
+ /*global require*/
+ const $ = require('jquery'),
+-	Hammer = require('exports-loader?Hammer!jquery-hammerjs/jquery.hammer-full.js'),
++	Hammer = require('../../test/esbuild-shims/jquery-hammer-shim.js'),
+ 	onDrag = function (e) {
+ 		'use strict';
+ 		$(this).trigger(
+diff --git a/src/browser/set-theme-class-list.js b/src/browser/set-theme-class-list.js
+index 2d05631..a68a993 100644
+--- a/src/browser/set-theme-class-list.js
++++ b/src/browser/set-theme-class-list.js
+@@ -6,7 +6,7 @@ jQuery.fn.setThemeClassList = function (classList) {
+ 	const domElement = this[0],
+ 		filterClasses = function (classes) {
+ 			return _.filter(classes, function (c) {
+-				return /^level_.+/.test(c) ||  /^attr_.+/.test(c);
++				return /^level_.+/.test(c) ||  /^attr_.+/.test(c) || c === 'sticky_note';
+ 			});
+ 		},
+ 		toRemove = filterClasses(domElement.classList),
+diff --git a/src/browser/update-connector-text.js b/src/browser/update-connector-text.js
+index d6e3ec2..2f2c428 100644
+--- a/src/browser/update-connector-text.js
++++ b/src/browser/update-connector-text.js
+@@ -31,13 +31,24 @@ const createSVG = require('./create-svg'),
+ 		if (!textDOM) {
+ 			return false;
+ 		}
++		/* LOCAL PATCH: themes embedded by newer MindMup saves spec the label
++		   font as `size` (points) without `sizePx`; 'undefined' + 'px' is
++		   invalid CSS, so the text silently inherited 16px and labels came
++		   out oversized relative to everything else. */
++		const labelFont = (labelTheme.text && labelTheme.text.font) || {},
++			labelFontPx = labelFont.sizePx ||
++				(labelFont.size && Math.round(labelFont.size * 96 / 72)) || 12;
+ 		textDOM.style.stroke = 'none';
+-		textDOM.style.fill = labelTheme.text.color;
+-		textDOM.style.fontSize = labelTheme.text.font.sizePx + 'px';
+-		textDOM.style.fontWeight = labelTheme.text.font.weight;
++		textDOM.style.fill = (labelTheme.text && labelTheme.text.color) || '#4F4F4F';
++		textDOM.style.fontSize = labelFontPx + 'px';
++		textDOM.style.fontWeight = labelFont.weight || 'bold';
+ 		textDOM.style.dominantBaseline = 'hanging';
+ 		textElement.text(labelText.trim());
+-		dimensions = textDOM.getClientRects()[0];
++		/* LOCAL PATCH: measure in SVG user space (getBBox), not screen space
++		   (getClientRects) — screen dimensions carry the stage zoom, so a
++		   label (re)rendered while zoomed was mispositioned and its
++		   background rect sized wrongly. */
++		dimensions = (textDOM.getBBox && textDOM.getBBox()) || textDOM.getClientRects()[0];
+ 		translate.x = Math.round(centrePoint.x - dimensions.width / 2);
+ 		translate.y = Math.round(centrePoint.y - dimensions.height - 2);
+ 		// textDOM.style.left = Math.round(centrePoint.x - dimensions.width / 2);
+diff --git a/src/browser/update-connector.js b/src/browser/update-connector.js
+index 0f3af3f..b34e5a3 100644
+--- a/src/browser/update-connector.js
++++ b/src/browser/update-connector.js
+@@ -4,6 +4,7 @@ const jQuery = require('jquery'),
+ 	createSVG = require('./create-svg'),
+ 	defaultTheme = require('../core/theme/default-theme'),
+ 	lineStrokes = require('../core/theme/line-strokes'),
++	lineStyles = require('../core/theme/line-styles'),
+ 	convertPositionToTransform = require('../core/util/convert-position-to-transform'),
+ 	updateConnectorText = require('./update-connector-text'),
+ 	calcLabelCenterPont = require('./calc-label-center-point'),
+@@ -29,7 +30,7 @@ jQuery.fn.updateConnector = function (optional) {
+ 			allowParentConnectorOverride = !theme || !(theme.connectorEditingContext || theme.blockParentConnectorOverride) || (theme.connectorEditingContext && theme.connectorEditingContext.allowed && theme.connectorEditingContext.allowed.length), //TODO: rempve blockParentConnectorOverride once site has been live for a while
+ 			connection = buildConnection(element, optional),
+ 			applyLabel = function () {
+-				const labelText = (connectorAttr && connectorAttr.label) || '',
++				const labelText = (connectorAttr && connectorAttr.label) || (connection.theme && connection.theme.label && connection.theme.label.defaultText) || '',
+ 					shapeTo = labelText && element.data('nodeTo'),
+ 					shapeFrom = labelText && element.data('nodeFrom'),
+ 					labelTheme = (connection.theme && connection.theme.label) || defaultTheme.connector.default.label,
+@@ -59,10 +60,12 @@ jQuery.fn.updateConnector = function (optional) {
+ 			pathElement = createSVG('path').attr('class', 'mapjs-connector').appendTo(element);
+ 		}
+ 		//TODO: if the map was translated (so only the relative position changed), do not re-update the curve!!!!
++		const effectiveLineStyle = connection.lineStyle || (connection.theme && connection.theme.line && connection.theme.line.style) || 'solid';
+ 		pathElement.attr({
+ 			'd': connection.d,
+ 			'stroke-width': connection.width,
+-			'stroke-dasharray': lineStrokes[connection.lineStyle || 'solid'],
++			'stroke-dasharray': lineStyles.strokes(effectiveLineStyle, connection.width) || lineStrokes[effectiveLineStyle] || '',
++			'stroke-linecap': lineStyles.linecap(effectiveLineStyle) || 'square',
+ 			fill: 'transparent'
+ 		});
+ 		if (allowParentConnectorOverride) {
+
+# ---- 2026-07-16 evening batch: rich text, author colours, event dispatch,
+# ---- label centering ----
+# New file src/core/content/rich-text.js (LOCAL ADDITION, exported via
+# npm-main as MAPJS.richText) is not included in this diff — see the file
+# itself. The hunks below: wire rich titles into rendering and editing;
+# honour author-set node colours (style.background / legacy
+# style.backgroundColor / style.text.color) through an optional render-time
+# colour filter (dark mode); stop the stats recorder from swallowing
+# events for later listeners; and centre aboveEnd connector labels on the
+# actual curve instead of a fixed-ratio interpolation that drifted on
+# wide fans.
+diff --git a/src/browser/calc-label-center-point.js b/src/browser/calc-label-center-point.js
+index 63663aa..419077f 100644
+--- a/src/browser/calc-label-center-point.js
++++ b/src/browser/calc-label-center-point.js
+@@ -11,10 +11,34 @@ module.exports = function calcLabelCenterPoint(connectionPosition, fromBox, toBo
+ 	if (labelPosition.aboveEnd) {
+ 		const middleToBox = toBox.left + (toBox.width / 2) - connectionPosition.left,
+ 			middleFromBox = fromBox.left + (fromBox.width / 2) - connectionPosition.left,
+-			multiplier = labelPosition.ratio || 1;
++			multiplier = labelPosition.ratio || 1,
++			y = toBox.top - connectionPosition.top - labelPosition.aboveEnd,
++			path = pathElement[0],
++			total = path.getTotalLength ? path.getTotalLength() : 0;
++		/* LOCAL PATCH: the linear interpolation between the two node centres
++		   drifts away from the curve when nodes fan far horizontally (a
++		   busy level put "but…" labels well left of their connectors), so
++		   place the label on the actual curve at the label's height. The
++		   S-curve is monotonic in y for top-down layouts; anything else
++		   falls back to the historical interpolation. */
++		if (total > 0) {
++			const start = path.getPointAtLength(0),
++				end = path.getPointAtLength(total);
++			if (start.y < end.y && y > start.y && y < end.y) {
++				let lo = 0, hi = total;
++				for (let i = 0; i < 20; i++) {
++					const mid = (lo + hi) / 2;
++					if (path.getPointAtLength(mid).y < y) { lo = mid; } else { hi = mid; }
++				}
++				return {
++					x: Math.round(path.getPointAtLength((lo + hi) / 2).x),
++					y: y
++				};
++			}
++		}
+ 		return {
+ 			x: Math.round(middleFromBox + multiplier * (middleToBox - middleFromBox)),
+-			y: toBox.top - connectionPosition.top - labelPosition.aboveEnd
++			y: y
+ 		};
+ 	} else if (labelPosition.ratio) {
+ 		return pathElement[0].getPointAtLength(pathElement[0].getTotalLength() * labelTheme.position.ratio);
+diff --git a/src/browser/dom-map-controller.js b/src/browser/dom-map-controller.js
+index 395e549..277d9db 100644
+--- a/src/browser/dom-map-controller.js
++++ b/src/browser/dom-map-controller.js
+@@ -589,7 +589,11 @@ module.exports = function DomMapController(mapModel, stageElement, touchEnabled,
+ 		});
+ 	});
+ 	['nodeTitleChanged', 'nodeAttrChanged', 'nodeLabelChanged', 'nodeMoved', 'nodeRemoved', 'nodeCreated', 'connectorCreated', 'connectorRemoved', 'linkCreated', 'linkRemoved', 'linkAttrChanged', 'connectorAttrChanged'].forEach(evt => {
+-		mapModel.addEventListener(evt, () => record(evt));
++		/* LOCAL PATCH: record() returns false when stats are off, and the
++		   observable treats a false return as "stop dispatching" — so every
++		   listener registered after this recorder (i.e. anything in the app
++		   layer) silently never received these twelve event types */
++		mapModel.addEventListener(evt, () => { record(evt); });
+ 	});
+ };
+ 
+diff --git a/src/browser/edit-node.js b/src/browser/edit-node.js
+index 8352517..ab7eda7 100644
+--- a/src/browser/edit-node.js
++++ b/src/browser/edit-node.js
+@@ -1,5 +1,6 @@
+ /*global require */
+-const jQuery = require('jquery');
++const jQuery = require('jquery'),
++	richText = require('../core/content/rich-text');
+ 
+ require('./inner-text');
+ require('./place-caret-at-end');
+@@ -12,12 +13,21 @@ jQuery.fn.editNode = function (shouldSelectAll) {
+ 	const node = this,
+ 		textBox = this.find('[data-mapjs-role=title]'),
+ 		unformattedText = this.data('title'),
+-		originalText = textBox.text();
++		/* LOCAL PATCH (rich text): compare and restore against the plain
++		   projection / rendered DOM, not the raw markup */
++		plainUnformatted = richText.plainText(unformattedText),
++		originalText = textBox.text(),
++		originalHtml = textBox.html();
+ 
+-	if (unformattedText !== originalText) { /* links or some other potential formatting issues */
++	if (plainUnformatted !== originalText) { /* links or some other potential formatting issues */
+ 		textBox.css('word-break', 'break-all');
+ 	}
+-	textBox.text(unformattedText).attr('contenteditable', true).focus();
++	if (richText.isRich(unformattedText)) {
++		richText.renderInto(textBox[0], unformattedText);
++	} else {
++		textBox.text(unformattedText);
++	}
++	textBox.attr('contenteditable', true).focus();
+ 	if (shouldSelectAll) {
+ 		textBox.selectAll();
+ 	} else if (unformattedText) {
+@@ -33,7 +43,12 @@ jQuery.fn.editNode = function (shouldSelectAll) {
+ 				node.shadowDraggable();
+ 			},
+ 			finishEditing = function () {
+-				const content = textBox.innerText();
++				/* LOCAL PATCH (rich text): serialize the edited DOM to the
++				   canonical markup when formatting is present, otherwise keep
++				   the historical plain-text extraction byte for byte */
++				const runs = richText.trimRuns(richText.runsFromDom(textBox[0])),
++					content = richText.hasFormatting(runs) ?
++						richText.runsToTitle(runs) : textBox.innerText();
+ 				if (content === unformattedText) {
+ 					return cancelEditing(); //eslint-disable-line no-use-before-define
+ 				}
+@@ -42,15 +57,17 @@ jQuery.fn.editNode = function (shouldSelectAll) {
+ 			},
+ 			cancelEditing = function () {
+ 				clear();
+-				textBox.text(originalText);
+-				reject();
++				textBox.html(originalHtml);
+ 			},
+ 			keyboardEvents = function (e) {
+ 				const ENTER_KEY_CODE = 13,
+ 					ESC_KEY_CODE = 27,
+ 					TAB_KEY_CODE = 9,
+ 					S_KEY_CODE = 83,
+-					Z_KEY_CODE = 90;
++					Z_KEY_CODE = 90,
++					/* LOCAL PATCH: deterministic inline formatting — Safari,
++					   Chrome and Firefox differ in what they apply natively */
++					FORMAT_COMMANDS = {66: 'bold', 73: 'italic', 85: 'underline'};
+ 				if (e.which === ENTER_KEY_CODE && !e.shiftKey) { // allow shift+enter to break lines
+ 					finishEditing();
+ 					e.stopPropagation();
+@@ -58,11 +75,15 @@ jQuery.fn.editNode = function (shouldSelectAll) {
+ 					cancelEditing();
+ 					e.preventDefault();
+ 					e.stopPropagation();
++				} else if (FORMAT_COMMANDS[e.which] && (e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey) {
++					textBox[0].ownerDocument.execCommand(FORMAT_COMMANDS[e.which], false, null);
++					e.preventDefault();
++					e.stopPropagation();
+ 				} else if (e.which === TAB_KEY_CODE || (e.which === S_KEY_CODE && (e.metaKey || e.ctrlKey) && !e.altKey)) {
+ 					finishEditing();
+ 					e.preventDefault(); /* stop focus on another object */
+ 				} else if (!e.shiftKey && e.which === Z_KEY_CODE && (e.metaKey || e.ctrlKey) && !e.altKey) { /* undo node edit on ctrl+z if text was not changed */
+-					if (textBox.text() === unformattedText) {
++					if (textBox.text() === plainUnformatted) {
+ 						cancelEditing();
+ 					}
+ 					e.stopPropagation();
+@@ -78,4 +99,3 @@ jQuery.fn.editNode = function (shouldSelectAll) {
+ 		attachListeners();
+ 	});
+ };
+-
+diff --git a/src/browser/update-node-content.js b/src/browser/update-node-content.js
+index 4c790a9..5251431 100644
+--- a/src/browser/update-node-content.js
++++ b/src/browser/update-node-content.js
+@@ -3,6 +3,7 @@ const jQuery = require('jquery'),
+ 	_ = require('underscore'),
+ 	URLHelper = require('../core/util/url-helper'),
+ 	formattedNodeTitle = require('../core/content/formatted-node-title'),
++	richText = require('../core/content/rich-text'),
+ 	nodeCacheMark = require('./node-cache-mark'),
+ 	applyIdeaAttributesToNodeTheme = require('../core/content/apply-idea-attributes-to-node-theme'),
+ 	calcMaxWidth = require('../core/util/calc-max-width');
+@@ -90,7 +91,9 @@ jQuery.fn.updateNodeContent = function (nodeContent, theme, optional) {
+ 		},
+ 		level = forcedLevel || 1,
+ 		styles = nodeContent.styles || (theme && theme.nodeStyles(level, nodeContent.attr)) || [],
+-		nodeTheme = theme && theme.nodeTheme && applyIdeaAttributesToNodeTheme(nodeContent, theme.nodeTheme(styles)),
++		/* LOCAL PATCH: theme.attributeColorFilter (set by the app's dark
++		   mode) darkens author-set node colours at render time */
++		nodeTheme = theme && theme.nodeTheme && applyIdeaAttributesToNodeTheme(nodeContent, theme.nodeTheme(styles), theme.attributeColorFilter),
+ 		updateTextStyle = function () {
+ 			if (nodeTheme && nodeTheme.hasFontMultiplier) {
+ 				self.css({
+@@ -112,7 +115,14 @@ jQuery.fn.updateNodeContent = function (nodeContent, theme, optional) {
+ 				preferredWidth = nodeContent.attr && nodeContent.attr.style && nodeContent.attr.style.width;
+ 			let height;
+ 
+-			element.text(text.trim());
++			/* LOCAL PATCH: titles carrying the canonical rich-text subset
++			   render through the whitelist parser (b/i/u elements and text
++			   nodes only); everything else keeps the plain-text path */
++			if (richText.isRich(text)) {
++				richText.renderInto(element[0], text.trim());
++			} else {
++				element.text(text.trim());
++			}
+ 			self.data('title', title);
+ 			element.css({'max-width': '', 'min-width': ''});
+ 			if (preferredWidth) {
+diff --git a/src/core/content/apply-idea-attributes-to-node-theme.js b/src/core/content/apply-idea-attributes-to-node-theme.js
+index b06d687..1e129a1 100644
+--- a/src/core/content/apply-idea-attributes-to-node-theme.js
++++ b/src/core/content/apply-idea-attributes-to-node-theme.js
+@@ -1,19 +1,27 @@
+ /*global module, require*/
+ 
+ const foregroundStyle = require('../theme/foreground-style');
+-module.exports = function applyIdeaAttributesToNodeTheme(idea, nodeTheme) {
++/* LOCAL PATCH: the optional colorFilter (the app's dark mode) transforms
++   author-set colours at render time, keeping the map data untouched */
++module.exports = function applyIdeaAttributesToNodeTheme(idea, nodeTheme, colorFilter) {
+ 	'use strict';
+ 	if (!nodeTheme  || !idea || !idea.attr || !idea.attr.style) {
+ 		return nodeTheme;
+ 	}
+-	const isColorSetByUser = () => {
+-			const setByUser = idea.attr && idea.attr.style && idea.attr.style.background;
++	const filtered = color => (colorFilter ? colorFilter(color) : color),
++		isColorSetByUser = () => {
++			/* LOCAL PATCH: older MindMup saves wrote style.backgroundColor
++			   where newer ones write style.background — honour both */
++			const style = idea.attr.style,
++				setByUser = style.background || style.backgroundColor;
+ 			if (setByUser === 'false' || setByUser === 'transparent') {
+ 				return false;
+ 			}
+-			return setByUser;
++			return setByUser && filtered(setByUser);
+ 
+ 		},
++		/* LOCAL PATCH: honour an author-set text colour (style.text.color) */
++		userTextColor = idea.attr.style.text && idea.attr.style.text.color,
+ 		fontMultiplier = idea.attr.style.fontMultiplier,
+ 		textAlign = idea.attr.style.textAlign,
+ 		colorSetByUser = isColorSetByUser(),
+@@ -28,6 +36,10 @@ module.exports = function applyIdeaAttributesToNodeTheme(idea, nodeTheme) {
+ 		}
+ 	}
+ 
++	if (userTextColor) {
++		nodeTheme.text = Object.assign({}, nodeTheme.text, {color: filtered(userTextColor)});
++	}
++
+ 	if (textAlign) {
+ 		nodeTheme.text = Object.assign({}, nodeTheme.text, {alignment: textAlign});
+ 	}
+diff --git a/src/npm-main.js b/src/npm-main.js
+index af1e687..1145f08 100644
+--- a/src/npm-main.js
++++ b/src/npm-main.js
+@@ -12,5 +12,6 @@ module.exports = {
+ 	Theme: require('./core/theme/theme'),
+ 	defaultTheme: require('./core/theme/default-theme'),
+ 	formatNoteToHtml: require('./core/content/format-note-to-html'),
++	richText: require('./core/content/rich-text'),
+ 	version: 4
+ };
+
+# ---- 2026-07-16 night: connector arrowheads ----
+# arrowPath extracted from theme/link.js into theme/arrow-path.js (new
+# file, LOCAL ADDITION); connectors gain theme-driven arrowheads via an
+# `arrow` key on a connector style — the head sits at the curve's `to`
+# point aiming straight down into the child, drawn by update-connector
+# exactly like update-link's showArrows.
+diff --git a/src/browser/update-connector.js b/src/browser/update-connector.js
+index b34e5a3..37a3729 100644
+--- a/src/browser/update-connector.js
++++ b/src/browser/update-connector.js
+@@ -81,6 +81,26 @@ jQuery.fn.updateConnector = function (optional) {
+ 				hitElement.remove();
+ 			}
+ 		}
++		/* LOCAL PATCH: theme-driven connector arrowheads (same rendering
++		   as update-link's showArrows; connection.arrows comes from the
++		   connector theme's `arrow` key) */
++		const arrowElements = element.find('path.mapjs-arrow');
++		if (connection.arrows && connection.arrows.length) {
++			connection.arrows.forEach(function (arrow, index) {
++				let arrowElement = arrowElements.eq(index);
++				if (arrowElement.length === 0) {
++					arrowElement = createSVG('path').attr('class', 'mapjs-arrow').appendTo(element);
++				}
++				arrowElement.attr({
++					d: arrow,
++					fill: connection.color,
++					'stroke-width': 1
++				}).show();
++			});
++			arrowElements.slice(connection.arrows.length).hide();
++		} else {
++			arrowElements.hide();
++		}
+ 		applyLabel();
+ 	});
+ };
+diff --git a/src/core/theme/connector.js b/src/core/theme/connector.js
+index 8334a9f..6481bad 100644
+--- a/src/core/theme/connector.js
++++ b/src/core/theme/connector.js
+@@ -3,6 +3,9 @@ const _ = require('underscore'),
+ 	Theme = require ('./theme'),
+ 	calcChildPosition = require('./calc-child-position'),
+ 	lineTypes = require('./line-types'),
++	/* LOCAL PATCH: theme-driven arrowheads on connectors (key `arrow` on a
++	   connector style) — upstream only links had arrows */
++	arrowPath = require('./arrow-path'),
+ 	nodeConnectionPointX = require('./node-connection-point-x'),
+ 	appendUnderLine = function (connectorCurve, calculatedConnector, position) {
+ 		'use strict';
+@@ -117,6 +120,16 @@ const _ = require('underscore'),
+ 		result.color = calculatedConnector.connectorTheme.line.color;
+ 		result.width = calculatedConnector.connectorTheme.line.width;
+ 		result.theme = calculatedConnector.connectorTheme;
++		/* LOCAL PATCH: arrowhead at the `to` end, pointing straight down
++		   into the child — the top-down S-curves land vertically on the
++		   child's top edge, so a vertical head matches the incoming line */
++		if (calculatedConnector.connectorTheme.arrow && calculatedConnector.connectorTheme.type !== 'no-connector') {
++			result.arrows = [arrowPath(
++				{x: calculatedConnector.to.x, y: calculatedConnector.to.y - 20},
++				calculatedConnector.to,
++				position
++			)];
++		}
+ 		return result;
+ 	};
+ 
+diff --git a/src/core/theme/link.js b/src/core/theme/link.js
+index a7baded..3784c5f 100644
+--- a/src/core/theme/link.js
++++ b/src/core/theme/link.js
+@@ -1,34 +1,8 @@
+ /*global require, module */
+ const Theme = require ('./theme'),
+-	arrowPath = function (lineFrom, lineTo, offset) {
+-		'use strict';
+-		const n = Math.tan(Math.PI / 9),
+-			dx = lineTo.x - lineFrom.x,
+-			dy = lineTo.y - lineFrom.y;
+-
+-		let len = 14, iy, a1x, a2x, a1y, a2y, m;
+-
+-		if (dx === 0) {
+-			iy = dy < 0 ? -1 : 1;
+-			a1x = lineTo.x + len * Math.sin(n) * iy;
+-			a2x = lineTo.x - len * Math.sin(n) * iy;
+-			a1y = lineTo.y - len * Math.cos(n) * iy;
+-			a2y = lineTo.y - len * Math.cos(n) * iy;
+-		} else {
+-			m = dy / dx;
+-			if (lineFrom.x < lineTo.x) {
+-				len = -len;
+-			}
+-			a1x = lineTo.x + (1 - m * n) * len / Math.sqrt((1 + m * m) * (1 + n * n));
+-			a1y = lineTo.y + (m + n) * len / Math.sqrt((1 + m * m) * (1 + n * n));
+-			a2x = lineTo.x + (1 + m * n) * len / Math.sqrt((1 + m * m) * (1 + n * n));
+-			a2y = lineTo.y + (m - n) * len / Math.sqrt((1 + m * m) * (1 + n * n));
+-		}
+-		return 'M' + Math.round(a1x - offset.left) + ',' + Math.round(a1y - offset.top) +
+-			'L' + Math.round(lineTo.x - offset.left) + ',' + Math.round(lineTo.y - offset.top) +
+-			'L' + Math.round(a2x - offset.left) + ',' + Math.round(a2y - offset.top) +
+-			'Z';
+-	},
++	/* LOCAL PATCH: arrowPath extracted to its own module so connectors
++	   can draw arrowheads too */
++	arrowPath = require('./arrow-path'),
+ 	lineStyles = require('./line-styles'),
+ 	linkPath = function (parent, child, linkAttrArg, themeArg) {
+ 		'use strict';
+
+diff --git a/src/core/theme/connector.js b/src/core/theme/connector.js
+index 6481bad..92cc2d3 100644
+--- a/src/core/theme/connector.js
++++ b/src/core/theme/connector.js
+@@ -17,9 +17,20 @@ const _ = require('underscore'),
+ 	appendOverLine = function (connectorCurve, calculatedConnector) {
+ 		'use strict';
+ 		const initialRadius = connectorCurve.initialRadius || 0,
+-			halfWidth = calculatedConnector.nodeOverline && (Math.floor(0.5 * Math.abs(calculatedConnector.nodeOverline.to.x - calculatedConnector.nodeOverline.from.x)) - 1);
++			halfWidth = calculatedConnector.nodeOverline && (Math.floor(0.5 * Math.abs(calculatedConnector.nodeOverline.to.x - calculatedConnector.nodeOverline.from.x)) - 1),
++			/* LOCAL PATCH: a theme can flag a connector style `squareCorners:
++			   true` (used for the objection/opposing-group bracket) to trade
++			   the two quadratic-bezier corners below for right-angle turns —
++			   same start/end points and span, so shape alone (not just color)
++			   distinguishes objections from reasons for colorblind users */
++			square = calculatedConnector.connectorTheme && calculatedConnector.connectorTheme.squareCorners;
+ 
+-		if (calculatedConnector.nodeOverline) {
++		if (calculatedConnector.nodeOverline && square) {
++			connectorCurve.d += 'm' + (-1 * halfWidth) + ',' + initialRadius +
++				'v' + (-1 * initialRadius) +
++				' h' + (2 * halfWidth) +
++				'v' + initialRadius;
++		} else if (calculatedConnector.nodeOverline) {
+ 			connectorCurve.d += 'm' + (-1 * halfWidth) + ',' + initialRadius +
+ 				'q0,' + (-1 * initialRadius) + ' ' + initialRadius + ',' +  (-1 * initialRadius) +
+ 				' h' + (2 * (halfWidth - initialRadius)) +
+
+diff --git a/src/core/theme/connector.js b/src/core/theme/connector.js
+--- a/src/core/theme/connector.js
++++ b/src/core/theme/connector.js
+@@ -133,12 +133,21 @@
+ 	result.theme = calculatedConnector.connectorTheme;
+-		/* LOCAL PATCH: arrowhead at the `to` end, pointing straight down
+-		   into the child — the top-down S-curves land vertically on the
+-		   child's top edge, so a vertical head matches the incoming line */
+-		if (calculatedConnector.connectorTheme.arrow && calculatedConnector.connectorTheme.type !== 'no-connector') {
+-			result.arrows = [arrowPath(
+-				{x: calculatedConnector.to.x, y: calculatedConnector.to.y - 20},
+-				calculatedConnector.to,
+-				position
+-			)];
+-		}
++		/* LOCAL PATCH: theme-driven arrowheads. Default ('to'): head at the
++		   `to` end, pointing straight down into the child — the top-down
++		   S-curves land vertically on the child's top edge, so a vertical
++		   head matches the incoming line. 'from': head at the `from` end,
++		   pointing straight up into the parent (the curves leave the parent
++		   base vertically too) — the upward/"therefore" reading. */
++		if (calculatedConnector.connectorTheme.arrow && calculatedConnector.connectorTheme.type !== 'no-connector') {
++			result.arrows = calculatedConnector.connectorTheme.arrow === 'from' ?
++				[arrowPath(
++					{x: calculatedConnector.from.x, y: calculatedConnector.from.y + 20},
++					calculatedConnector.from,
++					position
++				)] :
++				[arrowPath(
++					{x: calculatedConnector.to.x, y: calculatedConnector.to.y - 20},
++					calculatedConnector.to,
++					position
++				)];
++		}
+ 		return result;
+
+diff --git a/src/browser/calc-label-center-point.js b/src/browser/calc-label-center-point.js
+--- a/src/browser/calc-label-center-point.js
++++ b/src/browser/calc-label-center-point.js
+@@ -10,7 +10,13 @@
+ 	pathElement.attr('d', d);
+-	if (labelPosition.aboveEnd) {
++	/* LOCAL PATCH: `belowStart` mirrors `aboveEnd` — the label hangs a fixed
++	   offset below the PARENT's base (the start of the path) instead of
++	   sitting above the child's top, for the upward high-impact theme whose
++	   "Therefore" labels belong next to the parent claim. */
++	if (labelPosition.aboveEnd || labelPosition.belowStart) {
+ 		const middleToBox = toBox.left + (toBox.width / 2) - connectionPosition.left,
+ 			middleFromBox = fromBox.left + (fromBox.width / 2) - connectionPosition.left,
+ 			multiplier = labelPosition.ratio || 1,
+-			y = toBox.top - connectionPosition.top - labelPosition.aboveEnd,
++			y = labelPosition.aboveEnd ?
++				toBox.top - connectionPosition.top - labelPosition.aboveEnd :
++				fromBox.top + fromBox.height - connectionPosition.top + labelPosition.belowStart,
+ 			path = pathElement[0],
+
+diff --git a/src/core/theme/line-types.js b/src/core/theme/line-types.js
+--- a/src/core/theme/line-types.js
++++ b/src/core/theme/line-types.js
+@@ 'vertical-quadratic-s-curve' — report arrowStems alongside the path
+ 	'vertical-quadratic-s-curve': function (calculatedConnector, position) {
+ 		'use strict';
+-		const dx = Math.round(calculatedConnector.to.x - calculatedConnector.from.x),
++		/* LOCAL PATCH (arrowStems): alongside the path, report the point ~20px
++		   along the curve from each end (computed from the same quadratics the
++		   path is built from). Arrowheads drawn at an end use that point as
++		   their stem, so the head continues the curve's actual direction
++		   instead of assuming the line arrives vertically — on a wide fan the
++		   curve is well off vertical within the head's own length. */
++		const from = calculatedConnector.from,
++			to = calculatedConnector.to,
++			dx = Math.round(to.x - from.x),
+ 			dy = Math.round(calculatedConnector.to.y - calculatedConnector.from.y),
+ 			dxIncrement = dx / 2,
+-			dyIncrement = dy / 2;
++			dyIncrement = dy / 2,
++			STEM = 20,
++			quadPoint = ...,   // quadratic Bezier point at t
++			stemPoint = ...;   // first point along the quadratic >= STEM from p0
+ 		(both return branches gain
++			arrowStems: {from: <stem toward the child>, to: <stem toward the parent>}
+ 		— the straight |dx| < 20 branch measures along the line, the curved
+ 		branch walks segment 1 from `from` and the reversed segment 2 from `to`;
+ 		see the source for the exact expressions)
+
+diff --git a/src/core/theme/connector.js b/src/core/theme/connector.js
+--- a/src/core/theme/connector.js
++++ b/src/core/theme/connector.js
+@@ arrowheads follow the curve via line-type arrowStems
+ 		if (calculatedConnector.connectorTheme.arrow && calculatedConnector.connectorTheme.type !== 'no-connector') {
++			const stems = result.arrowStems || {};
+ 			result.arrows = calculatedConnector.connectorTheme.arrow === 'from' ?
+ 				[arrowPath(
+-					{x: calculatedConnector.from.x, y: calculatedConnector.from.y + 20},
++					stems.from || {x: calculatedConnector.from.x, y: calculatedConnector.from.y + 20},
+ 					calculatedConnector.from,
+ 					position
+ 				)] :
+ 				[arrowPath(
+-					{x: calculatedConnector.to.x, y: calculatedConnector.to.y - 20},
++					stems.to || {x: calculatedConnector.to.x, y: calculatedConnector.to.y - 20},
+ 					calculatedConnector.to,
+ 					position
+ 				)];
+ 		}
++		delete result.arrowStems;
+
+diff --git a/src/core/theme/arrow-path.js b/src/core/theme/arrow-path.js
+--- a/src/core/theme/arrow-path.js
++++ b/src/core/theme/arrow-path.js
+@@ export the head's axis length so line types can stop the line at its base
+ 		'Z';
+ };
++/* LOCAL ADDITION: apex-to-base distance of the head drawn above — the barbs
++   sit 14 from the apex at ±20°, so their midpoint is 14*cos(20°) back along
++   the axis. Line types read it to end the line exactly where the head begins,
++   so the stroke never runs through the head. */
++module.exports.axisLength = 14 * Math.cos(Math.PI / 9);
+
+diff --git a/src/core/theme/line-types.js b/src/core/theme/line-types.js
+--- a/src/core/theme/line-types.js
++++ b/src/core/theme/line-types.js
+@@ vertical-quadratic-s-curve: trim the arrow end, report the head's base
+ (module gains `require('./arrow-path')` plus lerp / distance / quadPoint /
+  headSplit helpers — headSplit bisects for the parameter whose chord to the
+  end is one head length.)
+ 	'vertical-quadratic-s-curve': function (calculatedConnector, position) {
++		/* LOCAL PATCH (arrowStems): a connector style carrying an `arrow` gets
++		   a solid head at that end. The curve meets a node vertically and then
++		   hooks hard, so a straight head laid over the last 13px had the line
++		   running THROUGH it — poking out of the bend's outside and past the
++		   apex (4px stroke, square cap). End the line where the head begins
++		   instead: split the quadratic at the point whose chord to the
++		   endpoint is the head's own length, draw the shortened curve, and
++		   report that point as the head's base. */
+-		(single relative-command path, no arrow awareness)
++		(absolute two-quadratic path built from the same control points, with
++		 the arrow end split off; when the `to` end is trimmed the path ends
++		 with an absolute moveto back to the true end, because the bracket
++		 overline is appended relative to the current point. Returns
++		 arrowStems: {from, to} — the head's base at each end.)
+
+diff --git a/src/browser/update-connector-text.js b/src/browser/update-connector-text.js
+--- a/src/browser/update-connector-text.js
++++ b/src/browser/update-connector-text.js
+@@ label can sit centred on the line
+ 		translate.x = Math.round(centrePoint.x - dimensions.width / 2);
+-		translate.y = Math.round(centrePoint.y - dimensions.height - 2);
++		/* LOCAL PATCH: a label position can ask to sit centred ON the line
++		   (`centerOnLine`) instead of resting above it, so the connector runs
++		   through the middle of the text and is masked by it — the high-impact
++		   themes' "Because" / "But" / "Therefore" labels. Themes without the
++		   key (the verbatim MindMup one, and any map's own embedded theme)
++		   keep the historical above-the-line placement. */
++		translate.y = Math.round((labelTheme.position && labelTheme.position.centerOnLine) ?
++			centrePoint.y - dimensions.height / 2 :
++			centrePoint.y - dimensions.height - 2);
+
+diff --git a/src/browser/calc-label-center-point.js b/src/browser/calc-label-center-point.js
+--- a/src/browser/calc-label-center-point.js
++++ b/src/browser/calc-label-center-point.js
+@@ label position `midSpan`: halfway down the connector
+-	if (labelPosition.aboveEnd || labelPosition.belowStart) {
++	if (labelPosition.aboveEnd || labelPosition.belowStart || labelPosition.midSpan) {
+ 		const middleToBox = ...,
+ 			middleFromBox = ...,
+ 			multiplier = labelPosition.ratio || 1,
+-			y = labelPosition.aboveEnd ?
+-				toBox.top - connectionPosition.top - labelPosition.aboveEnd :
+-				fromBox.top + fromBox.height - connectionPosition.top + labelPosition.belowStart,
++			startY = fromBox.top + fromBox.height - connectionPosition.top,
++			endY = toBox.top - connectionPosition.top,
++			y = labelPosition.midSpan ?
++				Math.round((startY + endY) / 2) :
++				(labelPosition.aboveEnd ?
++					endY - labelPosition.aboveEnd :
++					startY + labelPosition.belowStart),
+ 			path = pathElement[0],
+(`midSpan` puts the label halfway between the parent's base and the child's
+ top — "the middle of the connector". The plain `ratio` branch measures along
+ the whole path, and a group connector's path carries the bracket, so half of
+ its length lands on the bracket rather than on the curve. The x still comes
+ from the existing binary search along the actual curve at that height.)
+
+diff --git a/src/browser/update-node-content.js b/src/browser/update-node-content.js
+--- a/src/browser/update-node-content.js
++++ b/src/browser/update-node-content.js
+@@ don't shadow the stylesheet with an inline transparent background
+-			self.css({'color': nodeTheme.text.color, 'background-color': nodeTheme.backgroundColor});
++			self.css({
++				'color': nodeTheme.text.color,
++				'background-color': nodeTheme.backgroundColor === 'transparent' ? '' : nodeTheme.backgroundColor
++			});
+(A theme's COMPOUND styles reach a node only through the generated CSS —
+ nodeStyles resolves flat names (attr_group, level_1 …) — so an inline
+ `background-color: transparent` from the flat attr_group style permanently
+ shadowed `attr_group_supporting.level_1`, the MindMup theme's own styling
+ for a bracket detached from the tree (a translucent green / red fill).
+ Leaving the property unset lets the cascade through. Only groups resolve to
+ transparent in these themes, and their own rule says transparent too.)
+diff --git a/engine/vendor/mapjs/src/core/layout/calculate-layout.js b/engine/vendor/mapjs/src/core/layout/calculate-layout.js
+index 296318e..8abe03b 100644
+--- a/engine/vendor/mapjs/src/core/layout/calculate-layout.js
++++ b/engine/vendor/mapjs/src/core/layout/calculate-layout.js
+@@ -35,7 +35,15 @@ module.exports = function calculateLayout(idea, dimensionProvider, optional) {
+ 
+ 	Object.keys(idea.ideas).forEach(function (rank) {
+ 		const rootIdea = idea.ideas[rank],
+-			rootResult = calculator(rootIdea, dimensionProvider, {h: (margin.h || margin), v: (margin.v || margin)});
++			/* LOCAL PATCH: `nestedGroupLabel` rides along with the h/v
++			   spacing so the top-down layout can read it; see
++			   calculate-top-down-layout.js. Themes that do not set it get
++			   0 and lay out exactly as before. */
++			rootResult = calculator(rootIdea, dimensionProvider, {
++				h: (margin.h || margin),
++				v: (margin.v || margin),
++				nestedGroupLabel: margin.nestedGroupLabel || 0
++			});
+ 		multiRootLayout.appendRootNodeLayout(rootResult, rootIdea);
+ 	});
+ 
+diff --git a/engine/vendor/mapjs/src/core/layout/top-down/calculate-top-down-layout.js b/engine/vendor/mapjs/src/core/layout/top-down/calculate-top-down-layout.js
+index 4773a92..3dba3fc 100644
+--- a/engine/vendor/mapjs/src/core/layout/top-down/calculate-top-down-layout.js
++++ b/engine/vendor/mapjs/src/core/layout/top-down/calculate-top-down-layout.js
+@@ -16,8 +16,19 @@ module.exports  = function calculateTopDownLayout(aggregate, dimensionProvider,
+ 			}
+ 			return node;
+ 		},
++		/* LOCAL PATCH: a group nested inside a group is a reason or objection
++		   aimed at the INFERENCE rather than the claim, and alignGroup drops
++		   its bracket immediately under its parent's, leaving a label on that
++		   connector nowhere to sit. A labelled one, and everything under it,
++		   is pushed down by the theme's `nestedGroupLabel` spacing to make
++		   room. Only that subtree moves, so the claims beside it stay on
++		   their own level; an unlabelled nested group is untouched, as is
++		   any theme that does not ask for the spacing. */
++		hasConnectorLabel = function (idea) {
++			return !!(idea.attr && idea.attr.parentConnector && idea.attr.parentConnector.label);
++		},
+ 		//TODO: adds some complexity to the standard traverse function - includes parent id, omits post order, skips groups
+-		traverse = function (idea, predicate, level, parentId) {
++		traverse = function (idea, predicate, level, parentId, parentIsGroup) {
+ 			const childResults = {},
+ 				shouldIncludeSubIdeas = !(_.isEmpty(idea.ideas) || (idea.attr && idea.attr.collapsed));
+ 
+@@ -25,28 +36,33 @@ module.exports  = function calculateTopDownLayout(aggregate, dimensionProvider,
+ 			if (shouldIncludeSubIdeas) {
+ 				Object.keys(idea.ideas).forEach(function (subNodeRank) {
+ 					const newLevel = isGroup(idea) ? level : level + 1,
+-						result = traverse(idea.ideas[subNodeRank], predicate, newLevel, idea.id);
++						result = traverse(idea.ideas[subNodeRank], predicate, newLevel, idea.id, isGroup(idea));
+ 					if (result) {
+ 						childResults[subNodeRank] = result;
+ 					}
+ 				});
+ 			}
+-			return predicate(idea, childResults, level, parentId);
++			return predicate(idea, childResults, level, parentId, parentIsGroup);
+ 		},
+-		traversalLayout = function (idea, childLayouts, level, parentId) {
++		traversalLayout = function (idea, childLayouts, level, parentId, parentIsGroup) {
+ 			const node = toNode(idea, level, parentId);
+ 			let result;
+ 
+ 			if (isGroup(node) && !_.isEmpty(idea.ideas)) {
+ 				result = combineVerticalSubtrees(node, childLayouts, margin.h, true);
+ 				alignGroup(result, idea, margin.h);
++				if (parentIsGroup && margin.nestedGroupLabel && hasConnectorLabel(idea)) {
++					_.each(result.nodes, function (subNode) {
++						subNode.verticalOffset = (subNode.verticalOffset || 0) + margin.nestedGroupLabel;
++					});
++				}
+ 			} else {
+ 				result = combineVerticalSubtrees(node, childLayouts, margin.h);
+ 			}
+ 			return result;
+ 		},
+-		traversalLayoutWithoutEmptyGroups = function (idea, childLayouts, level, parentId) {
+-			return (idea === aggregate || !isEmptyGroup(idea)) && traversalLayout(idea, childLayouts, level, parentId);
++		traversalLayoutWithoutEmptyGroups = function (idea, childLayouts, level, parentId, parentIsGroup) {
++			return (idea === aggregate || !isEmptyGroup(idea)) && traversalLayout(idea, childLayouts, level, parentId, parentIsGroup);
+ 		},
+ 		setLevelHeights = function (nodes, levelHeights) {
+ 			_.each(nodes, function (node) {
+
+diff --git a/src/core/theme/connector.js b/src/core/theme/connector.js
+--- a/src/core/theme/connector.js
++++ b/src/core/theme/connector.js
+@@ -21,9 +21,20 @@
+ 			/* LOCAL PATCH: a theme can flag a connector style `squareCorners:
+ 			   true` (used for the objection/opposing-group bracket) to trade
+ 			   the two quadratic-bezier corners below for right-angle turns —
+ 			   same start/end points and span, so shape alone (not just color)
+ 			   distinguishes objections from reasons for colorblind users */
+-			square = calculatedConnector.connectorTheme && calculatedConnector.connectorTheme.squareCorners;
++			square = calculatedConnector.connectorTheme && calculatedConnector.connectorTheme.squareCorners,
++			/* LOCAL PATCH: `noCorners: true` is the third bracket shape — a
++			   bare bar with no turns at all, used by the neutral-group
++			   connector. Same y and the same full span as the square one, so
++			   the three group kinds differ in shape as well as color:
++			   rounded = reason, square = objection, flat = neutral. */
++			flat = calculatedConnector.connectorTheme && calculatedConnector.connectorTheme.noCorners;
+ 
+-		if (calculatedConnector.nodeOverline && square) {
++		if (calculatedConnector.nodeOverline && flat) {
++			connectorCurve.d += 'm' + (-1 * halfWidth) + ',0' +
++				' h' + (2 * halfWidth);
++		} else if (calculatedConnector.nodeOverline && square) {
+ 			connectorCurve.d += 'm' + (-1 * halfWidth) + ',' + initialRadius +
+ 				'v' + (-1 * initialRadius) +
+ 				' h' + (2 * halfWidth) +
+ 				'v' + initialRadius;
+ 		} else if (calculatedConnector.nodeOverline) {
+
+# ---- 2026-08-12: node elements outliving their nodes (stale claim-number
+# badges) ----
+# A user reported extra claim numbers that then survived claim numbering
+# being switched off. The badges belonged to node elements the stage never
+# let go of. queueFadeOut put its safety-net timeout after the return, so
+# removal rested entirely on transitionend — an event that never arrives
+# when no opacity transition starts, and that a stylesheet swap replaces
+# with transitioncancel. Idea ids are recycled, so a later node inherits a
+# leftover's DOM id; jQuery resolves '#id' through getElementById, so only
+# one of the two was rendered to again and the other froze holding its
+# badge. A bracket kept any badge it was handed, because the group branch
+# of updateNodeContent skipped applyLabel rather than clearing it. And the
+# drag shadow was cloned complete with the node's id, which is the same
+# duplicate for as long as a drag runs.
+diff --git a/engine/vendor/mapjs/src/browser/dom-map-controller.js b/engine/vendor/mapjs/src/browser/dom-map-controller.js
+index 277d9db..a714e4d 100644
+--- a/engine/vendor/mapjs/src/browser/dom-map-controller.js
++++ b/engine/vendor/mapjs/src/browser/dom-map-controller.js
+@@ -291,6 +291,13 @@ module.exports = function DomMapController(mapModel, stageElement, touchEnabled,
+ 	});
+ 	mapModel.addEventListener('nodeCreated', function (node) {
+ 		let currentReorderBoundary;
++		/* LOCAL PATCH: idea ids are recycled (content.js hands out maxId + 1
++		   over the surviving tree), so a new node can arrive holding the id of
++		   one that is gone. If anything of the old node is still on the stage,
++		   createNode would append a second element with the same DOM id — an
++		   invalid document, and the pair then drifts apart as only one of them
++		   gets rendered to. Take the leftover out first. */
++		stageElement.nodeWithId(node.id).remove();
+ 		const element = stageElement.createNode(node)
+ 			.updateNodeContent(node, themeSource(), {resourceTranslator: resourceTranslator})
+ 			.nodeResizeWidget(node.id, mapModel, stagePositionForPointEvent)
+diff --git a/engine/vendor/mapjs/src/browser/hammer-draggable.js b/engine/vendor/mapjs/src/browser/hammer-draggable.js
+index 6aad804..c1cfe5e 100644
+--- a/engine/vendor/mapjs/src/browser/hammer-draggable.js
++++ b/engine/vendor/mapjs/src/browser/hammer-draggable.js
+@@ -80,7 +80,15 @@ $.fn.simpleDraggableContainer = function () {
+ 	}).on('mm:start-dragging-shadow', function (event) {
+ 		const target = $(event.relatedTarget),
+ 			clone = function () {
+-				const result = target.clone().addClass('drag-shadow').appendTo(container).offset(target.offset()).data(target.data()).attr('mapjs-drag-role', 'shadow'),
++				/* LOCAL PATCH: removeAttr('id') — the clone copied the node's DOM
++			   id, so for as long as a drag ran the document held two elements
++			   answering to it, and a shadow left behind by an interrupted
++			   gesture made that permanent. Nothing reads the shadow's id (the
++			   drop path works off the node id closed over in
++			   dom-map-controller, and the shadow re-triggers its events on the
++			   original), while app code that looks a node up by id — the
++			   claim-number badge editor — has to find the node, not a copy. */
++			const result = target.clone().removeAttr('id').addClass('drag-shadow').appendTo(container).offset(target.offset()).data(target.data()).attr('mapjs-drag-role', 'shadow'),
+ 					scale = target.parent().data('scale') || 1;
+ 				if (scale !== 0) {
+ 					result.css({
+diff --git a/engine/vendor/mapjs/src/browser/node-with-id.js b/engine/vendor/mapjs/src/browser/node-with-id.js
+index 651d522..7629261 100644
+--- a/engine/vendor/mapjs/src/browser/node-with-id.js
++++ b/engine/vendor/mapjs/src/browser/node-with-id.js
+@@ -4,6 +4,15 @@ const jQuery = require('jquery'),
+ 
+ jQuery.fn.nodeWithId = function (id) {
+ 	'use strict';
+-	return this.find('#' + nodeKey(id));
++	/* LOCAL PATCH: jQuery resolves a bare '#id' through getElementById, so it
++	   returns only the FIRST element carrying the id even when several do.
++	   Every render path for a node goes through here — nodeMoved,
++	   nodeAttrChanged, nodeLabelChanged, selection, queueFadeOut — so a second
++	   element with the same id was invisible to all of them and froze with the
++	   content it happened to hold. An attribute selector goes through
++	   querySelectorAll and matches them all, which both keeps duplicates in
++	   step and lets a removal reach every one of them. nodeKey strips the id
++	   to [A-Za-z0-9_-], so it needs no further quoting. */
++	return this.find('[id="' + nodeKey(id) + '"]');
+ };
+ 
+diff --git a/engine/vendor/mapjs/src/browser/queue-fade-out.js b/engine/vendor/mapjs/src/browser/queue-fade-out.js
+index 0bf6634..325edf2 100644
+--- a/engine/vendor/mapjs/src/browser/queue-fade-out.js
++++ b/engine/vendor/mapjs/src/browser/queue-fade-out.js
+@@ -12,9 +12,21 @@ jQuery.fn.queueFadeOut = function (theme) {
+ 	if (!theme || theme.noAnimations()) {
+ 		return removeElement();
+ 	}
++	/* LOCAL PATCH: upstream wrote the safety net AFTER the return, so it never
++	   ran and removal depended entirely on transitionend. That event does not
++	   arrive when no opacity transition actually starts (the element was
++	   created and removed without an intervening paint, or the tab is in the
++	   background), and an interrupted transition — the stylesheet swap behind
++	   a dark-mode toggle — fires transitioncancel instead. The element then
++	   stayed in the DOM for good, and once a later node reused its idea id two
++	   elements shared one DOM id: one of them stopped being rendered to and
++	   froze, keeping whatever claim-number badge it held through every
++	   renumber and through numbering being switched off. The timeout has to
++	   outlast the theme's 400ms fade, and removeElement is safe to run twice —
++	   the second call is a no-op on a detached element. */
++	setTimeout(removeElement, 500);
+ 	return element
+-	.on('transitionend', removeElement)
++	.on('transitionend transitioncancel', removeElement)
+ 	.css('opacity', 0);
+-	setTimeout(removeElement, 500);
+ };
+ 
+diff --git a/engine/vendor/mapjs/src/browser/update-node-content.js b/engine/vendor/mapjs/src/browser/update-node-content.js
+index 5c04d34..8bf403c 100644
+--- a/engine/vendor/mapjs/src/browser/update-node-content.js
++++ b/engine/vendor/mapjs/src/browser/update-node-content.js
+@@ -280,6 +280,13 @@ jQuery.fn.updateNodeContent = function (nodeContent, theme, optional) {
+ 	if (isGroup) {
+ 		this.css({margin: '', width: nodeContent.width, height: nodeContent.height, opacity: 1});
+ 		updateText('');
++		/* LOCAL PATCH: a bracket is structure, not a claim, so it carries no
++		   number — but upstream simply skipped applyLabel here rather than
++		   clearing, which made any badge already on the element permanent:
++		   nothing else touches it, so it survived every renumber and every
++		   toggle of claim numbering. Clear it, so the group branch owns the
++		   badge's absence rather than merely ignoring it. */
++		applyLabel(undefined);
+ 	} else {
+ 		updateText(nodeContent.title);
+ 		if (optional && optional.decorations && !optional.decorations.includes(decorationEdge)) {
+diff --git a/src/browser/edit-node.js b/src/browser/edit-node.js
+index a1b5ce7..bbe34ba 100644
+--- a/src/browser/edit-node.js
++++ b/src/browser/edit-node.js
+@@ -27,7 +27,9 @@ jQuery.fn.editNode = function (shouldSelectAll) {
+ 	} else {
+ 		textBox.text(unformattedText);
+ 	}
+-	textBox.attr('contenteditable', true).focus();
++	/* LOCAL PATCH: a contenteditable span has no role or name of its own,
++	   so assistive technology needs both while the editor is open */
++	textBox.attr({contenteditable: true, role: 'textbox', 'aria-multiline': 'true', 'aria-label': 'Claim text'}).focus();
+ 	if (shouldSelectAll) {
+ 		textBox.selectAll();
+ 	} else if (unformattedText) {
+@@ -39,7 +41,7 @@ jQuery.fn.editNode = function (shouldSelectAll) {
+ 		const clear = function () {
+ 				detachListeners(); //eslint-disable-line no-use-before-define
+ 				textBox.css('word-break', '');
+-				textBox.removeAttr('contenteditable');
++				textBox.removeAttr('contenteditable role aria-multiline aria-label');
+ 				node.shadowDraggable();
+ 			},
+ 			finishEditing = function () {
+diff --git a/engine/vendor/mapjs/src/core/content/content.js b/engine/vendor/mapjs/src/core/content/content.js
+index 3ad14c6..89576f1 100644
+--- a/engine/vendor/mapjs/src/core/content/content.js
++++ b/engine/vendor/mapjs/src/core/content/content.js
+@@ -141,18 +141,13 @@ module.exports = function content(contentAggregate, initialSessionId) {
+ 				return idea.id === id;
+ 			});
+ 		},
++		/* LOCAL PATCH: a new child always takes the next positive rank, so it
++		   appears after its siblings. Upstream alternated a root node's
++		   children between negative and positive ranks (a mind map's left and
++		   right sides). MapModel flips a reason added with Enter back to a
++		   positive rank, but paste, drop and sticky notes call these commands
++		   directly, so a reason pasted or dropped onto the conclusion landed
++		   to the LEFT of the existing ones. */
+ 		nextChildRank = function (parentIdea) {
+-			let newRank = 0, counts = 0, childRankSign = 1;
+-			if (isRootNode(parentIdea.id)) {
+-				counts = _.countBy(parentIdea.ideas, function (v, k) {
+-					return k < 0;
+-				});
+-				if ((counts['true'] || 0) < counts['false']) { //eslint-disable-line dot-notation
+-					childRankSign = -1;
+-				}
+-			}
+-			newRank = maxKey(parentIdea.ideas, childRankSign) + childRankSign;
+-			return newRank;
++			return maxKey(parentIdea.ideas, 1) + 1;
+ 		},
+ 		appendSubIdea = function (parentIdea, subIdea) {
+ 			let rank = 0;

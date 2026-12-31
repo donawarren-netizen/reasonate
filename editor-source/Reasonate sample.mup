@@ -1,0 +1,114 @@
+{
+ "formatVersion": 3,
+ "id": "root",
+ "title": "Reasonate sample",
+ "attr": {
+  "theme": "argMappingSimple"
+ },
+ "ideas": {
+  "1": {
+   "id": 11,
+   "title": "What kind of pet should a busy person get?",
+   "attr": {
+    "claimLabel": "Q",
+    "style": {
+     "background": "#c5e8c5"
+    }
+   },
+   "ideas": {
+    "1": {
+     "id": 10,
+     "title": "group",
+     "attr": {
+      "group": "neutral",
+      "contentLocked": true
+     },
+     "ideas": {
+      "1": {
+       "id": 9,
+       "title": "A busy person should get a cat.",
+       "attr": {
+        "claimLabel": "P",
+        "style": {
+         "background": "#fff2a3"
+        }
+       },
+       "ideas": {
+        "1": {
+         "id": 5,
+         "title": "group",
+         "attr": {
+          "group": "neutral",
+          "contentLocked": true
+         },
+         "ideas": {
+          "1": {
+           "id": 2,
+           "title": "Cats are independent.",
+           "attr": {
+            "claimLabel": "P",
+            "style": {
+             "background": "#fff2a3"
+            }
+           }
+          },
+          "2": {
+           "id": 3,
+           "title": "Independent pets suit people with little free time.",
+           "attr": {
+            "claimLabel": "P",
+            "style": {
+             "background": "#fff2a3"
+            }
+           }
+          },
+          "3": {
+           "id": 4,
+           "title": "Even independent pets get lonely when no one is home.",
+           "attr": {
+            "claimLabel": "C",
+            "style": {
+             "background": "#c3dff7"
+            }
+           }
+          }
+         }
+        },
+        "2": {
+         "id": 8,
+         "title": "group",
+         "attr": {
+          "group": "neutral",
+          "contentLocked": true
+         },
+         "ideas": {
+          "1": {
+           "id": 6,
+           "title": "Cats still need daily attention.",
+           "attr": {
+            "claimLabel": "C",
+            "style": {
+             "background": "#c3dff7"
+            }
+           }
+          },
+          "2": {
+           "id": 7,
+           "title": "Busy people cannot give attention every day.",
+           "attr": {
+            "claimLabel": "C",
+            "style": {
+             "background": "#c3dff7"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

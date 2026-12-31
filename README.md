@@ -12,6 +12,7 @@
   `tools/make-book.ts`; to add a lesson, add it there, in `_quarto.yml` (the side list) and in `index.qmd`.
 - `quarto preview` shows the site; `quarto render` builds it into `_site/`, including a PDF of each lesson.
 - `editor/` is the Reasonate map editor, a modified version of Because by Simon Cullen (MIT License).
+  It's one file, built from the source code in `editor-source/` (see the README there).
 
 ## Publishing
 

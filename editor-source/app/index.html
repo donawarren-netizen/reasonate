@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reasonate</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%234f4f4f%22%20stroke-width%3D%221.3%22%3E%3Crect%20x%3D%225%22%20y%3D%221.5%22%20width%3D%2214%22%20height%3D%226%22%20rx%3D%221.5%22%20fill%3D%22%23c5e8c5%22/%3E%3Cpath%20d%3D%22M12%207.5v4M2%2012h20%22/%3E%3Crect%20x%3D%221.5%22%20y%3D%2214.5%22%20width%3D%229.5%22%20height%3D%227%22%20rx%3D%221.5%22%20fill%3D%22%23fff2a3%22/%3E%3Crect%20x%3D%2213%22%20y%3D%2214.5%22%20width%3D%229.5%22%20height%3D%227%22%20rx%3D%221.5%22%20fill%3D%22%23c3dff7%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/mapjs-default-styles.css">
+<link rel="stylesheet" href="css/argmap.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/reasonate.css">
+</head>
+<body>
+<!-- Opening state. The chrome and the map are both built by JavaScript, so
+     until bundle.js and js/main.js have arrived and run there is nothing in
+     this document to paint — and a browser with nothing to paint keeps the
+     PREVIOUS page on screen, which reads as a freeze rather than a wait.
+     One stalled request among the thirty-odd this page makes is enough to
+     cause it. Styles are inline so this block never waits on a stylesheet
+     of its own; main.js removes it once the chrome exists. -->
+<div id="boot" role="status" style="position:fixed;inset:0;z-index:2000;background:#fff;color:#5a6068;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+	<svg aria-hidden="true" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#4f4f4f" stroke-width="1.3"><rect x="5" y="1.5" width="14" height="6" rx="1.5" fill="#c5e8c5"/><path d="M12 7.5v4M2 12h20"/><rect x="1.5" y="14.5" width="9.5" height="7" rx="1.5" fill="#fff2a3"/><rect x="13" y="14.5" width="9.5" height="7" rx="1.5" fill="#c3dff7"/></svg>
+	<p style="margin:0">Opening the editor…</p>
+	<p id="boot-slow" hidden style="margin:0;max-width:30em;text-align:center">This is taking longer than it should: a file has not arrived from the network yet. The editor will open as soon as it does — or reload the page to start the request again.</p>
+</div>
+<script>
+	// after eight seconds a load has stopped being slow and started being
+	// stuck; say which it is rather than leaving the reader guessing
+	(function () {
+		'use strict';
+		var boot = document.getElementById('boot');
+		try {
+			// dark mode is a stored preference (js/dark-mode.js owns the key);
+			// matching it here keeps a dark session from opening on white
+			if (window.localStorage.getItem('reasonate.darkmode') === '1') {
+				boot.style.background = '#1b1d20';
+				boot.style.color = '#a7adb3';
+			}
+		} catch (e) { /* private mode */ }
+		window.setTimeout(function () {
+			var slow = document.getElementById('boot-slow');
+			if (slow) { slow.hidden = false; }
+		}, 8000);
+	}());
+</script>
+<a href="#map-container" id="skip-link" tabindex="0">Skip to map</a>
+<header id="topbar">
+	<div class="brand" title="Reasonate">
+		<svg class="mark" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><rect x="5" y="1.5" width="14" height="6" rx="1.5" fill="#c5e8c5"/><path d="M12 7.5v4M2 12h20"/><rect x="1.5" y="14.5" width="9.5" height="7" rx="1.5" fill="#fff2a3"/><rect x="13" y="14.5" width="9.5" height="7" rx="1.5" fill="#c3dff7"/></svg>
+	</div>
+	<span id="map-title" title="Current file">untitled.mup</span>
+	<nav id="menubar" role="menubar" aria-label="Application menu"></nav>
+	<span id="save-status" role="status">All changes saved</span>
+	<button id="theme-toggle" type="button" aria-label="Switch to dark mode"></button>
+</header>
+<div id="toolbar" role="toolbar" aria-label="Editing toolbar"></div>
+<div id="map-container"></div>
+<!-- floating layout only (View > Floating controls). layout.js clones the
+     brand mark in, moves #map-title into the pill and #save-status into the
+     chip, and hides the bars above; every other layout hides this. -->
+<div id="float-chrome" hidden>
+	<div id="float-pill" class="fl-card">
+		<button id="float-menu" class="tb-btn" type="button" aria-label="Menu"></button>
+	</div>
+	<div id="float-tools" class="fl-card" role="toolbar" aria-orientation="vertical" aria-label="Editing toolbar"></div>
+	<div id="float-zoom" class="fl-card" role="toolbar" aria-label="Zoom"></div>
+	<div id="float-status" class="fl-card"></div>
+</div>
+<!-- mobile layout only (max-width 719px); built by toolbar.js -->
+<div id="mobilebar" role="toolbar" aria-label="Quick tools" hidden></div>
+<script src="bundle.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

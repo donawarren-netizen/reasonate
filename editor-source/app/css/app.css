@@ -1,0 +1,963 @@
+/* Because chrome (topbar, rail, floating cards, menus, panels) — the map
+ * canvas itself is styled by argmap.css + the generated theme CSS. */
+
+/* Chrome tokens. One set of surfaces for every layout, flipped wholesale
+ * by body.dark; the map's own colours are never touched by these. */
+:root {
+	--chrome-bg: #f7f8fa;
+	--chrome-line: #e1e4e8;
+	--chrome-ic: #4a5158;
+	--chrome-hover: #e8f2f8;
+	--chrome-active: #d8eaf4;
+	--chrome-title: #333;
+	--chrome-muted: #6e6e6e;
+	--card-bg: #ffffff;
+	--card-shadow: 0 4px 18px rgba(30,40,50,0.14), 0 1px 3px rgba(30,40,50,0.10);
+	--accent: #16749f;
+}
+body.dark {
+	--chrome-bg: #23262b;
+	--chrome-line: #383d44;
+	--chrome-ic: #c3c8cd;
+	--chrome-hover: #32373d;
+	--chrome-active: #3b4148;
+	--chrome-title: #e2e5e7;
+	--chrome-muted: #a2a9b0;
+	--card-bg: #2a2e34;
+	--card-shadow: 0 4px 18px rgba(0,0,0,0.45), 0 1px 3px rgba(0,0,0,0.40);
+	--accent: #6cc4ee;
+}
+
+* { box-sizing: border-box; }
+html, body {
+	margin: 0;
+	height: 100%;
+	font-family: 'NotoSans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+	color: #444;
+	overflow: hidden;
+}
+
+/* ---- layout modes (layout.js; body carries the class) -------------------
+ * A grid so the left rail can span the full window height beside the top
+ * bar. Rows are auto-sized, so the top bar still wraps rather than clips at
+ * 200% text zoom (WCAG 1.4.4, 1.4.10); below 720px every mode reflows to
+ * the mobile arrangement at the foot of this file. */
+body {
+	display: grid;
+	grid-template:
+		"topbar" auto
+		"toolbar" auto
+		"map" 1fr
+		/ 1fr;
+}
+body.layout-left {
+	grid-template:
+		"rail topbar" auto
+		"rail map" 1fr
+		/ 46px 1fr;
+}
+body.layout-floating {
+	grid-template: "map" 1fr / 1fr;
+}
+#topbar { grid-area: topbar; }
+body.layout-classic #toolbar { grid-area: toolbar; }
+body.layout-left #toolbar { grid-area: rail; }
+#map-container { grid-area: map; }
+#mobilebar { grid-area: mobilebar; }
+
+/* layout.js owns visibility; these beat the id selectors' own display */
+#topbar[hidden], #toolbar[hidden], #menubar[hidden], #theme-toggle[hidden],
+#float-chrome[hidden], #mobilebar[hidden] { display: none; }
+
+/* Text written for screen readers only — the map's keyboard hint and the
+   connector-label descriptions a11y-canvas.js writes. Clipped rather than
+   display:none, which would take it out of the accessibility tree too. */
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* keyboard bypass link (WCAG 2.4.1): visually hidden until focused */
+#skip-link {
+	position: absolute;
+	left: 8px;
+	top: -48px;
+	z-index: 1200;
+	padding: 8px 14px;
+	background: #16749f;
+	color: #fff;
+	border-radius: 0 0 6px 6px;
+	font-size: 13px;
+	text-decoration: none;
+	transition: top 0.15s ease-out;
+}
+#skip-link:focus {
+	top: 0;
+	outline: 2px solid #fff;
+	outline-offset: -4px;
+}
+
+#topbar {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 14px;
+	min-height: 40px;
+	padding: 0 12px;
+	background: var(--chrome-bg);
+	border-bottom: 1px solid var(--chrome-line);
+}
+.brand { display: flex; align-items: center; }
+/* the mark, as site/css/site.css draws it */
+.mark rect { fill: none; stroke: #707070; }
+.mark path { fill: none; stroke: #339966; stroke-width: 2; }
+body.dark .mark rect { stroke: #9aa0a6; }
+body.dark .mark path { stroke: #3fb377; }
+#map-title {
+	font-size: 13px;
+	font-weight: 650;
+	color: var(--chrome-title);
+	white-space: nowrap;
+	max-width: 260px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+#menubar { display: flex; gap: 2px; }
+.menu-title {
+	/* rendered as <button>; reset native button chrome to match the old span */
+	background: none;
+	border: none;
+	font: inherit;
+	text-align: left;
+	padding: 6px 10px;
+	font-size: 13px;
+	color: var(--chrome-ic);
+	border-radius: 4px;
+	cursor: pointer;
+	user-select: none;
+}
+.menu-title:hover, .menu-title.open { background: var(--chrome-hover); color: var(--accent); }
+#save-status {
+	margin-left: auto;
+	font-size: 12px;
+	color: var(--chrome-muted);
+	white-space: nowrap;
+}
+#theme-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: 30px;
+	height: 30px;
+	border: none;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--chrome-ic);
+	cursor: pointer;
+	padding: 0;
+}
+#theme-toggle:hover { background: var(--chrome-hover); color: var(--accent); }
+
+.menu-dropdown {
+	position: fixed;
+	z-index: 900;
+	min-width: 230px;
+	background: var(--card-bg);
+	border: 1px solid var(--chrome-line);
+	border-radius: 8px;
+	box-shadow: var(--card-shadow);
+	padding: 4px 0;
+	overflow-y: auto;
+}
+.menu-item {
+	/* rendered as <button>; reset native button chrome to match the old div */
+	background: none;
+	border: none;
+	font: inherit;
+	color: inherit;
+	text-align: left;
+	display: block;
+	width: 100%;
+	padding: 7px 16px;
+	font-size: 13px;
+	cursor: pointer;
+	user-select: none;
+	white-space: nowrap;
+}
+.menu-item:hover { background: var(--chrome-hover); color: var(--accent); }
+.menu-sep { border-top: 1px solid var(--chrome-line); margin: 4px 0; }
+
+/* ---- flyout menus (floating and mobile layouts; menus.js) ----
+ * The same spec as the menubar, rendered as a panel of titles with each
+ * title's items cascading beside it (or above it, on a phone). */
+.menu-flyout, .menu-flysub { overflow-y: auto; }
+.menu-flyout { min-width: 168px; }
+.menu-flyrow { display: flex; align-items: center; }
+.menu-flyrow::after {
+	content: "\203A"; /* › — cascade hint, matching the submenu side */
+	margin-left: auto;
+	padding-left: 16px;
+	font-size: 15px;
+	line-height: 1;
+}
+.menu-flyrow.open { background: var(--chrome-hover); color: var(--accent); }
+
+#toolbar {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 2px;
+	min-height: 40px;
+	padding: 0 10px;
+	background: var(--chrome-bg);
+	border-bottom: 1px solid var(--chrome-line);
+}
+.tb-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: 32px;
+	height: 32px;
+	border: none;
+	background: transparent;
+	border-radius: 5px;
+	cursor: pointer;
+	padding: 0;
+	color: var(--chrome-ic); /* icon strokes use currentColor */
+}
+.tb-btn:hover { background: var(--chrome-hover); }
+.tb-btn:active { background: var(--chrome-active); }
+.tb-sep {
+	flex: none;
+	width: 1px;
+	height: 22px;
+	background: var(--chrome-line);
+	margin: 0 7px;
+}
+
+/* semantic strokes inside the icons (icons.js tags the paths); these hold
+ * 3:1 non-text contrast on both chrome grounds — do not lighten */
+.ic-sup { stroke: #2e8f5f; }
+.ic-opp { stroke: #cc3333; }
+/* the neutral blue needs no darkening for the chrome: the canvas value
+ * already holds 4.1:1 on the darkest light ground (--chrome-active) */
+.ic-neu { stroke: #0070c0; }
+body.dark .ic-sup { stroke: #46b579; }
+body.dark .ic-opp { stroke: #e05c5c; }
+body.dark .ic-neu { stroke: #4aa3e8; }
+
+/* ---- left rail (layout 'left') ---- */
+body.layout-left #toolbar {
+	flex-direction: column;
+	flex-wrap: nowrap;
+	align-items: center;
+	gap: 2px;
+	min-height: 0;
+	padding: 6px 0;
+	overflow-y: auto;
+	border-bottom: none;
+	border-right: 1px solid var(--chrome-line);
+}
+body.layout-left .tb-btn { width: 30px; height: 30px; border-radius: 6px; }
+body.layout-left .tb-sep { width: 18px; height: 1px; margin: 4px 0; }
+.tb-spacer { flex: 1 1 auto; min-height: 4px; }
+
+/* ---- floating cards (layout 'floating') ---- */
+#float-chrome {
+	position: fixed;
+	inset: 0;
+	z-index: 600;
+	pointer-events: none;
+}
+.fl-card {
+	position: absolute;
+	pointer-events: auto;
+	background: var(--card-bg);
+	border: 1px solid var(--chrome-line);
+	border-radius: 10px;
+	box-shadow: var(--card-shadow);
+}
+#float-pill {
+	top: 12px;
+	left: 12px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 8px 6px 10px;
+}
+#float-pill .brand svg { width: 20px; height: 20px; }
+#float-pill #map-title { max-width: 40vw; }
+#float-tools {
+	left: 12px;
+	top: 50%;
+	transform: translateY(-50%);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2px;
+	padding: 6px 5px;
+	border-radius: 11px;
+	max-height: calc(100vh - 140px);
+	overflow-y: auto;
+}
+#float-zoom {
+	left: 12px;
+	bottom: 12px;
+	display: flex;
+	gap: 2px;
+	padding: 4px 5px;
+}
+#float-chrome .tb-btn { width: 30px; height: 30px; border-radius: 6px; }
+#float-tools .tb-sep { width: 16px; height: 1px; margin: 3px 0; }
+#float-status {
+	top: 14px;
+	right: 14px;
+	border-radius: 999px;
+	padding: 4px 11px;
+}
+#float-status #save-status { margin-left: 0; font-size: 11px; }
+
+/* ---- mobile bottom bar (built by toolbar.js, shown below 720px) ---- */
+#mobilebar {
+	display: flex;
+	align-items: stretch;
+	justify-content: space-around;
+	gap: 2px;
+	padding: 4px 6px;
+	background: var(--chrome-bg);
+	border-top: 1px solid var(--chrome-line);
+}
+.mb-btn {
+	display: flex;
+	flex: 1 1 0;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 2px;
+	min-width: 44px;
+	min-height: 44px;
+	max-width: 88px;
+	padding: 4px 2px;
+	border: none;
+	border-radius: 9px;
+	background: transparent;
+	color: var(--chrome-ic);
+	font: inherit;
+	cursor: pointer;
+}
+.mb-btn:hover { background: var(--chrome-hover); }
+.mb-btn:active, .mb-btn.open { background: var(--chrome-active); }
+.mb-label { font-size: 9px; line-height: 1.2; }
+
+#map-container {
+	position: relative;
+	min-height: 0;
+	min-width: 0;
+	width: 100%;
+	background: #fff;
+	overflow: hidden;
+}
+#map-container:focus:not(:focus-visible) { outline: none; }
+
+.panel-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+	background: rgba(0,0,0,0.35);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.panel {
+	background: #fff;
+	border-radius: 8px;
+	max-width: 560px;
+	max-height: 80vh;
+	overflow: auto;
+	padding: 22px 28px;
+	box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+	font-size: 14px;
+	line-height: 1.5;
+}
+.panel h2 { margin-top: 0; font-size: 18px; }
+.panel a { color: #16749f; }
+.panel-close { text-align: right; margin-top: 12px; }
+.panel-close button {
+	border: 1px solid #ccc;
+	background: #f6f6f6;
+	border-radius: 5px;
+	padding: 6px 16px;
+	cursor: pointer;
+	font-size: 13px;
+}
+.panel-actions { text-align: right; margin-top: 18px; }
+.panel-actions button {
+	border: 1px solid #ccc;
+	background: #f6f6f6;
+	border-radius: 5px;
+	padding: 6px 16px;
+	margin-left: 8px;
+	cursor: pointer;
+	font-size: 13px;
+}
+.panel-actions button[data-act='save'],
+.panel-actions button[data-act='continue'] {
+	background: #16749f;
+	border-color: #16749f;
+	color: #fff;
+}
+/* Print / Save as PDF dialog (print.js). The two choices are radio groups
+ * in fieldsets so the legend names them for a screen reader; the
+ * orientation set is disabled outright when the page is cut to the map,
+ * which has no orientation to pick. */
+.print-panel { width: 400px; }
+.print-panel fieldset {
+	border: 1px solid #e0e0e0;
+	border-radius: 6px;
+	margin: 0 0 12px;
+	padding: 6px 12px 10px;
+}
+.print-panel legend {
+	padding: 0 4px;
+	color: #555;
+	font-size: 12px;
+}
+.print-panel label {
+	display: block;
+	padding: 3px 0;
+	cursor: pointer;
+}
+.print-panel fieldset:disabled { opacity: 0.55; }
+.print-panel fieldset:disabled label { cursor: default; }
+.print-hint { margin: 0; }
+.print-hint.print-warn { color: #a33b12; }
+.print-note {
+	margin: 8px 0 0;
+	color: #666;
+	font-size: 12px;
+}
+.od-panel { width: 420px; }
+.od-crumb { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.od-crumb .od-path { color: #666; font-size: 13px; }
+.od-up {
+	border: 1px solid #ccc;
+	background: #f6f6f6;
+	border-radius: 5px;
+	padding: 3px 10px;
+	cursor: pointer;
+	font-size: 13px;
+}
+.od-status { color: #888; font-size: 13px; margin: 8px 0; }
+.od-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	max-height: 320px;
+	overflow-y: auto;
+}
+.od-list .od-item {
+	display: block;
+	width: 100%;
+	text-align: left;
+	border: none;
+	background: none;
+	padding: 7px 8px;
+	border-radius: 5px;
+	cursor: pointer;
+	font: inherit;
+}
+.od-list .od-item:hover,
+.od-list .od-item:focus { background: #eef6fa; }
+.connector-label-editor {
+	position: fixed;
+	z-index: 500;
+	width: 220px;
+	padding: 4px 8px;
+	border: 1px solid #1987b5;
+	border-radius: 5px;
+	background: #fff;
+	color: #333;
+	font: 700 12px 'NotoSans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+	box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+	outline: none;
+}
+body.dark .connector-label-editor {
+	background: #2a2e33;
+	color: #e2e5e7;
+}
+/* ---- claim number badge editor (number-edit.js) ----
+ * Sized and placed over the badge it replaces, and grown by the measuring
+ * twin below as the text gets longer. Content-box width keeps the two in
+ * step: number-edit.js adds the 12px padding and 2px border itself.
+ */
+.node-number-editor,
+.node-number-measure {
+	box-sizing: content-box;
+	padding: 2px 6px;
+	border: 1px solid #ffffff;
+	height: 16px;
+	font: 700 12px/16px 'NotoSans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+	text-align: center;
+	letter-spacing: normal;
+}
+.node-number-editor {
+	position: fixed;
+	z-index: 500;
+	border-radius: 9px;
+	/* a shade below the badge's own blue: white bold 12px is normal-size
+	   text for WCAG 1.4.3, and the badge blue only reaches 4.1:1 */
+	background: #17789f;
+	color: #ffffff;
+	box-shadow: 0 0 0 2px rgba(34, 170, 224, 0.8), 0 2px 8px rgba(0,0,0,0.35);
+	outline: none;
+}
+.node-number-editor::selection { background: rgba(255,255,255,0.35); }
+.node-number-measure {
+	position: fixed;
+	top: -1000px;
+	left: 0;
+	visibility: hidden;
+	white-space: pre;
+}
+/* ---- loading overlay (large map opening; see loading.js) ---- */
+.loading-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 1100;
+	background: rgba(255,255,255,0.72);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.loading-card {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	background: #fff;
+	border: 1px solid #e3e3e3;
+	border-radius: 10px;
+	padding: 16px 22px;
+	box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+	font-size: 14px;
+	color: #444;
+}
+.loading-spinner {
+	width: 20px;
+	height: 20px;
+	border: 3px solid #d6eaf5;
+	border-top-color: #1a86b8;
+	border-radius: 50%;
+	animation: loading-spin 0.8s linear infinite;
+	/* keep the spin on the compositor: the layout pass blocks the main thread */
+	will-change: transform;
+}
+@keyframes loading-spin { to { transform: rotate(360deg); } }
+body.dark .loading-overlay { background: rgba(27,29,32,0.72); }
+body.dark .loading-card {
+	background: #2a2e33;
+	border-color: #3d4248;
+	color: #d3d7db;
+}
+
+/* ---- node style popover (right-click a node; node-style.js) ---- */
+.node-style-popover {
+	position: fixed;
+	z-index: 950;
+	background: #fff;
+	border: 1px solid #ddd;
+	border-radius: 8px;
+	box-shadow: 0 6px 24px rgba(0,0,0,0.16);
+	padding: 10px;
+}
+.ns-row { display: flex; align-items: center; gap: 6px; }
+.ns-row + .ns-row { margin-top: 9px; }
+.ns-swatch {
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	/* 3:1 against the popover, so a white or pale swatch still has an edge */
+	border: 1px solid #767676;
+	cursor: pointer;
+	padding: 0;
+	background: #fff;
+}
+.ns-swatch:hover { transform: scale(1.12); }
+.ns-swatch.current { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #16749f; }
+.ns-none {
+	background:
+		linear-gradient(to top left,
+			transparent calc(50% - 1px), #d84a4a calc(50% - 1px),
+			#d84a4a calc(50% + 1px), transparent calc(50% + 1px)) #fff;
+}
+.ns-custom {
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	border: 1px solid #767676;
+	border-radius: 50%;
+	background: conic-gradient(#f66, #fc6, #ff6, #6f6, #6cf, #66f, #f6f, #f66);
+	cursor: pointer;
+}
+.ns-custom::-webkit-color-swatch-wrapper { padding: 0; }
+.ns-custom::-webkit-color-swatch { border: none; border-radius: 50%; opacity: 0; }
+.ns-btn {
+	min-width: 30px;
+	height: 28px;
+	border: 1px solid #ddd;
+	border-radius: 5px;
+	background: #fafafa;
+	color: #444;
+	font: 700 13px 'NotoSans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+	cursor: pointer;
+	padding: 0 7px;
+}
+.ns-btn:hover { background: #e8f2f8; color: #16749f; }
+.ns-btn[aria-pressed="true"] { background: #e8f2f8; border-color: #16749f; color: #16749f; }
+.ns-btn[aria-pressed="mixed"] { border: 1px dashed #16749f; }
+.ns-btn small { font-size: 10px; font-weight: 700; }
+.ns-i { font-style: italic; }
+.ns-u { text-decoration: underline; }
+.ns-sep { width: 1px; height: 20px; background: #ddd; margin: 0 3px; }
+body.dark .node-style-popover {
+	background: #2a2e33;
+	border-color: #3d4248;
+	box-shadow: 0 6px 24px rgba(0,0,0,0.5);
+}
+body.dark .ns-swatch { border-color: #8a9096; }
+body.dark .ns-swatch.current { box-shadow: 0 0 0 2px #2a2e33, 0 0 0 4px #6cc4ee; }
+body.dark .ns-btn {
+	background: #34393f;
+	border-color: #4a5057;
+	color: #d3d7db;
+}
+body.dark .ns-btn:hover { background: #3b4148; color: #6cc4ee; }
+body.dark .ns-btn[aria-pressed="true"] { background: #3b4148; border-color: #6cc4ee; color: #6cc4ee; }
+body.dark .ns-btn[aria-pressed="mixed"] { border-color: #6cc4ee; }
+body.dark .ns-sep { background: #4a5057; }
+
+/* ---- connector popover (click a connecting line; label-edit.js) ---- */
+.connector-popover {
+	position: fixed;
+	z-index: 950;
+	display: flex;
+	gap: 4px;
+	background: #fff;
+	border: 1px solid #ddd;
+	border-radius: 8px;
+	box-shadow: 0 6px 24px rgba(0,0,0,0.16);
+	padding: 6px;
+}
+.cp-tile {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 3px;
+	width: 66px;
+	padding: 8px 4px 6px;
+	border: none;
+	border-radius: 6px;
+	background: transparent;
+	color: #16749f;
+	font: 12px 'NotoSans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+	cursor: pointer;
+}
+.cp-tile:hover { background: #16749f; color: #fff; }
+body.dark .connector-popover {
+	background: #2a2e33;
+	border-color: #3d4248;
+	box-shadow: 0 6px 24px rgba(0,0,0,0.5);
+}
+body.dark .cp-tile { color: #6cc4ee; }
+body.dark .cp-tile:hover { background: #16749f; color: #fff; }
+
+/* ---- first-visit welcome (intro.js) ---- */
+.intro-panel { max-width: 480px; }
+.intro-footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: 18px;
+	font-size: 13px;
+	color: #666;
+}
+.intro-footer label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.intro-start {
+	border: 1px solid #16749f;
+	background: #16749f;
+	color: #fff;
+	border-radius: 5px;
+	padding: 7px 18px;
+	cursor: pointer;
+	font-size: 13px;
+}
+.intro-start:hover { background: #11577a; border-color: #11577a; }
+body.dark .intro-footer { color: #a7adb3; }
+
+.kbd td { padding: 3px 12px 3px 0; }
+.kbd-keys { white-space: nowrap; vertical-align: baseline; }
+.kbd-or { color: #666; font-size: 12px; }
+kbd {
+	background: #f3f3f3;
+	border: 1px solid #ccc;
+	border-bottom-width: 2px;
+	border-radius: 4px;
+	padding: 1px 7px;
+	font-size: 12px;
+	font-family: inherit;
+	white-space: nowrap;
+}
+
+/* ---- keyboard reference (? or Help > Keyboard shortcuts) ----
+ * Two columns when the panel has the width for them, one when it doesn't;
+ * a group never splits across the break. */
+.shortcuts-panel {
+	width: min(900px, 94vw);
+	max-width: none;
+	max-height: 88vh;
+}
+.shortcuts-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+}
+.shortcuts-note { color: #666; font-size: 13px; margin: 4px 0 14px; }
+.plat-switch { display: flex; gap: 0; }
+.plat-btn {
+	border: 1px solid #ccc;
+	background: #f6f6f6;
+	color: #333;
+	padding: 4px 14px;
+	font-size: 13px;
+	font-family: inherit;
+	cursor: pointer;
+}
+.plat-btn:first-child { border-radius: 5px 0 0 5px; }
+.plat-btn:last-child { border-radius: 0 5px 5px 0; border-left-width: 0; }
+.plat-btn.on {
+	background: #16749f;
+	border-color: #16749f;
+	color: #fff;
+}
+.plat-btn.on + .plat-btn { border-left-width: 1px; }
+.shortcut-groups { columns: 2; column-gap: 30px; }
+.shortcut-group {
+	break-inside: avoid;
+	page-break-inside: avoid;
+	margin: 0 0 16px;
+}
+.shortcut-group h3 {
+	font-size: 13px;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #16749f;
+	margin: 0 0 4px;
+}
+.shortcut-group .kbd { width: 100%; }
+.shortcut-group .kbd td { font-size: 13px; padding: 2px 10px 2px 0; vertical-align: top; }
+.kbd-mouse .kbd-keys { white-space: normal; }
+@media (max-width: 700px) {
+	.shortcut-groups { columns: 1; }
+}
+
+/* ---- dark mode (View > Dark mode; body.dark set by dark-mode.js) ---- */
+body.dark {
+	background: #1b1d20;
+	color: #d3d7db;
+	color-scheme: dark;
+}
+/* the chrome surfaces themselves flip through the tokens at the top of this
+ * file; only what sits outside that token set is repeated here */
+body.dark .menu-item { color: #d3d7db; }
+body.dark #map-container { background: #1b1d20; }
+body.dark .panel {
+	background: #2a2e33;
+	color: #d3d7db;
+}
+body.dark .panel a { color: #6cc4ee; }
+body.dark .panel-close button,
+body.dark .panel-actions button {
+	background: #34393f;
+	border-color: #4a5057;
+	color: #d3d7db;
+}
+body.dark .panel-actions button[data-act='save'],
+body.dark .panel-actions button[data-act='continue'] {
+	background: #16749f;
+	border-color: #16749f;
+	color: #fff;
+}
+body.dark .print-panel fieldset { border-color: #4a5057; }
+body.dark .print-panel legend { color: #a7adb3; }
+body.dark .print-hint.print-warn { color: #f0a172; }
+body.dark .print-note { color: #a7adb3; }
+body.dark .od-up {
+	background: #34393f;
+	border-color: #4a5057;
+	color: #d3d7db;
+}
+body.dark .od-list .od-item { color: #d3d7db; }
+body.dark .od-list .od-item:hover,
+body.dark .od-list .od-item:focus { background: #32373d; }
+body.dark kbd {
+	background: #34393f;
+	border-color: #4a5057;
+	color: #d3d7db;
+}
+body.dark .kbd-or,
+body.dark .shortcuts-note { color: #a7adb3; }
+body.dark .shortcut-group h3 { color: #6cc4ee; }
+body.dark .plat-btn {
+	background: #34393f;
+	border-color: #4a5057;
+	color: #d3d7db;
+}
+body.dark .plat-btn.on {
+	background: #16749f;
+	border-color: #16749f;
+	color: #fff;
+}
+
+/* ---- focus visibility (WCAG 2.4.7) --------------------------------------
+ * Only :focus-visible (keyboard/AT focus), so mouse clicks don't draw rings.
+ * app.css loads last, so these win over the vendor stylesheet's outline:none.
+ * #skip-link:focus keeps its own id-specificity ring, untouched. */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+	outline: 2px solid #16749f;
+	outline-offset: 2px;
+}
+body.dark button:focus-visible,
+body.dark a:focus-visible,
+body.dark input:focus-visible {
+	outline-color: #6cc4ee;
+}
+
+/* map canvas: no ring on programmatic/mouse focus, visible ring for keyboard;
+ * inset so it stays inside the scroll viewport */
+#map-container:focus-visible {
+	outline: 2px solid #16749f;
+	outline-offset: -2px;
+}
+body.dark #map-container:focus-visible {
+	outline-color: #6cc4ee;
+}
+
+/* Map nodes show selection AND keyboard focus through mapjs's own theme
+ * "activated" border — dotted for an explicit claim, dashed for an implicit
+ * one (the "t" toggle), dotted green/red for a reason/objection bracket —
+ * so the single indicator also reveals the claim's implicit/explicit state
+ * and a bracket's kind. A former version drew a solid ring on top; it
+ * duplicated this border as a second concentric outline and, being one flat
+ * colour, masked the dotted/dashed cue underneath (you could not see a
+ * selected claim's implicit state). The theme paints the border from the
+ * CSS it injects after this file, and the vendor's
+ * `.mapjs-node:focus { outline:none }` means no browser ring competes — so
+ * no rule is needed here, only the deliberate absence of one. The border
+ * colour is the authentic theme #22AAE0 (the fidelity anchor, the same blue
+ * as the number badge), or #0b6aa0 under View > High-contrast map colours;
+ * the cues that are NOT colour are the 1px→3px width jump, the dotted/dashed
+ * style, and aria-selected. It stays #22AAE0 in dark mode (bright on the
+ * dark canvas) and persists when focus leaves the map, so the current
+ * selection is always visible. Chrome controls and the map container keep
+ * their #16749f :focus-visible outlines (above). a11y-canvas.js still tracks
+ * the focused selection with .a11y-keyboard-selected for its roving-focus
+ * bookkeeping; that class no longer carries a style of its own. */
+
+/* ---- mobile breakpoint --------------------------------------------------
+ * Below 720px every desktop layout reflows to the same arrangement: a slim
+ * top bar with the brand, file name and save status, and a bottom command
+ * bar with 44px targets. The rail, the classic toolbar and the floating
+ * cards are all hidden (layout.js sets `hidden`; the grid below just gives
+ * #mobilebar its row). The stored layout choice is untouched and takes
+ * effect again when the viewport widens. At 320px nothing clips: the title
+ * truncates and the five bottom buttons share the width. */
+@media (max-width: 719px) {
+	body.layout-left, body.layout-floating, body.layout-classic {
+		grid-template:
+			"topbar" auto
+			"map" 1fr
+			"mobilebar" auto
+			/ 1fr;
+	}
+	#topbar {
+		flex-wrap: nowrap;
+		gap: 8px;
+		min-height: 44px;
+		padding: 0 10px;
+	}
+	#map-title { min-width: 0; max-width: none; }
+	#save-status {
+		font-size: 11px;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.menu-flyout, .menu-flysub { max-width: calc(100vw - 16px); }
+	.menu-item { white-space: normal; }
+}
+
+/* ---- reduced motion (WCAG 2.3.3) ---- */
+@media (prefers-reduced-motion: no-preference) {
+	.tb-btn, .mb-btn, .menu-title, .menu-item, #theme-toggle {
+		transition: background-color 0.12s ease-out;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.loading-spinner { animation: none; }
+	#skip-link { transition: none; }
+}
+
+/* ---- printing --------------------------------------------------------
+ * The rules that make a printed sheet are written at print time by
+ * print.js (#print-css), because they depend on the map's measured
+ * extent: the page box, the fit scale and the stage transform are all
+ * computed then. What stays here is the fallback for the case where that
+ * never runs — an empty map, or a script error — plus the chrome hiding,
+ * which is worth having in the stylesheet so it applies even then. */
+@media print {
+	#topbar, #toolbar, #mobilebar, #float-chrome, #skip-link,
+	.sr-only { display: none; }
+	/* collapse the grid to the map alone: the left rail's 46px column would
+	 * otherwise stay as an empty gutter on the page */
+	body.layout-left, body.layout-floating, body.layout-classic {
+		grid-template: "map" 1fr / 1fr;
+	}
+	#map-container { background: #fff !important; }
+}
+
+/* ---- Edit > Move… (move-mode.js) ---- */
+.move-banner {
+	position: fixed;
+	left: 50%;
+	bottom: 18px;
+	transform: translateX(-50%);
+	z-index: 950;
+	max-width: min(560px, calc(100vw - 32px));
+	padding: 10px 14px;
+	border: 1px solid #16749f;
+	border-radius: 8px;
+	background: #ffffff;
+	color: #2c3e50;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+	font: 14px/1.45 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+body.dark .move-banner { background: #2a2e34; color: #e2e5e7; border-color: #6cc4ee; }
+@media (max-width: 719px) { .move-banner { bottom: 76px; } }
+body.moving #map-container { cursor: crosshair; }
+.mapjs-node.move-source { outline: 2px dashed #16749f; outline-offset: 4px; }
+body.dark .mapjs-node.move-source { outline-color: #6cc4ee; }
+
+@media print { .move-banner { display: none; } }
