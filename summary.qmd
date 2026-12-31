@@ -72,7 +72,7 @@ It might be the case that the PRO and CON players represent views they actually 
 
 ## Reasoning moves
 
-### Below a note: is it true?
+### Below a note: is the claim above true?
 
 ::::: {.wins}
 :::: {}
@@ -92,7 +92,7 @@ A **different color** note placed **below** a note gives us reason to think that
 [More about supporting and objecting](moves/supporting-objecting.qmd)
 :::
 
-### To the right of a note: is it able to play its role?
+### To the right of a note: is the claim on the left able to play its role?
 
 A **same color** note placed to the **right** of a note builds a bridge. It shows why the support or objection **succeeds**. A **different color** note placed to the **right** of a note breaks a bridge. It shows why the support or objection **fails**.
 
