@@ -114,7 +114,7 @@ If you use a screen reader, each map is a list. After each note, you'll hear how
 
 No sticky notes handy? Build the map on a shared screen instead. The editor adds the right color in the right place, and your map stays on your own device.
 
-[Open the Reasonate editor](editor/index.html){.btn-go}
+[Open the Reasonate editor (new tab)](editor/index.html){.btn-go target="_blank" rel="noopener"}
 ::::::
 
 :::::: {.band #groups}
