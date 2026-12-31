@@ -1,10 +1,10 @@
 ```{=html}
 <div class="rule">
 <div class="corner"></div><div class="h">Same color</div><div class="h">Different color</div>
-<div class="side"><h3>Below</h3>Is it true?</div>
+<div class="side"><h3>Below</h3>Is the claim above true?</div>
 <div class="c same"><svg class="ico" aria-hidden="true"><use href="#rz-pillar"/></svg><div><b>Support</b><small>“That’s true because…”</small></div></div>
 <div class="c diff"><svg class="ico" aria-hidden="true"><use href="#rz-broken"/></svg><div><b>Objection</b><small>“That’s false because…”</small></div></div>
-<div class="side"><h3>To the right</h3>Is it able to play its role?</div>
+<div class="side"><h3>To the right</h3>Is the claim on the left able to play its role?</div>
 <div class="c same"><svg class="ico" aria-hidden="true"><use href="#rz-bridge"/></svg><div><b>Build a bridge</b><small>“It’s able to play its role because…”</small></div></div>
 <div class="c diff"><svg class="ico" aria-hidden="true"><use href="#rz-gap"/></svg><div><b>Break a bridge</b><small>“It’s unable to play its role because…”</small></div></div>
 </div>
