@@ -106,7 +106,7 @@ We can stop there. But we could also provide a reason to think that the principl
 
 ## Building an objection bridge
 
-An objection bridge shows why the claim to the left *does* object to the claim above it.
+An objection bridge shows *why* the claim to the left objects to the claim above it.
 
 To continue our example, suppose someone objects to "People like independent pets" by saying "People like to feel needed."
 
@@ -153,6 +153,8 @@ We can stop there. But we could also provide a reason to think that the bridging
 ::::
 
 ## Four puzzles
+
+As a shortcut, people often put the reason itself to the right, instead of the bridging claim that it supports. You'll see that in some of these puzzles.
 
 Some notes are already on the table. Fill in the blanks. You'll have notes left over.
 
