@@ -83,6 +83,7 @@ html { scroll-padding-top: 84px; }
 
 /* lesson */
 .sidebar-navigation .sidebar-link.active { font-weight: 700; } .nav-page a { color: #17591f !important; font-weight: 600; }
+.sidebar-item:has(> .menu-text) { margin-top: .5rem; } .sidebar-item:has(> .menu-text) ~ .sidebar-item { margin-left: .5rem; } /* the lessons, under their label */
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin: 1rem 0 2rem; }
 .pair.trio { grid-template-columns: repeat(3, minmax(0,1fr)); } .pair.trio > div { grid-template-columns: 44px minmax(0,1fr); align-items: start; } .pair.trio .ico { width: 44px; height: 44px; }
 .pair > div { display: grid; grid-template-columns: 62px minmax(0,1fr); gap: 14px; align-items: center; padding: 14px 16px; background: #edf3e4; } .pair .ico { width: 62px; height: 62px; } .pair p { margin: 0; line-height: 1.35; }
