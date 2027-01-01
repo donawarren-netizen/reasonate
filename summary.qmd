@@ -6,6 +6,8 @@ format:
     papersize: us-letter
 ---
 
+## Why Reasonate?
+
 **Ordinary conversations** about controversial issues often involve each party defending their own positions and undermining the positions advanced by others.
 
 - **Advantage:** These conversations encourage people to share their reasoning.
@@ -39,10 +41,6 @@ format:
 ::: {.web-only .fold-ctl}
 [Print this page](summary.pdf)
 :::
-
-```{=typst}
-#pagebreak(weak: true)
-```
 
 ## Win conditions {.fold}
 
