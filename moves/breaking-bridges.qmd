@@ -59,7 +59,7 @@ This note will state why "Parakeets are fun to watch" is unable to support "Para
 
 Put the claim to the left behind the "It's possible that" and the claim above behind the "and not."
 
-We can stop there, if we want to, but our move is stronger if we replace that sentence with our justification for accepting it. After all, something can be *possible* without being at all likely.
+We can stop there, if we want to, but our move can be more convincing if we replace that sentence with a more general principle. After all, something can be *possible* without being at all likely.
 ::::
 
 :::: {.step}
@@ -71,7 +71,7 @@ We can stop there, if we want to, but our move is stronger if we replace that se
 - PRO: Parakeets are fun to watch. | CON: It's possible that **an animal** is fun to watch and it's not the case that **the animal** makes a good pet.
 :::
 
-Sometimes the justification is a general principle. If the two halves of the sentence have something in common, like "parakeets," replace that common term with a broader category.
+If the two halves of the sentence have something in common, like "parakeets," replace that common term with a broader category.
 
 This principle helps us to see why "Parakeets are fun to watch" is unable to support "Parakeets make good pets." It breaks that support bridge.
 
@@ -122,7 +122,7 @@ The objection was trying to show that the claim above is *false*. So to break it
 - CON: Rats don't live very long. | PRO: It's possible that rats don't live very long and rats make good pets.
 :::
 
-We can stop there, if we want to, but our move is stronger if we replace that sentence with our justification for accepting it. Replacing "rats" with a broader category gives us a general principle: "It's possible that **animals that** don't live very long make good pets."
+We can stop there, if we want to, but our move can be more convincing if we replace that sentence with a more general principle. Replacing "rats" with a broader category gives us a general principle: "It's possible that **animals that** don't live very long make good pets."
 
 This principle helps us to see why "Rats don't live very long" is unable to object to "Rats make good pets." It breaks that objection bridge.
 

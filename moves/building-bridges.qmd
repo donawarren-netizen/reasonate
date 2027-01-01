@@ -59,7 +59,7 @@ This note will state why "Cats are independent" succeeds in supporting "Cats mak
 - PRO: Cats are independent. | PRO: If cats are independent, then probably cats make good pets.
 :::
 
-Put the claim to the left behind the "if" and the claim above behind the "then probably." We can stop there, if we want to, but our move is stronger if we replace that sentence with our justification for accepting it.
+Put the claim to the left behind the "if" and the claim above behind the "then probably." We can stop there, if we want to, but our move can be more convincing if we replace that sentence with a more general principle.
 ::::
 
 :::: {.step}
@@ -71,7 +71,7 @@ Put the claim to the left behind the "if" and the claim above behind the "then p
 - PRO: Cats are independent. | PRO: If **an animal** is independent, then probably **it** makes a good pet.
 :::
 
-Sometimes the justification is a general principle. If the two halves of the sentence have something in common, like "cats," replace that common term with a broader category.
+If the two halves of the sentence have something in common, like "cats," replace that common term with a broader category.
 ::::
 
 :::: {.step}
@@ -136,7 +136,7 @@ Because this is an objection, we write "if… then probably **not**…," with th
 - CON: People like to feel needed. | CON: If people like to feel needed, then probably people **don't** like independent pets.
 :::
 
-We can stop there, if we want to, but our move is stronger if we replace that sentence with our justification for accepting it. Here, that's probably something like "Independent pets don't make people feel needed."
+We can stop there, if we want to, but our move can be more convincing if we replace that sentence with our justification for accepting it. Here, that's probably something like "Independent pets don't make people feel needed."
 
 ::: {.board}
 - Q: Which animals make good pets?
