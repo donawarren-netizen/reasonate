@@ -11,6 +11,7 @@
 - `summary.qmd` is "Reasonate at a glance." The complete book is built from it and the lessons by
   `tools/make-book.ts`; to add a lesson, add it there, in `_quarto.yml` (the side list) and in `index.qmd`.
 - `reminder-cards.qmd` makes the printable reminder cards. Edit the words at the top of the file.
+- "Why Reasonate?" is in two places, `index.qmd` (as cards) and `summary.qmd`. Change the wording in both.
 - On the at-a-glance page, `{.fold}` after a `##` heading makes that section open and close on the website
   (the PDFs always show everything).
 - `quarto preview` shows the site; `quarto render` builds it into `_site/`, including a PDF of each lesson.

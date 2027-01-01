@@ -64,6 +64,7 @@ section.fold > h2 button:hover { background: #edf3e4; }
 .build-ctl button:disabled { opacity: .55; }
 .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
 .three h3, .rule h3 { font-size: 1.2rem; font-weight: 700; margin: 0 0 .3rem; }
+.why > * { background: #fff; padding: 20px 20px 8px; border-top: 5px solid #b9c7ae; } .why ul { padding-left: 0; list-style: none; } .why li { margin-bottom: .7rem; } .why > .ours { background: var(--green); color: #fff; border-color: var(--pro); }
 .rule { display: grid; grid-template-columns: auto repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 1.4rem; }
 .rule > div { padding: 14px 16px; } .rule .h { font-weight: 700; align-self: end; padding-bottom: 2px; } .rule .side { align-self: center; padding-left: 0; max-width: 235px; }
 .rule .c { color: var(--ink); display: grid; grid-template-columns: 58px minmax(0,1fr); gap: 14px; align-items: center; line-height: 1.35; }

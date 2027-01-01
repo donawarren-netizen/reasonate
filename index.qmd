@@ -28,6 +28,35 @@ Take a hard question. Write one claim per sticky note. See how the reasoning fit
 ::::::
 :::::::
 
+:::::: {.band .mist #why}
+## Why Reasonate?
+
+::::: {.three .why}
+:::: {}
+### Ordinary conversations
+Conversations about controversial issues often involve each party defending their own positions and undermining the positions advanced by others.
+
+- **Advantage:** They encourage people to share their reasoning.
+- **Disadvantage:** They can be adversarial, focused on "winning" instead of shared understanding, the pursuit of truth, decision-making, or problem-solving.
+::::
+:::: {}
+### Intentional approaches to dialogue
+These emphasize telling personal stories, and encourage active listening instead of critical response.
+
+- **Advantage:** They build connection through mutual understanding.
+- **Disadvantage:** Because reasoning isn't addressed, they risk discouraging real engagement with the issues.
+::::
+:::: {.ours}
+### Reasonate steers a middle path
+Like ordinary conversations, Reasonate encourages people to share their reasoning.
+
+Like intentional approaches to dialogue, Reasonate provides a structure that encourages collaboration and mutual understanding.
+
+It works like a collaborative tabletop game.
+::::
+:::::
+::::::
+
 :::::: {.band}
 ## A collaborative, game-like approach to productive dialogue
 
