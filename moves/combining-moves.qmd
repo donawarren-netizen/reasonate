@@ -84,6 +84,8 @@ It's showing why "Dogs in the shelter have behavior problems" is unable to estab
 - CON: Many dogs in the shelter are well-adjusted.
 :::
 
+**NOTE:** This is the shortcut that we saw in [Breaking bridges](breaking-bridges.qmd). CON could have said, "It's possible that dogs in the shelter have behavior problems and it's still okay to get a dog from the shelter." Instead, CON skipped that claim and put the reason for it in its place.
+
 Now we can see why the "not so / so what" combination works so well. In practice, it's often expressed in "not true / even if" language, like this:
 
 > "It's **not true** that dogs in the shelter have behavior problems, because many dogs in the shelter are well-adjusted. And **even if** that were true, behavior problems can resolve in a stable home."
