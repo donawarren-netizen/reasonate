@@ -13,6 +13,12 @@ $navbar-hl: #f5df80;
 h1.title { font-weight: 700; font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.08; }
 main h2, main h2.anchored { border: 0 !important; font-weight: 700; font-size: 1.75rem; margin-top: 0; }
 main:not(.page-layout-custom) section.level2 { margin-top: 2.6rem; }
+main:not(.page-layout-custom) section.fold { margin-top: 0; border-top: 1px solid #b9c7ae; } section.fold:last-of-type { border-bottom: 1px solid #b9c7ae; }
+section.fold > h2 { margin: 0; padding: 0; } section.fold > h2 button { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 16px; min-height: 60px; padding: 8px 4px; border: 0; background: none; color: inherit; font: inherit; font-size: 1.4rem; text-align: left; }
+section.fold > h2 button::after { content: ""; flex: none; width: 11px; height: 11px; margin-right: 8px; border: solid var(--green); border-width: 0 3px 3px 0; transform: rotate(45deg) translate(-2px, -2px); } section.fold > h2 button[aria-expanded=true]::after { transform: rotate(225deg) translate(-2px, -2px); }
+section.fold > h2 button:hover { background: #edf3e4; }
+.fold-body { display: flow-root; padding: 4px 4px 1rem; } .fold-body[hidden] { padding: 0; } .fold-body[hidden=until-found] { display: flow-root !important; }
+.fold-ctl { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; margin: 2rem 0 1.2rem; } .fold-ctl p { margin: 0; } .fold-ctl button { min-height: 44px; padding: 0 18px; border: 2px solid var(--green); border-radius: 4px; background: #fff; color: var(--ink); font-weight: 700; }
 .nav-footer { background: var(--green); color: #fff; border: 0; font-size: .85rem; }
 .nav-footer a { color: #fff !important; text-decoration: underline; }
 :focus-visible { outline: 3px solid #1769aa; outline-offset: 2px; }

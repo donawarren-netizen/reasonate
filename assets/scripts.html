@@ -30,6 +30,39 @@
     next.onclick = () => { if (timer) stop(); show(Math.min(i + 1, rows.length - 1)); };
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) show(rows.length - 1); else { show(1); start(); }
   });
+  // sections that open and close: ## Heading {.fold}
+  const folds = [...document.querySelectorAll('section.fold')].map((s, n) => {
+    const h = s.querySelector('h2'), body = document.createElement('div'), b = document.createElement('button');
+    const closed = 'onbeforematch' in document.body ? 'until-found' : ''; // lets the browser's Find look inside
+    body.id = 'fold-' + n; body.className = 'fold-body';
+    while (h.nextSibling) body.append(h.nextSibling);
+    s.append(body);
+    b.type = 'button'; b.append(...h.childNodes); b.setAttribute('aria-controls', body.id);
+    h.append(b);
+    const set = open => { b.setAttribute('aria-expanded', open); if (open) body.removeAttribute('hidden'); else body.setAttribute('hidden', closed); };
+    const f = { s, set, open: () => b.getAttribute('aria-expanded') === 'true' };
+    b.onclick = () => { set(!f.open()); label(); };
+    body.addEventListener('beforematch', () => { set(true); label(); });
+    set(false);
+    return f;
+  });
+  const foldAll = document.createElement('button');
+  const label = () => { foldAll.textContent = folds.every(f => f.open()) ? 'Close all' : 'Open all'; };
+  if (folds.length) {
+    foldAll.type = 'button';
+    foldAll.onclick = () => { const open = !folds.every(f => f.open()); folds.forEach(f => f.set(open)); label(); };
+    label();
+    document.querySelector('.fold-ctl').prepend(foldAll);
+    // a link to a section, or to something in it, opens it
+    const reach = () => {
+      const t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))), f = t && folds.find(x => x.s.contains(t));
+      if (f) { f.set(true); label(); t.scrollIntoView(); }
+    };
+    addEventListener('hashchange', reach); reach();
+    let was = null;
+    addEventListener('beforeprint', () => { was = folds.map(f => f.open()); folds.forEach(f => f.set(true)); });
+    addEventListener('afterprint', () => { if (was) folds.forEach((f, n) => f.set(was[n])); was = null; });
+  }
   // guess first, then read
   document.querySelectorAll('.rz-ask').forEach(a => {
     a.classList.add('js');

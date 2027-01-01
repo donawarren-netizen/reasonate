@@ -36,11 +36,15 @@ format:
 6. **Allow requests and reflections throughout.** Requests deepen understanding of the reasoning. Reflections highlight points of agreement, disagreement, and uncertainty. At any point, a player may make a request or reflection.
 7. **Continue until the win condition is met.**
 
+::: {.web-only .fold-ctl}
+[Print this page](summary.pdf)
+:::
+
 ```{=typst}
 #pagebreak(weak: true)
 ```
 
-## Win conditions
+## Win conditions {.fold}
 
 - **Transformation: "We improved the inquiry."** The players win if a claim or question is substantially revised in light of the dialogue.
 - **Understanding: "We learned something about the reasoning."** The players win if all players can articulate something they learned about the reasoning that supports or opposes the position under discussion, or if the central points of agreement and disagreement have been surfaced.
@@ -53,13 +57,13 @@ The win condition can change as the dialogue progresses.
 [More about win conditions](moves/win-condition.qmd)
 :::
 
-## Teams
+## Teams {.fold}
 
 Players divide into PRO and CON teams once they've selected an answer, if not before. PRO will defend the answer, and CON will challenge it. A team can be just one person.
 
 It might be the case that the PRO and CON players represent views they actually hold (that PRO is in fact in favor of the answer and CON is in fact opposed to it), but it doesn't need to be the case. Often, players feel able to join either team, and sometimes it's useful for people to join the team that's contrary to their real-life position.
 
-## Questions and claims
+## Questions and claims {.fold}
 
 - **Good questions are open** rather than closed: they have more than one defensible answer.
 - **Good questions are unloaded** rather than loaded: they don't make false assumptions.
@@ -70,7 +74,7 @@ It might be the case that the PRO and CON players represent views they actually 
 [More about questions and claims](moves/questions-claims.qmd)
 :::
 
-## Reasoning moves
+## Reasoning moves {.fold}
 
 ### Below a note: is the claim above true?
 
@@ -137,7 +141,7 @@ If necessary, the note can just be the sentence in quotation marks or the corres
 [More about combining moves](moves/combining-moves.qmd)
 :::
 
-## Requests
+## Requests {.fold}
 
 - **Refocus.** If the dialogue is straying from the topic or focusing on personalities or groups, a participant can request that the dialogue refocus on the claims. Motto: Positions, not people.
 - **Break down.** If a note contains more than one claim, a participant can request that the content of that note be divided over multiple notes.
@@ -150,7 +154,7 @@ If necessary, the note can just be the sentence in quotation marks or the corres
 [More about requesting](moves/requesting.qmd)
 :::
 
-## Reflections
+## Reflections {.fold}
 
 - **Agreement.** If all participants agree that a claim is true, they can mark that claim with a **check**.
 - **Disagreement.** If participants disagree about the truth of a claim, they can mark that claim with an **X**.
@@ -158,8 +162,4 @@ If necessary, the note can just be the sentence in quotation marks or the corres
 
 ::: {.web-only}
 [More about reflecting](moves/reflecting.qmd)
-:::
-
-::: {.web-only}
-[Print this page](summary.pdf)
 :::
