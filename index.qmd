@@ -12,7 +12,7 @@ page-navigation: false
 
 Take a hard question. Write one claim per sticky note. See how the reasoning fits together, and work it out side by side.
 
-[How to play](#play){.btn-go} [Learn the moves](moves/questions-claims.qmd){.btn-go .alt} [Open the map editor (new tab)](editor/index.html){.btn-go .alt target="_blank" rel="noopener"}
+[How to play](#play){.btn-go} [Start the lessons](moves/win-condition.qmd){.btn-go .alt} [Open the map editor (new tab)](editor/index.html){.btn-go .alt target="_blank" rel="noopener"}
 :::::
 
 ::::: {.stage .wood}
@@ -72,19 +72,19 @@ You need sticky notes in three colors (one for questions, one for PRO, one for C
 
 ::::::
 
-:::::: {.band .mist #moves}
-## Learn the moves
+:::::: {.band .mist #lessons}
+## Lessons
 
 ```{=html}
 <ol class="lessons">
-<li><a class="new" href="moves/win-condition.html">1. Setting a win condition</a><span>Lesson, practice</span></li>
-<li><a class="new" href="moves/questions-claims.html">2. Asking questions and making claims</a><span>Lesson, puzzle</span></li>
-<li><a class="new" href="moves/supporting-objecting.html">3. Supporting and objecting to claims</a><span>Lesson, puzzle</span></li>
-<li><a class="new" href="moves/building-bridges.html">4. Building bridges</a><span>Lesson, 4 puzzles</span></li>
-<li><a class="new" href="moves/breaking-bridges.html">5. Breaking bridges</a><span>Lesson, 2 puzzles</span></li>
-<li><a class="new" href="moves/combining-moves.html">6. Combining moves</a><span>Lesson, 2 puzzles</span></li>
-<li><a class="new" href="moves/requesting.html">7. Requesting</a><span>Lesson, practice</span></li>
-<li><a class="new" href="moves/reflecting.html">8. Reflecting</a><span>Lesson, practice</span></li>
+<li><a class="new" href="moves/win-condition.html">1. Setting a win condition</a><span>Practice</span></li>
+<li><a class="new" href="moves/questions-claims.html">2. Asking questions and making claims</a><span>Puzzle</span></li>
+<li><a class="new" href="moves/supporting-objecting.html">3. Supporting and objecting to claims</a><span>Puzzle</span></li>
+<li><a class="new" href="moves/building-bridges.html">4. Building bridges</a><span>4 puzzles</span></li>
+<li><a class="new" href="moves/breaking-bridges.html">5. Breaking bridges</a><span>2 puzzles</span></li>
+<li><a class="new" href="moves/combining-moves.html">6. Combining moves</a><span>2 puzzles</span></li>
+<li><a class="new" href="moves/requesting.html">7. Requesting</a><span>Practice</span></li>
+<li><a class="new" href="moves/reflecting.html">8. Reflecting</a><span>Practice</span></li>
 </ol>
 ```
 

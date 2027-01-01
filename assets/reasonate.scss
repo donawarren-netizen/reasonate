@@ -64,7 +64,7 @@ main:not(.page-layout-custom) section.level2 { margin-top: 2.6rem; }
 .rule .c .ico { width: 58px; height: 58px; } /* not the PRO and CON colors: either team can support or object */ .rule .same { background: #fff; } .rule .diff { background: #cfd4cf; }
 .rule small { display: block; font-size: .92rem; }
 .steps { columns: 2; column-gap: 48px; margin-bottom: 1.4rem; } .steps ol { padding-left: 1.3rem; margin: 0; } .steps li { break-inside: avoid; margin-bottom: .8rem; padding-left: .3rem; } .steps li::marker { font-weight: 700; color: var(--green); }
-.lessons { list-style: none; padding: 0; margin: 1rem auto 0; } .lessons li { display: flex; gap: 16px; justify-content: space-between; align-items: baseline; border-top: 1px solid #b9c7ae; padding: 11px 0; }
+.lessons { list-style: none; padding-block: 0; margin: 1rem auto 0; } .lessons li { display: flex; gap: 16px; justify-content: space-between; align-items: baseline; border-top: 1px solid #b9c7ae; padding: 11px 0; }
 .lessons .new { font-weight: 700; } .lessons span { flex: none; font-size: .92rem; }
 
 .listen { margin-top: 1.4rem; } .listen summary { font-weight: 700; color: #17591f; cursor: pointer; padding: 10px 0; } .listen li { margin-bottom: .5rem; }

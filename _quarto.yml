@@ -15,7 +15,7 @@ website:
     foreground: "#ffffff"
     right:
       - {text: "How to play", href: "index.qmd#play"}
-      - {text: "Learn the moves", href: "index.qmd#moves"}
+      - {text: "Lessons", href: "index.qmd#lessons"}
       - {text: "Map editor", href: editor/index.html, icon: box-arrow-up-right, target: _blank, rel: noopener, aria-label: "Opens in a new tab:"}
       - {text: "Lead a group", href: "index.qmd#groups"}
   page-navigation: true
