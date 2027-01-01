@@ -8,6 +8,7 @@ format:
 
 ## Why Reasonate?
 
+::::: {.inset}
 **Ordinary conversations** about controversial issues often involve each party defending their own positions and undermining the positions advanced by others.
 
 - **Advantage:** These conversations encourage people to share their reasoning.
@@ -19,6 +20,7 @@ format:
 - **Disadvantage:** Because reasoning isn't addressed, these conversations risk discouraging real engagement with the issues.
 
 **Reasonate** steers a middle path. Like ordinary conversations, Reasonate encourages people to share their reasoning. Like intentional approaches to dialogue, Reasonate provides a structure that encourages collaboration and mutual understanding. It works like a collaborative tabletop game.
+:::::
 
 ## Materials
 
