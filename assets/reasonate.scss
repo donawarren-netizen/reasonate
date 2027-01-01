@@ -91,6 +91,8 @@ html { scroll-padding-top: 84px; }
 .slots .tile { width: 52px; height: auto; font-size: 1.3rem; } .slots .tile.q { background: var(--q); } .slots .tile.pro { background: var(--pro); } .slots .tile.con { background: var(--con); }
 .slot { min-height: 76px; border: 2px dashed #f3e6d6; background: rgba(0,0,0,.28); color: #fff; font-weight: 600; padding: 4px; }
 .slot.full { border-style: solid; background: none; padding: 0; text-align: center; } .slot.full { display: grid; } .slot .note { cursor: pointer; box-shadow: none; min-height: 72px; font-weight: 400; }
+.slot { position: relative; } .slot.ok::after, .slot.no::after { position: absolute; top: -12px; right: -12px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; line-height: 1; color: #fff; z-index: 2; }
+.slot.ok::after { content: "✓"; background: #1f6b14; } .slot.no::after { content: "✗"; background: #a3261a; }
 .slot.ok { border-color: #7be06b; box-shadow: 0 0 0 3px #7be06b; } .slot.no { border-color: #ff9d8a; box-shadow: 0 0 0 3px #ff9d8a; }
 .act { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; } .act .check { background: var(--pro); } .act .msg { color: #fff; margin: 0; flex: 1 1 260px; font-weight: 600; background: rgba(0,0,0,.45); padding: 8px 12px; } .act .msg:empty { display: none; }
 

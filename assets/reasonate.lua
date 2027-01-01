@@ -43,7 +43,7 @@ local function to_html(inl) return (pandoc.write(pandoc.Pandoc({ pandoc.Plain(in
 
 local pics = { support = "pillar", objection = "broken", build = "bridge", ["break"] = "gap" }
 local label = { question = "Question", claim = "Claim", answer = "Answer", support = "Support", objection = "Objection", joint = "Works together", build = "Build bridge", ["break"] = "Break bridge" }
-local spoken = { question = "question", claim = "the claim at issue", answer = "answer", support = "supports the claim above", objection = "objects to the claim above",
+local spoken = { question = "question", claim = "the claim at issue", answer = "answers the question", support = "supports the claim above", objection = "objects to the claim above",
   joint = "works together with the notes beside it",
   build = "builds the bridge for the claim to its left", ["break"] = "breaks the bridge for the claim to its left" }
 local bubble = { answer = "This answers the question.",
@@ -178,7 +178,8 @@ local function board_html(div)
     local say = says(n)
     if not build and i < last and not (n.role == "answer" and boards == 1 and not m.wide) then say = "" end
     if i == last and custom then say = custom == "none" and "" or custom end
-    local b = say ~= "" and '<span class="bubble">' .. say .. "</span>" or ""
+    -- the spoken "(answer)" says the same thing as this bubble, so screen readers skip the bubble
+    local b = say ~= "" and '<span class="bubble"' .. (say == bubble.answer and ' aria-hidden="true"' or "") .. '>' .. say .. "</span>" or ""
     local hidden = '<span class="visually-hidden"> (' .. aloud(n, m.notes[i - 1], say ~= "" and not (i == last and custom)) .. ")</span>"
     if m.wide then
       local side = (n.role == "build" or n.role == "break" or (n.x > m.notes[1].x and m.notes[i - 1].row == n.row)) and " r" or ""
@@ -281,7 +282,7 @@ local function ask_html(div)
     add("Supporting it", div.attributes.answer == "support", icon("pillar"))
     add("Objecting to it", div.attributes.answer == "objection", icon("broken"))
   end
-  body:insert(1, html('<div class="rz-ask"><div class="choices">' .. table.concat(buttons) .. '</div><div class="reveal" role="status">'))
+  body:insert(1, html('<div class="rz-ask"><div class="choices">' .. table.concat(buttons) .. '</div><div class="reveal">'))
   body:insert(html("</div></div>"))
   return body
 end

@@ -34,10 +34,22 @@
   document.querySelectorAll('.rz-ask').forEach(a => {
     a.classList.add('js');
     const all = [...a.querySelectorAll('.choices button')];
+    // the reply, for screen readers: the verdict and the explanation, but not the map that may follow
+    const reveal = a.querySelector('.reveal'), spoken = document.createElement('div');
+    spoken.className = 'visually-hidden'; spoken.setAttribute('role', 'status');
+    a.append(spoken);
     all.forEach(c => c.onclick = () => {
-      if (!c.dataset.right) c.classList.add('wrong');
-      all.forEach(x => { if (x.dataset.right) x.classList.add('right'); x.disabled = true; });
+      if (a.classList.contains('done')) return;
+      const mark = (x, sign, words) => x.insertAdjacentHTML('beforeend', `<span aria-hidden="true">${sign}</span><span class="visually-hidden">(${words})</span>`);
+      const right = all.find(x => x.dataset.right), answer = right.textContent.trim();
+      if (c !== right) { c.classList.add('wrong'); mark(c, '✗', 'your answer, not correct'); }
+      right.classList.add('right'); mark(right, '✓', 'correct answer');
+      all.forEach(x => x.setAttribute('aria-disabled', 'true')); // not disabled, which would lose the reader's place
       a.classList.add('done');
+      const parts = [...reveal.children], map = parts.findIndex(x => x.matches('.rz-board'));
+      const why = (map < 0 ? parts : parts.slice(0, map)).map(x => x.textContent.trim()).join(' ');
+      spoken.textContent = `${c === right ? 'Correct.' : `Not quite. The answer is: ${answer}.`} ${why}${map < 0 ? '' : ' A map follows.'}`;
+      setTimeout(() => { spoken.textContent = ''; }, 30000); // so it isn't found twice when reading on
     });
   });
   // a walk-through: one step at a time
@@ -63,7 +75,7 @@
       const n = held.get(s);
       s.classList.toggle('full', !!n); s.classList.remove('ok', 'no');
       s.innerHTML = n ? `<span class="${n.className}">${n.innerHTML}</span>` : hints.get(s);
-      s.setAttribute('aria-label', n ? `${s.dataset.name}: ${n.querySelector('.t').textContent}. Press to take it back.` : `${s.dataset.name}, empty`);
+      s.setAttribute('aria-label', n ? `${s.dataset.name}: ${n.querySelector('.t').textContent} Press to take it back.` : `${s.dataset.name}, empty`);
     });
     const place = (n, s) => { const old = held.get(s); if (old) old.hidden = false; held.set(s, n); n.hidden = true; choose(null); say(''); draw(); };
     all.forEach(n => { n.onclick = () => choose(pick === n ? null : n); n.ondragstart = e => { choose(n); e.dataTransfer.setData('text/plain', ''); }; });
