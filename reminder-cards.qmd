@@ -1,0 +1,60 @@
+---
+title: "Reasonate Reminder Cards"
+sidebar: false
+format:
+  typst:
+    papersize: us-letter
+    margin: {x: 0.75in, y: 0.8in}
+---
+
+```{=typst}
+// To change the cards, edit the words in quotation marks below.
+// The word before each one picks its icon, from the icons in assets/scripts.html.
+
+#let moves = (
+  ("q", "Ask a question."),
+  ("c", "Assert a claim."),
+  ("pillar", "Support a claim."),
+  ("broken", "Object to a claim."),
+  ("bridge", "Build a support or objection bridge."),
+  ("gap", "Break a support or objection bridge."),
+)
+
+#let requests = (
+  ("refocus", "Refocus on the question / claims."),
+  ("breakdown", "Break down complex claims."),
+  ("revise", "Revise unclear questions / claims."),
+  ("review", "Review questionable claims."),
+  ("bridge", "Bridge the gap between two claims."),
+  ("pillar", "Support a claim."),
+)
+
+#let copies = 3
+
+// Everything from here down is layout.
+#let icons = read("/assets/scripts.html")
+#let icon(name) = {
+  let found = icons.match(regex("<symbol id=\"rz-" + name + "\"[^>]*>(.*?)</symbol>"))
+  box(width: 17pt, height: 17pt, image.decode("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" fill=\"#fff\" stroke=\"#1c241c\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\">" + found.captures.first() + "</svg>", format: "svg"))
+}
+#let half(heading, items) = block(width: 3.5in, height: 2in, inset: (x: 0.2in, y: 0.13in), {
+  set par(justify: false)
+  set align(left)
+  set block(spacing: 0pt)
+  set par(leading: 0pt)
+  align(center, text(size: 11pt, weight: "bold", upper(heading)))
+  v(1fr)
+  grid(columns: (17pt, auto), column-gutter: 8pt, row-gutter: 1.6pt, align: horizon,
+    ..items.enumerate().map(((i, item)) => (icon(item.at(0)), text(size: 11pt)[#(i + 1). #item.at(1)])).flatten())
+})
+#let dash = (paint: black, thickness: 0.8pt, dash: "dashed")
+#let card = block(breakable: false, stroke: dash, grid(columns: 2, half("Reasoning moves", moves),
+  grid.vline(stroke: (paint: luma(120), thickness: 0.6pt, dash: "dotted")), half("Requests", requests)))
+
+#align(center)[
+  The reasoning moves and requests can be applied outside Reasonate. \
+  For handy reminder cards that you can keep in your wallet, cut along the outside and fold in the middle.
+  #v(0.15in)
+  #for _ in range(copies) { card; v(0.2in, weak: false) }
+]
+```

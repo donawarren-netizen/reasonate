@@ -133,7 +133,7 @@ Using Reasonate with a class or an organization? Start with these.
 
 - [Reasonate at a glance](summary.qmd): the whole game on one page, with a version to print
 - [The complete Reasonate book](complete-book.pdf) (PDF): every lesson in one download
-- [Reminder cards](https://productivedialogue.org/wp-content/uploads/2026/07/Reasonate-Reminder-Cards-v-26-06.pdf) (PDF): wallet-sized and ready to print
+- [Reminder cards](reminder-cards.pdf) (PDF): wallet-sized and ready to print
 
 Workshops can be tailored to your organization's needs. Write to Dōna Warren at [dwarren@uwsp.edu](mailto:dwarren@uwsp.edu) to schedule a consultation.
 ::::::

@@ -10,6 +10,7 @@
 - The four-box chart on the home page and in Combining Moves is one file, `assets/_four-moves.qmd`.
 - `summary.qmd` is "Reasonate at a glance." The complete book is built from it and the lessons by
   `tools/make-book.ts`; to add a lesson, add it there, in `_quarto.yml` (the side list) and in `index.qmd`.
+- `reminder-cards.qmd` makes the printable reminder cards. Edit the words at the top of the file.
 - `quarto preview` shows the site; `quarto render` builds it into `_site/`, including a PDF of each lesson.
 - `editor/` is the Reasonate map editor, a modified version of Because by Simon Cullen (MIT License).
   It's one file, built from the source code in `editor-source/` (see the README there).
