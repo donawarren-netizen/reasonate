@@ -114,15 +114,23 @@ We can also break objection bridges. For example, suppose someone objects to "Ra
 - CON: Rats don't live very long.
 :::
 
-If we put a different-colored note to the right, we'll be stating why "Rats don't live very long" is unable to show that "Rats make good pets" is false. Which sentence should we start with?
+How can we show that "Rats don't live very long" is unable to play that role? There's a procedure we can follow here, too.
 
-:::: {.ask}
-::: {.choices}
-- [x] It's possible that rats don't live very long and rats make good pets.
-- [ ] It's possible that rats don't live very long and it's not the case that rats make good pets.
+:::::: {.walk}
+:::: {.step}
+### Put a different-colored note to the right
+
+::: {.board}
+- Q: Which animals make good pets?
+- PRO: Rats make good pets.
+- CON: Rats don't live very long. | PRO: ___
 :::
 
-The objection was trying to show that the claim above is *false*. So to break its bridge, we write "It's possible that… and…," with the claim to the left behind the "It's possible that" and the claim above behind the "and." This time, there's no "not."
+This note will state why "Rats don't live very long" is unable to object to "Rats make good pets."
+::::
+
+:::: {.step}
+### Start with "It's possible that… and…"
 
 ::: {.board say="“It’s possible that [claim to the left] and [claim above].”"}
 - Q: Which animals make good pets?
@@ -130,11 +138,29 @@ The objection was trying to show that the claim above is *false*. So to break it
 - CON: Rats don't live very long. | PRO: It's possible that rats don't live very long and rats make good pets.
 :::
 
-We can stop there, if we want to, but if we have a more general principle in mind, we can replace that sentence with the more general principle. Replacing "rats" with a broader category gives us a general principle: "It's possible that **animals that** don't live very long make good pets."
+Put the claim to the left behind the "It's possible that" and the claim above behind the "and." This time, there's no "not," because the objection was trying to show that the claim above it is *false*.
+
+We can stop there, if we want to, but if we have a more general principle in mind, we can replace that sentence with the more general principle.
+::::
+
+:::: {.step}
+### Look for a general principle
+
+::: {.board say="The general principle."}
+- Q: Which animals make good pets?
+- PRO: Rats make good pets.
+- CON: Rats don't live very long. | PRO: It's possible that **animals that** don't live very long make good pets.
+:::
+
+To find the more general principle, see if the two halves of the sentence have something in common, like "rats," and replace that common term with a broader category.
 
 This principle helps us to see why "Rats don't live very long" is unable to object to "Rats make good pets." It breaks that objection bridge.
 
-We can stop there. But we could also provide a reason to think that the principle is true, such as "The quality of time with a pet matters as much as the quantity." It supports the principle, so it goes *beneath* it.
+We can stop there. But we could also provide a reason to think that the principle is true.
+::::
+
+:::: {.step}
+### Ask, "What's a reason to think this?"
 
 ::: {.board}
 - Q: Which animals make good pets?
@@ -143,6 +169,10 @@ We can stop there. But we could also provide a reason to think that the principl
 - below right PRO: The quality of time with a pet matters as much as the quantity.
 :::
 
+"The quality of time with a pet matters as much as the quantity" gives us a reason to think that the principle is true. It supports that claim, so it goes *beneath* it.
+::::
+::::::
+
 **NOTE:** As a shortcut, people often skip the "It's possible that…" claim and put the reason for it in its place. You'll see that in the puzzles below.
 
 ::: {.board say="The reason, in place of the “It’s possible that…” claim."}
@@ -150,7 +180,6 @@ We can stop there. But we could also provide a reason to think that the principl
 - PRO: Rats make good pets.
 - CON: Rats don't live very long. | PRO: The quality of time with a pet matters as much as the quantity.
 :::
-::::
 
 ## Two puzzles
 
