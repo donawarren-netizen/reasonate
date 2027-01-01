@@ -71,7 +71,7 @@ Put the claim to the left behind the "if" and the claim above behind the "then p
 - PRO: Cats are independent. | PRO: If **an animal** is independent, then probably **it** makes a good pet.
 :::
 
-If the two halves of the sentence have something in common, like "cats," replace that common term with a broader category.
+To find the more general principle, see if the two halves of the sentence have something in common, like "cats," and replace that common term with a broader category.
 ::::
 
 :::: {.step}

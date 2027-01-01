@@ -71,7 +71,7 @@ We can stop there, if we want to, but if we have a more general principle in min
 - PRO: Parakeets are fun to watch. | CON: It's possible that **an animal** is fun to watch and it's not the case that **the animal** makes a good pet.
 :::
 
-If the two halves of the sentence have something in common, like "parakeets," replace that common term with a broader category.
+To find the more general principle, see if the two halves of the sentence have something in common, like "parakeets," and replace that common term with a broader category.
 
 This principle helps us to see why "Parakeets are fun to watch" is unable to support "Parakeets make good pets." It breaks that support bridge.
 
