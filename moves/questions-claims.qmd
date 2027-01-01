@@ -162,6 +162,10 @@ This question is **loaded**. It assumes that there is only one right way to spen
 This question is **open**, because "yes" and "no" are both defensible. And it appears to be **unloaded**, because it doesn't seem to make a false assumption.
 ::::
 
+```{=typst}
+#block(breakable: false)[ // keeps the puzzle on one page
+```
+
 ## Puzzle: start the game
 
 Put three of these notes where they belong: a good question, an answer, and a support. The other four each have a problem that you now know how to spot.
@@ -179,6 +183,10 @@ Drag a note, or choose it and then choose its spot.
 - extra PRO: Chili
 - extra PRO: We should cook chili because it's easy to make.
 :::
+
+```{=typst}
+]
+```
 
 ::: {.web-only}
 [Print this lesson](questions-claims.pdf)
