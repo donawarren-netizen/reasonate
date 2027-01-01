@@ -141,8 +141,6 @@ Workshops can be tailored to your organization's needs. Write to Dōna Warren at
 :::::: {.band .mist #related}
 ## Related projects
 
-Reasonate was inspired by [Point Taken](https://pointtaken.social/), a dialogue game developed by Steve Franconeri at Northwestern University. Reasonate is a separate project with its own instructional materials.
-
 If you're interested in productive dialogue, you might also like these:
 
 - [Point Taken](https://pointtaken.social/): a writing-based game in which people who disagree work toward a shared goal
