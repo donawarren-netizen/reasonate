@@ -18,6 +18,7 @@ website:
       - {text: "Lessons", href: "index.qmd#lessons"}
       - {text: "Map editor", href: editor/index.html, icon: box-arrow-up-right, target: _blank, rel: noopener, aria-label: "Opens in a new tab:"}
       - {text: "Lead a group", href: "index.qmd#groups"}
+      - {text: "Contact me", href: "index.qmd#contact"}
   page-navigation: true
   sidebar:
     style: docked

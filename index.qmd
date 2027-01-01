@@ -176,3 +176,9 @@ If you're interested in productive dialogue, you might also like these:
 - [Sway](https://swaybeta.ai/): a chat platform with an AI guide that supports better conversations about controversial issues
 - [Tango](https://letstango.org/): a cooperative quiz game that pairs you with an anonymous partner
 ::::::
+
+:::::: {.band #contact}
+## Contact me
+
+Do you have a question, an idea or a story about using Reasonate? I'd love to hear from you. Write to me, Dōna Warren, at [dwarren@uwsp.edu](mailto:dwarren@uwsp.edu).
+::::::
