@@ -83,7 +83,9 @@ Sometimes the justification is a general principle. If the two halves of the sen
 - PRO: Cats are independent. | PRO: Independent animals make good pets.
 :::
 
-Again, we can stop there. But our move is stronger still if we replace the general principle with a reason to think that the principle is true.
+"Independent animals make good pets" helps us to see why "Cats are independent" supports "Cats make good pets." It builds that support bridge.
+
+We can stop there. But we could also provide a reason to think that the principle is true.
 ::::
 
 :::: {.step}
@@ -92,10 +94,11 @@ Again, we can stop there. But our move is stronger still if we replace the gener
 ::: {.board}
 - Q: Which animals make good pets?
 - PRO: Cats make good pets.
-- PRO: Cats are independent. | PRO: People like independent pets.
+- PRO: Cats are independent. | PRO: Independent animals make good pets.
+- below right PRO: People like independent pets.
 :::
 
-"People like independent pets" helps us to see why "Cats are independent" supports "Cats make good pets." It builds that support bridge.
+"People like independent pets" gives us a reason to think that "Independent animals make good pets" is true. It supports that claim, so it goes *beneath* it.
 ::::
 ::::::
 
@@ -110,8 +113,9 @@ To continue our example, suppose someone objects to "People like independent pet
 ::: {.board}
 - Q: Which animals make good pets?
 - PRO: Cats make good pets.
-- PRO: Cats are independent. | PRO: People like independent pets.
-- below right CON: People like to feel needed.
+- PRO: Cats are independent. | PRO: Independent animals make good pets.
+- below right PRO: People like independent pets.
+- CON: People like to feel needed.
 :::
 
 Once again, there's a procedure we can follow. Which sentence should we start with?
@@ -127,8 +131,9 @@ Because this is an objection, we write "if… then probably **not**…," with th
 ::: {.board say="“If [claim to the left], then probably **not** [claim above].”"}
 - Q: Which animals make good pets?
 - PRO: Cats make good pets.
-- PRO: Cats are independent. | PRO: People like independent pets.
-- below right CON: People like to feel needed. | CON: If people like to feel needed, then probably people **don't** like independent pets.
+- PRO: Cats are independent. | PRO: Independent animals make good pets.
+- below right PRO: People like independent pets.
+- CON: People like to feel needed. | CON: If people like to feel needed, then probably people **don't** like independent pets.
 :::
 
 We can stop there, if we want to, but our move is stronger if we replace that sentence with our justification for accepting it. Here, that's probably something like "Independent pets don't make people feel needed."
@@ -136,8 +141,9 @@ We can stop there, if we want to, but our move is stronger if we replace that se
 ::: {.board}
 - Q: Which animals make good pets?
 - PRO: Cats make good pets.
-- PRO: Cats are independent. | PRO: People like independent pets.
-- below right CON: People like to feel needed. | CON: Independent pets don't make people feel needed.
+- PRO: Cats are independent. | PRO: Independent animals make good pets.
+- below right PRO: People like independent pets.
+- CON: People like to feel needed. | CON: Independent pets don't make people feel needed.
 :::
 
 "Independent pets don't make people feel needed" helps us to see why "People like to feel needed" objects to "People like independent pets." It builds that objection bridge.

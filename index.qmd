@@ -92,7 +92,7 @@ You need sticky notes in three colors (one for questions, one for PRO, one for C
 ::::: {.steps}
 1. **Set the [win condition](moves/win-condition.qmd).** This is a collaborative game, so winning happens as a group, and the group decides what winning looks like.
 2. **Identify a [question](moves/questions-claims.qmd).** Choose or formulate one and write it on a question-colored note.
-3. **Select an [answer](moves/questions-claims.qmd#claims-that-say-too-little).** Write it on a PRO-colored note and place it below the question.
+3. **Select an [answer](moves/questions-claims.qmd#notes-that-say-too-little).** Write it on a PRO-colored note and place it below the question.
 4. **Assign [teams](summary.qmd#teams).** PRO will defend the answer; CON will challenge it. A team can be just one person, and you don't have to hold the view you're defending.
 5. **Exchange [reasoning moves](summary.qmd#reasoning-moves).** PRO supports the answer, CON responds, and turns alternate. PRO and CON may collaborate on any turn.
 6. **Allow [requests](moves/requesting.qmd) and [reflections](moves/reflecting.qmd) throughout.** Requests deepen understanding of the reasoning. Reflections highlight agreement, disagreement, and uncertainty.

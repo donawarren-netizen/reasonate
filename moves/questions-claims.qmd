@@ -85,7 +85,7 @@ When we drop the assumption that one kind of animal makes the best pet, we might
 
 This question is fine, at least for now. It's **open**, because it has more than one defensible answer, and it appears to be **unloaded**, because it doesn't seem to make a false assumption.
 
-## Claims that say too little
+## Notes that say too little
 
 Once a question has been determined, players select a specific answer. That sounds simple enough, and it is, but there are two things to watch out for: saying too little and saying too much.
 
@@ -105,7 +105,7 @@ The fix is easy. The players simply write the complete sentence that they had in
 - PRO: Dogs make good pets.
 :::
 
-## Claims that say too much
+## Notes that say too much
 
 This time, the players write "Dogs make good pets because they are naturally affectionate."
 
@@ -162,10 +162,6 @@ This question is **loaded**. It assumes that there is only one right way to spen
 This question is **open**, because "yes" and "no" are both defensible. And it appears to be **unloaded**, because it doesn't seem to make a false assumption.
 ::::
 
-```{=typst}
-#block(breakable: false)[ // keeps the puzzle on one page
-```
-
 ## Puzzle: start the game
 
 Put three of these notes where they belong: a good question, an answer, and a support. The other four each have a problem that you now know how to spot.
@@ -183,10 +179,6 @@ Drag a note, or choose it and then choose its spot.
 - extra PRO: Chili
 - extra PRO: We should cook chili because it's easy to make.
 :::
-
-```{=typst}
-]
-```
 
 ::: {.web-only}
 [Print this lesson](questions-claims.pdf)

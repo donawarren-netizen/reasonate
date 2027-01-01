@@ -262,7 +262,8 @@ local function puzzle_typst(div)
   for _, n in ipairs(m.extras) do list[#list + 1] = n end
   table.sort(list, function(a, b) return a.text < b.text end) -- so print doesn't give away the answer
   for _, n in ipairs(list) do t[#t + 1] = pandoc.Plain({ pandoc.Str(names[n.kind] .. ": " .. n.text) }) end
-  return { board_typst(m, true), pandoc.BulletList(t) }
+  -- one block, so the map and its notes stay on the same page
+  return typ("#block(breakable: false)[\n" .. board_typst(m, true).text .. "\n" .. pandoc.write(pandoc.Pandoc({ pandoc.BulletList(t) }), "typst") .. "\n]")
 end
 
 ---------------------------------------------------------------- guess first
