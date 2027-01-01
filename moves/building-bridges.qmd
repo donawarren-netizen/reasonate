@@ -136,17 +136,18 @@ Because this is an objection, we write "if… then probably **not**…," with th
 - CON: People like to feel needed. | CON: If people like to feel needed, then probably people **don't** like independent pets.
 :::
 
-We can stop there, if we want to, but we can also replace that sentence with our justification for accepting it. Here, that's probably something like "Independent pets don't make people feel needed."
+"If people like to feel needed, then probably people don't like independent pets" helps us to see why "People like to feel needed" objects to "People like independent pets." It builds that objection bridge.
+
+We can stop there. But we could also provide a reason to think that the bridging claim is true, such as "Independent pets don't make people feel needed." It supports the bridging claim, so it goes *beneath* it.
 
 ::: {.board}
 - Q: Which animals make good pets?
 - PRO: Cats make good pets.
 - PRO: Cats are independent. | PRO: Independent animals make good pets.
 - below right PRO: People like independent pets.
-- CON: People like to feel needed. | CON: Independent pets don't make people feel needed.
+- CON: People like to feel needed. | CON: If people like to feel needed, then probably people don't like independent pets.
+- below right CON: Independent pets don't make people feel needed.
 :::
-
-"Independent pets don't make people feel needed" helps us to see why "People like to feel needed" objects to "People like independent pets." It builds that objection bridge.
 
 **Taken together, the objecting claim and the bridging claim do a better job disproving "People like independent pets" than either claim would do alone.**
 ::::

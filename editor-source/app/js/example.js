@@ -14,7 +14,9 @@ const DIALOGUE = ['Q', 'Which animals make good pets?', [
 		['P', 'Independent animals make good pets.', [
 			['P', 'People like independent pets.', [
 				['C', 'People like to feel needed.'],
-				['C', 'Independent pets don’t make people feel needed.'],
+				['C', 'If people like to feel needed, then probably people don’t like independent pets.', [
+					['C', 'Independent pets don’t make people feel needed.']
+				]],
 				['P', 'People can feel needed by their friends and family.']
 			]]
 		]]
