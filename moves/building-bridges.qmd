@@ -83,7 +83,9 @@ To find the more general principle, see if the two halves of the sentence have s
 - PRO: Cats are independent. | PRO: Independent animals make good pets.
 :::
 
-"Independent animals make good pets" helps us to see why "Cats are independent" supports "Cats make good pets." It builds that support bridge.
+"Independent animals make good pets" is a simpler way to say "If an animal is independent, then probably it makes a good pet." We've just rephrased the "if… then probably…" sentence.
+
+This principle helps us to see why "Cats are independent" supports "Cats make good pets." It builds that support bridge.
 
 We can stop there. But we could also provide a reason to think that the principle is true.
 ::::
@@ -126,15 +128,25 @@ To continue our example, suppose someone objects to "People like independent pet
 - CON: People like to feel needed.
 :::
 
-Once again, there's a procedure we can follow. Which sentence should we start with?
+How can we decide what to write on the bridging note? There's a procedure we can follow here, too.
 
-:::: {.ask}
-::: {.choices}
-- [ ] If people like to feel needed, then probably people like independent pets.
-- [x] If people like to feel needed, then probably people *don't* like independent pets.
+:::::: {.walk}
+:::: {.step}
+### Put a same-colored note to the right
+
+::: {.board}
+- Q: Which animals make good pets?
+- PRO: Cats make good pets.
+- PRO: Cats are independent. | PRO: Independent animals make good pets.
+- below right PRO: People like independent pets.
+- CON: People like to feel needed. | CON: ___
 :::
 
-Because this is an objection, we write "if… then probably **not**…," with the claim to the left behind the "if" and the claim above behind the "then probably not."
+This note will state why "People like to feel needed" succeeds in objecting to "People like independent pets."
+::::
+
+:::: {.step}
+### Start with "if… then probably not…"
 
 ::: {.board say="“If [claim to the left], then probably **not** [claim above].”"}
 - Q: Which animals make good pets?
@@ -144,9 +156,15 @@ Because this is an objection, we write "if… then probably **not**…," with th
 - CON: People like to feel needed. | CON: If people like to feel needed, then probably people **don't** like independent pets.
 :::
 
+Put the claim to the left behind the "if" and the claim above behind the "then probably not." We need the "not" because an objection tries to show that the claim above it is *false*.
+
 "If people like to feel needed, then probably people don't like independent pets" helps us to see why "People like to feel needed" objects to "People like independent pets." It builds that objection bridge.
 
-We can stop there. But we could also provide a reason to think that the bridging claim is true, such as "Independent pets don't make people feel needed." It supports the bridging claim, so it goes *beneath* it.
+We can stop there. But we could also provide a reason to think that the bridging claim is true.
+::::
+
+:::: {.step}
+### Ask, "What's a reason to think this?"
 
 ::: {.board}
 - Q: Which animals make good pets?
@@ -156,6 +174,10 @@ We can stop there. But we could also provide a reason to think that the bridging
 - CON: People like to feel needed. | CON: If people like to feel needed, then probably people don't like independent pets.
 - below right CON: Independent pets don't make people feel needed.
 :::
+
+"Independent pets don't make people feel needed" gives us a reason to think that the bridging claim is true. It supports that claim, so it goes *beneath* it.
+::::
+::::::
 
 **Taken together, the objecting claim and the bridging claim do a better job disproving "People like independent pets" than either claim would do alone.**
 
@@ -168,7 +190,6 @@ We can stop there. But we could also provide a reason to think that the bridging
 - below right PRO: People like independent pets.
 - CON: People like to feel needed. | CON: Independent pets don't make people feel needed.
 :::
-::::
 
 ## Four puzzles
 
