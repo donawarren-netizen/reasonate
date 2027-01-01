@@ -73,7 +73,9 @@ We can stop there, if we want to, but our move is stronger if we replace that se
 
 Sometimes the justification is a general principle. If the two halves of the sentence have something in common, like "parakeets," replace that common term with a broader category.
 
-Again, we can stop there. But our move is stronger still if we replace the general principle with a reason to think that the principle is true.
+This principle helps us to see why "Parakeets are fun to watch" is unable to support "Parakeets make good pets." It breaks that support bridge.
+
+We can stop there. But we could also provide a reason to think that the principle is true.
 ::::
 
 :::: {.step}
@@ -82,10 +84,11 @@ Again, we can stop there. But our move is stronger still if we replace the gener
 ::: {.board}
 - Q: Which animals make good pets?
 - PRO: Parakeets make good pets.
-- PRO: Parakeets are fun to watch. | CON: Outdoor birds are fun to watch but they don't make good pets.
+- PRO: Parakeets are fun to watch. | CON: It's possible that an animal is fun to watch and it's not the case that the animal makes a good pet.
+- below right CON: Outdoor birds are fun to watch but they don't make good pets.
 :::
 
-"Outdoor birds are fun to watch but they don't make good pets" helps us to see why "Parakeets are fun to watch" is unable to support "Parakeets make good pets." It breaks that support bridge.
+"Outdoor birds are fun to watch but they don't make good pets" gives us a reason to think that the principle is true. It supports that claim, so it goes *beneath* it.
 ::::
 ::::::
 
@@ -121,15 +124,16 @@ The objection was trying to show that the claim above is *false*. So to break it
 
 We can stop there, if we want to, but our move is stronger if we replace that sentence with our justification for accepting it. Replacing "rats" with a broader category gives us a general principle: "It's possible that **animals that** don't live very long make good pets."
 
-And our move is stronger still if we replace *that* with a reason to think it's true, such as "The quality of time with a pet matters as much as the quantity."
+This principle helps us to see why "Rats don't live very long" is unable to object to "Rats make good pets." It breaks that objection bridge.
+
+We can stop there. But we could also provide a reason to think that the principle is true, such as "The quality of time with a pet matters as much as the quantity." It supports the principle, so it goes *beneath* it.
 
 ::: {.board}
 - Q: Which animals make good pets?
 - PRO: Rats make good pets.
-- CON: Rats don't live very long. | PRO: The quality of time with a pet matters as much as the quantity.
+- CON: Rats don't live very long. | PRO: It's possible that animals that don't live very long make good pets.
+- below right PRO: The quality of time with a pet matters as much as the quantity.
 :::
-
-"The quality of time with a pet matters as much as the quantity" helps us to see why "Rats don't live very long" is unable to object to "Rats make good pets." It breaks that objection bridge.
 ::::
 
 ## Two puzzles

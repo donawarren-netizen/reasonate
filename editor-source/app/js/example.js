@@ -11,10 +11,12 @@ export const EXAMPLE_NAME = 'Pets example.mup';
 const DIALOGUE = ['Q', 'Which animals make good pets?', [
 	['P', 'Cats make good pets.', [
 		['P', 'Cats are independent.'],
-		['P', 'People like independent pets.', [
-			['C', 'People like to feel needed.'],
-			['C', 'Independent pets don’t make people feel needed.'],
-			['P', 'People can feel needed by their friends and family.']
+		['P', 'Independent animals make good pets.', [
+			['P', 'People like independent pets.', [
+				['C', 'People like to feel needed.'],
+				['C', 'Independent pets don’t make people feel needed.'],
+				['P', 'People can feel needed by their friends and family.']
+			]]
 		]]
 	]]
 ]];
