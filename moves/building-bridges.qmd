@@ -106,13 +106,15 @@ We can stop there. But we could also provide a reason to think that the principl
 
 **Taken together, the supporting claim and the bridging claim do a better job establishing "Cats make good pets" than either claim would do alone.**
 
-**NOTE:** As a shortcut, people often skip the "If… then…" claim and put the reason for it in its place. You'll see that in some of the puzzles below.
+**NOTE:** As a shortcut, people often skip the "If… then…" claim and put the reason for it in its place.
 
 ::: {.board say="The reason, in place of the “If… then…” claim."}
 - Q: Which animals make good pets?
 - PRO: Cats make good pets.
 - PRO: Cats are independent. | PRO: People like independent pets.
 :::
+
+You'll see that in some of the puzzles below.
 
 ## Building an objection bridge
 
@@ -181,7 +183,7 @@ We can stop there. But we could also provide a reason to think that the bridging
 
 **Taken together, the objecting claim and the bridging claim do a better job disproving "People like independent pets" than either claim would do alone.**
 
-**NOTE:** As a shortcut, people often skip the "If… then…" claim and put the reason for it in its place. You'll see that in some of the puzzles below.
+**NOTE:** As a shortcut, people often skip the "If… then…" claim and put the reason for it in its place.
 
 ::: {.board say="The reason, in place of the “If… then…” claim."}
 - Q: Which animals make good pets?
@@ -190,6 +192,8 @@ We can stop there. But we could also provide a reason to think that the bridging
 - below right PRO: People like independent pets.
 - CON: People like to feel needed. | CON: Independent pets don't make people feel needed.
 :::
+
+You'll see that in some of the puzzles below.
 
 ## Four puzzles
 
