@@ -104,6 +104,8 @@ We can stop there. But we could also provide a reason to think that the principl
 
 **Taken together, the supporting claim and the bridging claim do a better job establishing "Cats make good pets" than either claim would do alone.**
 
+As a shortcut, people often skip the "If… then…" claim and put the reason for it in its place. You'll see that in some of the puzzles below.
+
 ## Building an objection bridge
 
 An objection bridge shows *why* the claim to the left objects to the claim above it.
@@ -150,11 +152,11 @@ We can stop there. But we could also provide a reason to think that the bridging
 :::
 
 **Taken together, the objecting claim and the bridging claim do a better job disproving "People like independent pets" than either claim would do alone.**
+
+As a shortcut, people often skip the "If… then…" claim and put the reason for it in its place. You'll see that in some of the puzzles below.
 ::::
 
 ## Four puzzles
-
-As a shortcut, people often skip the "If… then…" claim and put the reason for it in its place. You'll see that in some of these puzzles.
 
 Some notes are already on the table. Fill in the blanks. You'll have notes left over.
 

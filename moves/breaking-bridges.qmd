@@ -96,6 +96,8 @@ We can stop there. But we could also provide a reason to think that the principl
 
 Notice what the broken bridge does *not* say. It doesn't deny that parakeets are fun to watch. To do that, we'd put a different-colored note *below* "Parakeets are fun to watch," not beside it.
 
+As a shortcut, people often skip the "It's possible that…" claim and put the reason for it in its place. You'll see that in the puzzles below.
+
 ## Breaking an objection bridge
 
 We can also break objection bridges. For example, suppose someone objects to "Rats make good pets" by saying "Rats don't live very long."
@@ -134,11 +136,11 @@ We can stop there. But we could also provide a reason to think that the principl
 - CON: Rats don't live very long. | PRO: It's possible that animals that don't live very long make good pets.
 - below right PRO: The quality of time with a pet matters as much as the quantity.
 :::
+
+As a shortcut, people often skip the "It's possible that…" claim and put the reason for it in its place. You'll see that in the puzzles below.
 ::::
 
 ## Two puzzles
-
-People use the same shortcut when they break bridges. They often skip the "It's possible that…" claim and put the reason for it in its place. You'll see that here, too.
 
 Fill in the blanks. In each puzzle, five notes won't be needed.
 
