@@ -57,7 +57,7 @@ First, put a different-colored note to the right of "Parakeets are fun to watch.
 - PRO: Parakeets are fun to watch. | CON: It's possible that parakeets are fun to watch and it's not the case that parakeets make good pets.
 :::
 
-Start with an "It's possible that… and not…" sentence. Put the claim to the left behind the "It's possible that" and the claim above behind the "and not."
+Start with an "It's possible that… and not…" sentence. Put the claim to the left behind the "It's possible that" and the claim above behind the "and not." In breaking the support bridge, we show that the support is consistent with the falsity of the claim above it.
 
 We can stop there, if we want to, but if we have a more general principle in mind, we can replace that sentence with the more general principle.
 ::::
