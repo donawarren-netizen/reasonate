@@ -61,7 +61,7 @@ main:not(.page-layout-custom) section.level2 { margin-top: 2.6rem; }
 .rule { display: grid; grid-template-columns: auto repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 1.4rem; }
 .rule > div { padding: 14px 16px; } .rule .h { font-weight: 700; align-self: end; padding-bottom: 2px; } .rule .side { align-self: center; padding-left: 0; max-width: 235px; }
 .rule .c { color: var(--ink); display: grid; grid-template-columns: 58px minmax(0,1fr); gap: 14px; align-items: center; line-height: 1.35; }
-.rule .c .ico { width: 58px; height: 58px; } .rule .same { background: var(--pro); } .rule .diff { background: var(--con); }
+.rule .c .ico { width: 58px; height: 58px; } /* not the PRO and CON colors: either team can support or object */ .rule .same { background: #fff; } .rule .diff { background: #cfd4cf; }
 .rule small { display: block; font-size: .92rem; }
 .steps { columns: 2; column-gap: 48px; margin-bottom: 1.4rem; } .steps ol { padding-left: 1.3rem; margin: 0; } .steps li { break-inside: avoid; margin-bottom: .8rem; padding-left: .3rem; } .steps li::marker { font-weight: 700; color: var(--green); }
 .lessons { list-style: none; padding: 0; margin: 1rem auto 0; } .lessons li { display: flex; gap: 16px; justify-content: space-between; align-items: baseline; border-top: 1px solid #b9c7ae; padding: 11px 0; }
