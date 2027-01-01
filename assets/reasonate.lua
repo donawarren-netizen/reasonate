@@ -323,7 +323,7 @@ local function link(l)
   local page = not web and l.target:match("^%.?%.?/?([%w/-]+)%.qmd")
   if page then
     local lesson = page == "summary" or page == "index" or page:match("^moves/")
-    l.target = "https://donawarren-netizen.github.io/reasonate/" .. (lesson and page or "moves/" .. page) .. ".html"
+    l.target = "https://letsreasonate.org/" .. (lesson and page or "moves/" .. page) .. ".html"
     return l
   end
 end

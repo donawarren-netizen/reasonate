@@ -17,5 +17,5 @@
 
 ## Publishing
 
-Every commit to `main` rebuilds the site and publishes it at <https://donawarren-netizen.github.io/reasonate/>
+Every commit to `main` rebuilds the site and publishes it at <https://letsreasonate.org/>
 (see `.github/workflows/build.yml`). To change a lesson, edit its file in `moves/` and commit.

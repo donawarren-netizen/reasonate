@@ -627,7 +627,7 @@ export function makeMenus(commands, io, engine, drive, onedrive, darkMode, label
 	function showAbout() {
 		showPanel(
 			'<h2>Reasonate map editor</h2>' +
-			'<p>An editor for <a href="https://productivedialogue.org/" target="_blank" rel="noopener">Reasonate</a> ' +
+			'<p>An editor for <a href="https://letsreasonate.org/" target="_blank" rel="noopener">Reasonate</a> ' +
 			'dialogues. Your maps stay on your device; nothing you type is sent anywhere.</p>' +
 			'<p>This is a modified version of <a href="https://github.com/symonh/because" target="_blank" rel="noopener">Because</a> ' +
 			'by Simon Cullen, which is built on <a href="https://github.com/mindmup/mapjs" target="_blank" rel="noopener">mindmup/mapjs</a>. ' +

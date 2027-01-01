@@ -2,7 +2,7 @@
 
 A modified version of [Because](https://github.com/symonh/because) by Simon Cullen
 (MIT License, see `LICENSE` and `THIRD-PARTY-NOTICES.md`) for playing
-[Reasonate](https://donawarren-netizen.github.io/reasonate/). It's based on Because as of
+[Reasonate](https://letsreasonate.org/). It's based on Because as of
 December 30, 2026 (commit `33290da`). Because's own website, tests and hosting files are left out.
 
 The website doesn't use this folder directly. It uses `editor/index.html`, a single file built from here.

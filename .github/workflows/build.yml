@@ -1,6 +1,6 @@
 # Rebuilds the Reasonate site (web pages + a PDF of each lesson) every time a
 # change is committed, and publishes it to GitHub Pages:
-#   https://donawarren-netizen.github.io/reasonate/
+#   https://letsreasonate.org/
 # If a build fails, GitHub emails the error; the live site keeps the last good build.
 name: Build and publish site
 

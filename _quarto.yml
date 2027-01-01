@@ -7,7 +7,7 @@ project:
 
 website:
   title: "Reasonate"
-  site-url: https://donawarren-netizen.github.io/reasonate/
+  site-url: https://letsreasonate.org/
   search: false
   bread-crumbs: false
   navbar:
