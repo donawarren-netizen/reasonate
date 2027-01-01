@@ -140,7 +140,7 @@ First, put a different-colored note to the right of "Rats don't live very long."
 - CON: Rats don't live very long. | PRO: It's possible that rats don't live very long and rats make good pets.
 :::
 
-Start with an "It's possible that… and…" sentence. Put the claim to the left behind the "It's possible that" and the claim above behind the "and." This time, there's no "not," because the objection was trying to show that the claim above it is *false*.
+Start with an "It's possible that… and…" sentence. Put the claim to the left behind the "It's possible that" and the claim above behind the "and." This time, there's no "not," because the objection was trying to show that the claim above it is *false*. In breaking the objection bridge, we show that the objection is consistent with the truth of the claim above it.
 
 We can stop there, if we want to, but if we have a more general principle in mind, we can replace that sentence with the more general principle.
 ::::
