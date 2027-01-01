@@ -93,7 +93,9 @@
     ctl.innerHTML = '<button type="button">Back</button><span role="status"></span><button type="button">Next step</button>';
     const [back, where, next] = ctl.children;
     const show = n => { i = n; steps.forEach((s, x) => s.classList.toggle('on', x === n)); where.textContent = `Step ${n + 1} of ${steps.length}`; back.disabled = !n; next.disabled = n === steps.length - 1; };
-    back.onclick = () => show(i - 1); next.onclick = () => show(i + 1);
+    // each step is its own height, so if the top of the box is out of sight, start the new step from its heading
+    const go = n => { show(n); if (k.getBoundingClientRect().top < 0) k.scrollIntoView({ behavior: 'instant' }); };
+    back.onclick = () => go(i - 1); next.onclick = () => go(i + 1);
     k.classList.add('js'); k.append(ctl); show(0);
   });
   // puzzles: drag, or choose a note and then a spot
