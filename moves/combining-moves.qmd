@@ -115,7 +115,7 @@ Now PRO can identify the relationships that these claims bear to one another.
 - loose PRO: Many dogs in the shelter need homes.
 :::
 
-"Breeders treat their dogs poorly" is a reason to accept "We shouldn't support breeders." And that, in turn, is a reason to accept "We should not get a puppy from a breeder."
+First, look for a chain. "Breeders treat their dogs poorly" is a reason to accept "We shouldn't support breeders." And that, in turn, is a reason to accept "We should not get a puppy from a breeder."
 ::::
 
 :::: {.step}
@@ -128,7 +128,7 @@ Now PRO can identify the relationships that these claims bear to one another.
 - PRO: Breeders treat their dogs poorly.
 :::
 
-"Many dogs in the shelter need homes" is *another* reason to think that we should not get a puppy from a breeder.
+Next, place what's left. "Many dogs in the shelter need homes" is *another* reason to think that we should not get a puppy from a breeder.
 
 It does **not** build a bridge from "We shouldn't support breeders." It's a separate support, and we can indicate that by leaving more space between the notes.
 ::::
