@@ -45,7 +45,7 @@ How can we show that "Parakeets are fun to watch" is unable to play that role? T
 - PRO: Parakeets are fun to watch. | CON: ___
 :::
 
-This note will state why "Parakeets are fun to watch" is unable to support "Parakeets make good pets."
+First, put a different-colored note to the right of "Parakeets are fun to watch." This note will state why "Parakeets are fun to watch" is unable to support "Parakeets make good pets."
 ::::
 
 :::: {.step}
@@ -57,7 +57,7 @@ This note will state why "Parakeets are fun to watch" is unable to support "Para
 - PRO: Parakeets are fun to watch. | CON: It's possible that parakeets are fun to watch and it's not the case that parakeets make good pets.
 :::
 
-Put the claim to the left behind the "It's possible that" and the claim above behind the "and not."
+Start with an "It's possible that… and not…" sentence. Put the claim to the left behind the "It's possible that" and the claim above behind the "and not."
 
 We can stop there, if we want to, but if we have a more general principle in mind, we can replace that sentence with the more general principle.
 ::::
@@ -88,7 +88,7 @@ We can stop there. But we could also provide a reason to think that the principl
 - below right CON: Outdoor birds are fun to watch but they don't make good pets.
 :::
 
-"Outdoor birds are fun to watch but they don't make good pets" gives us a reason to think that the principle is true. It supports that claim, so it goes *beneath* it.
+Ask, "What's a reason to think this?" Here, "Outdoor birds are fun to watch but they don't make good pets" gives us a reason to think that the principle is true. It supports that claim, so it goes *beneath* it.
 ::::
 ::::::
 
@@ -128,7 +128,7 @@ How can we show that "Rats don't live very long" is unable to play that role? Th
 - CON: Rats don't live very long. | PRO: ___
 :::
 
-This note will state why "Rats don't live very long" is unable to object to "Rats make good pets."
+First, put a different-colored note to the right of "Rats don't live very long." This note will state why "Rats don't live very long" is unable to object to "Rats make good pets."
 ::::
 
 :::: {.step}
@@ -140,7 +140,7 @@ This note will state why "Rats don't live very long" is unable to object to "Rat
 - CON: Rats don't live very long. | PRO: It's possible that rats don't live very long and rats make good pets.
 :::
 
-Put the claim to the left behind the "It's possible that" and the claim above behind the "and." This time, there's no "not," because the objection was trying to show that the claim above it is *false*.
+Start with an "It's possible that… and…" sentence. Put the claim to the left behind the "It's possible that" and the claim above behind the "and." This time, there's no "not," because the objection was trying to show that the claim above it is *false*.
 
 We can stop there, if we want to, but if we have a more general principle in mind, we can replace that sentence with the more general principle.
 ::::
@@ -171,7 +171,7 @@ We can stop there. But we could also provide a reason to think that the principl
 - below right PRO: The quality of time with a pet matters as much as the quantity.
 :::
 
-"The quality of time with a pet matters as much as the quantity" gives us a reason to think that the principle is true. It supports that claim, so it goes *beneath* it.
+Ask, "What's a reason to think this?" Here, "The quality of time with a pet matters as much as the quantity" gives us a reason to think that the principle is true. It supports that claim, so it goes *beneath* it.
 ::::
 ::::::
 

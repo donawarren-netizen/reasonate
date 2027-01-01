@@ -47,7 +47,7 @@ A support bridge will show *why* the claim to the left supports the claim above 
 - PRO: Cats are independent. | PRO: ___
 :::
 
-This note will state why "Cats are independent" succeeds in supporting "Cats make good pets."
+First, put a same-colored note to the right of "Cats are independent." This note will state why "Cats are independent" succeeds in supporting "Cats make good pets."
 ::::
 
 :::: {.step}
@@ -59,7 +59,9 @@ This note will state why "Cats are independent" succeeds in supporting "Cats mak
 - PRO: Cats are independent. | PRO: If cats are independent, then probably cats make good pets.
 :::
 
-Put the claim to the left behind the "if" and the claim above behind the "then probably." We can stop there, if we want to, but if we have a more general principle in mind, we can replace that sentence with the more general principle.
+Start with an "if… then probably…" sentence. Put the claim to the left behind the "if" and the claim above behind the "then probably."
+
+We can stop there, if we want to, but if we have a more general principle in mind, we can replace that sentence with the more general principle.
 ::::
 
 :::: {.step}
@@ -100,7 +102,7 @@ We can stop there. But we could also provide a reason to think that the principl
 - below right PRO: People like independent pets.
 :::
 
-"People like independent pets" gives us a reason to think that "Independent animals make good pets" is true. It supports that claim, so it goes *beneath* it.
+Ask, "What's a reason to think this?" Here, "People like independent pets" gives us a reason to think that "Independent animals make good pets" is true. It supports that claim, so it goes *beneath* it.
 ::::
 ::::::
 
@@ -144,7 +146,7 @@ How can we decide what to write on the bridging note? There's a procedure we can
 - CON: People like to feel needed. | CON: ___
 :::
 
-This note will state why "People like to feel needed" succeeds in objecting to "People like independent pets."
+First, put a same-colored note to the right of "People like to feel needed." This note will state why "People like to feel needed" succeeds in objecting to "People like independent pets."
 ::::
 
 :::: {.step}
@@ -158,7 +160,7 @@ This note will state why "People like to feel needed" succeeds in objecting to "
 - CON: People like to feel needed. | CON: If people like to feel needed, then probably people **don't** like independent pets.
 :::
 
-Put the claim to the left behind the "if" and the claim above behind the "then probably not." We need the "not" because an objection tries to show that the claim above it is *false*.
+Start with an "if… then probably not…" sentence. Put the claim to the left behind the "if" and the claim above behind the "then probably not." We need the "not" because an objection tries to show that the claim above it is *false*.
 
 "If people like to feel needed, then probably people don't like independent pets" helps us to see why "People like to feel needed" objects to "People like independent pets." It builds that objection bridge.
 
@@ -177,7 +179,7 @@ We can stop there. But we could also provide a reason to think that the bridging
 - below right CON: Independent pets don't make people feel needed.
 :::
 
-"Independent pets don't make people feel needed" gives us a reason to think that the bridging claim is true. It supports that claim, so it goes *beneath* it.
+Ask, "What's a reason to think this?" Here, "Independent pets don't make people feel needed" gives us a reason to think that the bridging claim is true. It supports that claim, so it goes *beneath* it.
 ::::
 ::::::
 
