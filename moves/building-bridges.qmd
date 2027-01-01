@@ -154,7 +154,7 @@ We can stop there. But we could also provide a reason to think that the bridging
 
 ## Four puzzles
 
-As a shortcut, people often put the reason itself to the right, instead of the bridging claim that it supports. You'll see that in some of these puzzles.
+As a shortcut, people often skip the "If… then…" claim and put the reason for it in its place. You'll see that in some of these puzzles.
 
 Some notes are already on the table. Fill in the blanks. You'll have notes left over.
 
