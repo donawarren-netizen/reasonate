@@ -96,7 +96,13 @@ We can stop there. But we could also provide a reason to think that the principl
 
 Notice what the broken bridge does *not* say. It doesn't deny that parakeets are fun to watch. To do that, we'd put a different-colored note *below* "Parakeets are fun to watch," not beside it.
 
-As a shortcut, people often skip the "It's possible that…" claim and put the reason for it in its place. You'll see that in the puzzles below.
+**NOTE:** As a shortcut, people often skip the "It's possible that…" claim and put the reason for it in its place. You'll see that in the puzzles below.
+
+::: {.board say="The reason, in place of the “It’s possible that…” claim."}
+- Q: Which animals make good pets?
+- PRO: Parakeets make good pets.
+- PRO: Parakeets are fun to watch. | CON: Outdoor birds are fun to watch but they don't make good pets.
+:::
 
 ## Breaking an objection bridge
 
@@ -137,7 +143,13 @@ We can stop there. But we could also provide a reason to think that the principl
 - below right PRO: The quality of time with a pet matters as much as the quantity.
 :::
 
-As a shortcut, people often skip the "It's possible that…" claim and put the reason for it in its place. You'll see that in the puzzles below.
+**NOTE:** As a shortcut, people often skip the "It's possible that…" claim and put the reason for it in its place. You'll see that in the puzzles below.
+
+::: {.board say="The reason, in place of the “It’s possible that…” claim."}
+- Q: Which animals make good pets?
+- PRO: Rats make good pets.
+- CON: Rats don't live very long. | PRO: The quality of time with a pet matters as much as the quantity.
+:::
 ::::
 
 ## Two puzzles
